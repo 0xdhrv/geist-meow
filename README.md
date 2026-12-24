@@ -12,7 +12,7 @@
     ·
     <a href="https://geist-meow.dhrv.pw/phrasebook/">Phrasebook</a>
     ·
-    <a href="./site/public/fonts/GeistMeow.zip">Download</a>
+    <a href="https://github.com/0xdhrv/geist-meow/releases/latest/download/GeistMeow.zip">Download</a>
   </p>
   <p>
     <a href="https://github.com/0xdhrv/geist-meow/releases"><img src="https://shieldcn.dev/github/release/0xdhrv/geist-meow.svg?variant=secondary" alt="Latest release" /></a>
@@ -49,7 +49,7 @@ Don't use it for passwords.
 
 ## Use it
 
-[Download the zip](./site/public/fonts/GeistMeow.zip) and install the TTF, or use the web font:
+[Download the zip](https://github.com/0xdhrv/geist-meow/releases/latest/download/GeistMeow.zip) and install the TTF, or use the web font:
 
 ```css
 @font-face {
@@ -115,7 +115,8 @@ add more to [`font/words.txt`](./font/words.txt).
 3. Publish a GitHub release tagged with it, such as `v1.000`.
 
 The release workflow checks that the tag, the changelog and the fonts agree, runs the tests, then
-attaches the zip and its checksum.
+attaches the zip and its checksum. The download links here and on the site always point to the newest
+release.
 
 ## Run the site
 
