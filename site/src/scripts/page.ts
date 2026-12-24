@@ -33,7 +33,10 @@ function say(text: string) {
 /** With nothing going on, a thought every so often. */
 function think() {
   clearTimeout(thought);
-  thought = window.setTimeout(() => say(line(asleep ? 'sleep' : 'idle')), 9000 + Math.random() * 7000);
+  thought = window.setTimeout(() => {
+    if (!asleep) cat.wander();
+    say(line(away() ? 'away' : asleep ? 'sleep' : 'idle'));
+  }, 9000 + Math.random() * 7000);
 }
 think();
 
@@ -92,7 +95,7 @@ pad.setSelectionRange(pad.value.length, pad.value.length);
 const edits: Record<string, string> = { Backspace: 'deleteContentBackward', Enter: 'insertLineBreak' };
 board.addEventListener('click', (e) => {
   const key = (e.target as Element).closest<SVGGElement>('[data-key]');
-  if (!key) return;
+  if (!key || laser.pressed) return; // Those taps aim the laser.
   key.setAttribute('data-down', '');
   setTimeout(() => key.removeAttribute('data-down'), 140);
   const code = key.dataset.key!;
@@ -106,19 +109,22 @@ board.addEventListener('click', (e) => {
 
 // Petting, treats and the laser.
 
-let petted = 0;
+let petted = 0, catches = 0;
 cat.on({
   onPet() {
     sound.startPurr();
     clearTimeout(petted);
     petted = window.setTimeout(sound.stopPurr, 1600);
-    say(line('pet'));
+    say(line(away() ? 'back' : 'pet'));
+    setAway(false); // Petting the ears brings out the rest.
   },
-  onCatch: () => speak('ek(ek)k', 5, line('caught')),
+  // Playing by itself it only shows a line now and then, or it would never stop talking.
+  onCatch: (held) => { if (held || ++catches % 4 === 1) speak('ek(ek)k', 5, line('caught')); },
   onStateChange: (state) => (asleep = state === 'sleeping'),
   onSleep: () => say(line('sleep')),
+  onBite: sound.eat,
   onTreat() {
-    eaten();
+    judge();
     say(line('treat'));
   },
 });
@@ -128,14 +134,14 @@ const verdicts = [
   'Do not tell the vet.', 'This changes nothing between us.', 'Breakfast is still at six.', 'The bowl is half empty.',
 ];
 let treats = 0;
-function eaten() {
-  sound.eat();
+function judge() {
   verdict.textContent = `Treats: ${treats + 1}. ${verdicts[treats++ % verdicts.length]}`;
 }
 $<'ui-button'>('[data-treat]').addEventListener('action', () => {
   setAway(false);
-  dropLaser();
-  if (!cat.feed()) eaten();
+  if (cat.feed()) return;
+  sound.eat();
+  judge();
 });
 
 laser.addEventListener('pressedchange', (e) => {
@@ -164,7 +170,7 @@ function tune() {
 }
 kitten.addEventListener('checkedchange', (e) => {
   pad.toggleAttribute('data-kitten', e.detail.value);
-  queueMicrotask(() => { tune(); speak('me(e)w', 4, line(e.detail.value ? 'kitten' : 'grown')); });
+  queueMicrotask(() => { tune(); cat.zoom(); speak('me(e)w', 4, line(e.detail.value ? 'kitten' : 'grown')); });
 });
 weight.addEventListener('valuechange', (e) => {
   heft = Number(e.detail.value);

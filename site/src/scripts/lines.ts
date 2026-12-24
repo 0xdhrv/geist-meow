@@ -20,6 +20,7 @@ const lines = {
   pet: ['you may continue typing', 'other hand on the keyboard', 'this counts as proofreading', 'purr is not a ligature. yet'],
   treat: ['I’ll leave one word alone', 'fish improves my kerning', 'edits resume shortly', 'crumbs go under the space bar'],
   shoo: ['fine. enjoy plain Geist', 'type one letter and I’m back', 'your words. how boring'],
+  away: ['I can still see your vowels', 'not here. keep typing', 'so quiet without me', 'plain Geist. are you happy now?'],
   back: ['did you miss the edits?', 'move over, letters'],
   laser: ['a loose full stop!', 'who dropped that i dot?'],
   caught: ['got the full stop', 'punctuation secured'],

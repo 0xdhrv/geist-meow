@@ -195,6 +195,19 @@ const schema = {
   .pad[data-playing] small { color: inherit; }
   /* Containment makes the board the frame for the cat's fixed position: see cat.ts. */
   .keyboard { position: relative; contain: layout; max-width: 1040px; margin: clamp(20px, 3vh, 36px) auto 0; }
+  /* The cat, its fish and the laser. Cut off where the case ends, so the cat can duck behind it.
+     Oneko moves ten times a second; the transitions fill in between. */
+  .keyboard :global(.stage) { --lip: 2.9; --hop: 0px; --sway: 0px; --squash: 1; position: absolute; inset: 0; contain: layout; pointer-events: none; clip-path: inset(-400px 0 calc(var(--lip) * 1%)); }
+  .keyboard :global([data-oneko-cat]) { translate: var(--sway) var(--hop); scale: 1 var(--squash); transition: left 100ms linear, top 100ms linear, transform 320ms cubic-bezier(0.34, 1.4, 0.64, 1); }
+  .keyboard :global([data-bubble]) { transition: opacity 200ms ease-out, left 100ms linear, top 100ms linear !important; }
+  .keyboard :global(.fish) { position: absolute; z-index: 2; translate: -50% -50%; }
+  .keyboard :global(.fish svg) { display: block; }
+  .keyboard :global(.laser) { position: absolute; z-index: 3; left: -6px; top: -6px; width: 12px; height: 12px; border-radius: 50%; background: #ff2d38; box-shadow: 0 0 0 3px rgb(229 32 43 / 0.35), 0 0 18px 6px rgb(229 32 43 / 0.55); opacity: 0; }
+  .keyboard :global(.laser[data-jump]) { transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .keyboard[data-hunting] :global(.laser) { opacity: 1; }
+  .keyboard[data-hunting], .keyboard[data-hunting] :global(*), .keyboard[data-hunting] :global([data-oneko-cat]::before) { cursor: none; }
+  @media (max-width: 560px) { .keyboard :global(.stage) { --lip: 0; } }
+  @media (prefers-reduced-motion: reduce) { .keyboard :global(.stage) { display: none; } }
   /* Only its body takes clicks: the sprite's empty corners would block the letters around it. At least 44px. */
   .keyboard :global([data-oneko-cat]::before) {
     content: ""; position: absolute; bottom: 4%; left: 50%; translate: -50% 0; pointer-events: auto; cursor: pointer;

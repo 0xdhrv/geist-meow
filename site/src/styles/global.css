@@ -21,14 +21,10 @@
   --board: light-dark(#ececec, #111);
   --fur: #f08a24;
   --focus: light-dark(#c2620a, #f08a24);
-  /* Oneko's speech bubble and laser pen read these. */
+  /* Oneko's speech bubble reads these. */
   --background: var(--bg);
   --foreground: var(--ink);
   --border: var(--edge);
-  --destructive: #e5202b;
-  --accent: #ffd9d9;
-  --primary: #7d0f16;
-  --primary-foreground: #ff8a90;
   --font-geist-pixel-square: "Geist Meow";
   --gutter: clamp(20px, 4vw, 56px);
 }
