@@ -1,4 +1,6 @@
 ---
+import sheet from '../assets/oneko-ginger.json';
+import Cat from '../components/Cat.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import Page from '../layouts/Page.astro';
@@ -7,14 +9,21 @@ import phrasebook from '../../../font/phrasebook.toml?raw';
 const title = 'How Geist Meow works · A cat made of ligature rules';
 const description = 'Geist Meow has no script and no randomness. See how OpenType contextual alternates turn a word into a meow, and how the font picks its answer.';
 
-// Which states "chair" passes through in the built font.
-const steps = [
-  { letter: 'c', state: 2, drawn: 'm' },
-  { letter: 'h', state: 11, drawn: 'mi' },
-  { letter: 'a', state: 30, drawn: 'mia' },
-  { letter: 'i', state: 42, drawn: 'miaw' },
-  { letter: 'r', state: 61, drawn: 'miaow' },
+// The states these words pass through in the built font, and what it draws after a space.
+// All have five letters: the sequence in scripts/how-it-works.ts counts on it.
+const walks = [
+  { word: 'chair', path: [2, 11, 30, 42, 61], answer: 'your chair is mine' },
+  { word: 'table', path: [3, 9, 23, 32, 34], answer: 'delete this' },
+  { word: 'human', path: [7, 15, 30, 60, 57], answer: 'knocked it over' },
+  { word: 'hello', path: [7, 15, 26, 50, 44], answer: 'mrrow' },
 ];
+const { word, path, answer } = walks[0]!;
+const column = (state: number) => Math.floor(state / 8);
+const row = (state: number) => state % 8;
+const middle = (state: number) => `${column(state) * 100 + 50} ${row(state) * 50 + 25}`;
+const prefixes = (text: string) => [...text].map((_, i) => text.slice(0, i + 1));
+
+const stretched = 'hellooooo';
 
 const about: Record<string, [name: string, example: string]> = {
   sound: ['Keeps its meow', 'purrrr'],
@@ -24,7 +33,7 @@ const about: Record<string, [name: string, example: string]> = {
   quotes: ['Cat philosophy', 'if I fits, I sits'],
 };
 const odds = [...phrasebook.split('[mix]')[1]!.matchAll(/^(\w+) = (\d+)/gm)]
-  .map(([, kind, share]) => ({ share: Number(share), name: about[kind!]![0], example: about[kind!]![1] }))
+  .map(([, kind, share]) => ({ kind, share: Number(share), name: about[kind!]![0], example: about[kind!]![1] }))
   .sort((a, b) => b.share - a.share);
 
 const at = (path: string) => new URL(path, Astro.site).href;
@@ -51,7 +60,7 @@ const schema = {
   <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
   <Header />
 
-  <main>
+  <main style={`--sheet: url(${sheet})`}>
     <section class="intro">
       <h1>There is no script. The cat is in the font.</h1>
       <p>Fonts can swap one letter shape for another depending on its neighbours. That’s how “fi” joins up in a book. Geist Meow uses the same feature to sit on your keyboard.</p>
@@ -63,49 +72,104 @@ const schema = {
       <p>Your computer still has: <output for="word">chair</output></p>
     </section>
 
-    <section>
-      <h2>Your text never changes</h2>
-      <p>The font only decides what gets drawn. Copy it, search it or paste it somewhere else and you get the letters you typed. The feature is called contextual alternates, and most browsers and design apps have it on by default.</p>
-    </section>
-
-    <section>
-      <h2>While you type, it counts</h2>
-      <p>The first letter of a word picks one of 16 sounds. Each letter after it moves one step along that sound, and part of the sound repeats, so longer words get longer meows. An h starts “mrrow”. A p starts “purr”.</p>
-    </section>
-
-    <section>
-      <h2>When the word ends, it judges</h2>
-      <p>Under the meow, the font walks a map of 64 numbered states. Each letter picks the next state from the one before it. When a space or full stop arrives, the last state and the last letter decide the answer.</p>
-      <div class="scroll" tabindex="0" role="region" aria-label="How the word chair is read">
-        <table>
-          <thead><tr><th scope="col">You type</th><th scope="col">State</th><th scope="col">It draws</th></tr></thead>
-          <tbody>
-            {steps.map((s) => <tr><td>{s.letter}</td><td>{s.state}</td><td>{s.drawn}</td></tr>)}
-            <tr class="end"><td>space</td><td>61 + r</td><td>your chair is mine</td></tr>
-          </tbody>
-        </table>
+    <section class="split">
+      <div>
+        <h2>Your text never changes</h2>
+        <p>The font only decides what gets drawn. Copy it, search it or paste it somewhere else and you get the letters you typed. The feature is called contextual alternates, and most browsers and design apps have it on by default.</p>
       </div>
-      <p>So it looks random, but it isn’t. “chair” ends in the same place every time, on every computer.</p>
+      <figure class="paste">
+        <div role="img" aria-label="Copy “your chair is mine” from the screen, paste it, and you get “chair”.">
+          <div class="line"><small>On screen</small><span class="meow">chair </span><kbd class="copy-key">Copy</kbd></div>
+          <div class="line"><small>Pasted</small><span class="pasted">chair</span><kbd class="paste-key">Paste</kbd></div>
+          <div class="line slab"><small>On screen</small><span class="meow">chair </span></div>
+        </div>
+        <button class="replay" type="button" hidden><span data-label>Play</span><span class="sr-only"> the copy and paste sequence</span></button>
+      </figure>
     </section>
 
     <section>
-      <h2>The odds</h2>
-      <p>There are 1,728 endings, and each was dealt an answer when the font was built. For words of four letters or more, the deck was stacked like this:</p>
-      <dl>
-        {odds.map((o) => (
-          <div>
-            <dt>{o.name}</dt>
-            <dd class="share">{o.share}%</dd>
-            <dd class="example">{o.example}</dd>
-            <dd class="bar" aria-hidden="true"><span style={`width: ${(o.share / odds[0]!.share) * 100}%`}></span></dd>
+      <div class="lead">
+        <h2>While you type, it counts</h2>
+        <p>The first letter of a word picks one of 16 sounds. Each letter after it moves one step along that sound, and part of the sound repeats, so longer words get longer meows. An h starts “mrrow”. A p starts “purr”.</p>
+      </div>
+      <figure class="count">
+        <div role="img" aria-label="Typing “hellooooo” draws m, mr, mrr, mrro, mrrow, and then one more o for every extra letter.">
+          <div class="grow meow">{prefixes(stretched).map((text) => <span>{text}</span>)}</div>
+          <div class="keys">
+            <Cat />
+            {[...stretched].map((letter, i) => (
+              <div class="key"><div class="cap">{letter}<span class:list={['lit', { loop: i > 3 }]}>{letter}</span></div></div>
+            ))}
           </div>
-        ))}
-      </dl>
-      <p>Three-letter words only get short answers. One or two letters always become something tiny, like “mrp”. Every answer is in <a href="/phrasebook/">the phrasebook</a>.</p>
+          <div class="spans"><span class="once">mrro, once</span><span class="again">o, for as long as you keep typing</span></div>
+        </div>
+        <button class="replay" type="button" hidden><span data-label>Play</span><span class="sr-only"> the counting sequence</span></button>
+      </figure>
+    </section>
+
+    <section>
+      <div class="lead">
+        <h2>When the word ends, it judges</h2>
+        <p>Under the meow, the font walks a map of 64 numbered states. Each letter picks the next state from the one before it. When a space or full stop arrives, the last state and the last letter decide the answer.</p>
+      </div>
+      <figure class="map" data-walks={JSON.stringify(walks)}>
+        <div class="pick" role="group" aria-label="Word to follow">
+          {walks.map((w, i) => <button class="button" type="button" data-word aria-pressed={i === 0 ? 'true' : 'false'}>{w.word}</button>)}
+          <button class="replay" type="button" hidden><span data-label>Play</span><span class="sr-only"> the state map sequence</span></button>
+        </div>
+        <div class="result" aria-hidden="true">
+          <ol class="chips">
+            {path.map((state, i) => <li><b>{word[i]}</b><span>{state}</span></li>)}
+            <li class="space"><b>space</b></li>
+          </ol>
+          <div class="grow meow">{prefixes(`${word} `).map((text) => <span>{text}</span>)}</div>
+        </div>
+        <div class="heads" aria-hidden="true"><span>1st letter</span><span>2nd</span><span>3rd</span><span>4th and on</span></div>
+        <div class="board" role="img" aria-label={`The word ${word} passes through states ${path.join(', ')}. Then the font draws: ${answer}.`}>
+          <div class="states">{Array.from({ length: 64 }, (_, state) => <span>{state}</span>)}</div>
+          <svg viewBox="0 0 800 400" preserveAspectRatio="none">
+            {path.slice(1).map((state, i) => <path class="leg" d={`M${middle(path[i]!)}L${middle(state)}`} />)}
+          </svg>
+          {path.map((state) => <div class="light" style={`left: ${column(state) * 12.5}%; top: ${row(state) * 12.5}%`}><span class="lit">{state}</span></div>)}
+          <div class="walker" style={`--column: ${column(path.at(-1)!) * 100}%; --row: ${row(path.at(-1)!) * 100}%`}><Cat /></div>
+        </div>
+      </figure>
+      <p>So it looks random, but it isn’t. Each word ends in the same place every time, on every computer.</p>
+    </section>
+
+    <section class="split">
+      <div>
+        <h2>The odds</h2>
+        <p>There are 1,728 endings, and each was dealt an answer when the font was built. For words of four letters or more, every hundred cards were stacked like this.</p>
+        <p>Three-letter words only get short answers. One or two letters always become something tiny, like “mrp”. Every answer is in <a href="/phrasebook/">the phrasebook</a>.</p>
+      </div>
+      <figure class="odds">
+        <dl>
+          {odds.map((o) => (
+            <div>
+              <dt>{o.name}</dt>
+              <dd class="share">{o.share}%</dd>
+              <dd class="example">{o.example}</dd>
+              <dd class:list={['cards', { keeps: o.kind === 'sound' }]} aria-hidden="true">{Array.from({ length: o.share }, () => <span class="card"></span>)}</dd>
+            </div>
+          ))}
+        </dl>
+        <button class="replay" type="button" hidden><span data-label>Play</span><span class="sr-only"> the dealing sequence</span></button>
+      </figure>
     </section>
 
     <section>
       <h2>What the cat leaves alone</h2>
+      <figure class="leaves">
+        <div class="street" role="img" aria-label="12:30 and Привет stay as they are. HELLO becomes MRROW, and three dots become paw prints.">
+          <span>12:30</span>
+          <span>Привет</span>
+          <span class="swap"><span class="before">HELLO</span><span class="after meow">HELLO</span></span>
+          <span class="swap"><span class="before">...</span><span class="after meow">...</span></span>
+          <Cat />
+        </div>
+        <button class="replay" type="button" hidden><span data-label>Play</span><span class="sr-only"> the leaves alone sequence</span></button>
+      </figure>
       <ul>
         <li><strong>Numbers and symbols.</strong> 12:30 is still 12:30.</li>
         <li><strong>Other alphabets.</strong> Привет stays Привет. Accented Latin letters count as plain ones.</li>
@@ -132,26 +196,23 @@ const schema = {
 </Page>
 
 <script>
-  const input = document.querySelector<HTMLInputElement>('#word')!;
-  const output = document.querySelector('output')!;
-  const show = () => (output.textContent = input.value || 'nothing');
-  input.addEventListener('input', show);
-  show(); // Browsers can restore an old value on reload.
+  import '../scripts/how-it-works';
 </script>
 
 <style>
   h1 { font-size: clamp(34px, 5.4vw, 72px); max-width: 15ch; }
   .intro { padding-top: clamp(24px, 5vh, 64px); }
   .intro p { margin-top: 24px; max-width: 56ch; color: var(--quiet); }
-  section { max-width: 760px; }
-  section + section { padding-top: clamp(64px, 8vw, 104px); }
-  section > p, section > ul, .scroll { margin-top: 18px; }
-  section > p { max-width: 62ch; }
+  section + section { padding-top: clamp(88px, 11vw, 152px); }
+  section > p, section > ul, .split p, .lead p { margin-top: 18px; max-width: 62ch; }
   section > p + .button { margin-top: 28px; margin-right: 8px; }
+  .split { display: grid; grid-template-columns: 5fr 7fr; gap: 40px clamp(32px, 7vw, 112px); align-items: start; }
+  .split > * { min-width: 0; }
+  @media (max-width: 900px) { .split { grid-template-columns: minmax(0, 1fr); } }
 
-  .intro + .try { max-width: none; padding-top: clamp(40px, 6vw, 64px); }
+  .intro + .try { padding-top: clamp(40px, 6vw, 64px); }
   .try label, .try p { color: var(--quiet); font-size: 15px; }
-  .try p { margin-top: 12px; }
+  .try p { margin-top: 12px; max-width: none; }
   output { color: var(--ink); overflow-wrap: anywhere; }
   input {
     display: block; width: 100%; margin-top: 8px; padding: 0 0 0.15em; border: 0; border-bottom: 2px solid var(--edge); border-radius: 0; background: none;
@@ -159,21 +220,81 @@ const schema = {
   }
   input:focus-visible { outline: none; border-bottom-color: var(--focus); }
 
-  .scroll { overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; text-align: left; }
-  th { color: var(--quiet); font-size: 15px; font-weight: 400; }
-  th { white-space: nowrap; }
-  th, td { padding: 10px 24px 10px 0; border-bottom: 1px solid var(--line); }
-  td { font-size: clamp(18px, 2vw, 24px); font-variant-numeric: tabular-nums; white-space: nowrap; }
-  td:nth-child(2) { color: var(--quiet); }
-  td:last-child { width: 60%; font-weight: 600; }
+  .lead + figure { margin-top: clamp(32px, 4vw, 56px); }
+  .replay { min-height: 44px; padding: 0; border: 0; background: none; color: var(--quiet); font-size: 15px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; cursor: pointer; }
+  @media (hover: hover) { .replay:hover { color: var(--ink); } }
 
-  dl { margin-top: 24px; }
+  /* Every state of a growing word lies on the same spot. The last one is how it ends. */
+  .grow { display: grid; font-weight: 600; line-height: 1.1; white-space: pre; }
+  .grow span { grid-area: 1 / 1; justify-self: start; transform-origin: 0 60%; }
+  .grow span:not(:last-child) { opacity: 0; }
+
+  .paste > div { position: relative; }
+  .line { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; align-content: center; gap: 2px 16px; height: 116px; border-top: 1px solid var(--line); }
+  .line small { grid-column: 1 / -1; color: var(--quiet); font-size: 15px; }
+  .line > span { justify-self: start; padding-inline: 8px; margin-left: -8px; font-size: clamp(24px, 3.4vw, 42px); font-weight: 600; line-height: 1.2; white-space: pre; }
+  .slab { position: absolute; inset: 0 0 auto; border-color: transparent; clip-path: inset(0 100% 0 0); }
+  .slab small { visibility: hidden; }
+  .slab > span { background: var(--fur); color: #0a0a0a; }
+  kbd { padding: 9px 13px; border: 1px solid var(--key-edge); border-radius: 9px; background: var(--key); box-shadow: 0 5px 0 var(--key-edge); color: var(--quiet); font: inherit; font-size: 14px; line-height: 1; }
+
+  .count { --cat-size: 2; }
+  .count .grow { font-size: clamp(44px, 10.5vw, 136px); letter-spacing: 0; }
+  .keys { position: relative; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); margin-top: clamp(72px, 8vw, 96px); padding: clamp(6px, 1.2vw, 14px) 0; border-radius: clamp(12px, 2vw, 26px); background: var(--board); }
+  .count :global(.cat) { bottom: 100%; left: 0; width: calc(100% / 9); margin-bottom: -8px; transform: translateX(800%); }
+  .key { padding: 0 clamp(2px, 0.4vw, 5px) 5px; }
+  .cap { position: relative; display: grid; place-items: center; height: clamp(44px, 7.4vw, 88px); border-radius: clamp(7px, 1vw, 12px); background: var(--key); box-shadow: 0 5px 0 var(--key-edge); color: var(--quiet); font-size: clamp(17px, 2.4vw, 28px); font-weight: 500; }
+  .cap .lit { position: absolute; inset: 0; display: grid; place-items: center; border-radius: inherit; background: var(--ink); color: var(--bg); }
+  .cap .loop { background: var(--fur); color: #0a0a0a; }
+  .spans { display: grid; grid-template-columns: 4fr 5fr; margin-top: 12px; color: var(--quiet); font-size: 15px; line-height: 1.35; }
+  .spans span { margin-inline: clamp(2px, 0.4vw, 5px); padding-top: 10px; border-top: 2px solid var(--ink); }
+  .spans .again { border-color: var(--fur); }
+
+  .pick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .pick .button[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  .pick .replay { margin-left: 12px; }
+  .heads { display: grid; grid-template-columns: 1fr 1fr 2fr 4fr; margin-top: 28px; color: var(--quiet); font-size: 14px; line-height: 1.3; }
+  .heads span { padding-inline: 4px; }
+  .map .board { position: relative; aspect-ratio: 2; margin-top: 8px; border-radius: clamp(10px, 1.6vw, 20px); background: var(--board); }
+  .states { display: grid; grid-auto-flow: column; grid-template: repeat(8, minmax(0, 1fr)) / repeat(8, minmax(0, 1fr)); height: 100%; }
+  .states span, .map .lit { display: grid; place-items: center; margin: clamp(1.5px, 0.35vw, 4px); border-radius: clamp(4px, 0.8vw, 10px); font-size: clamp(11px, 1.5vw, 19px); font-variant-numeric: tabular-nums; line-height: 1; }
+  .states span { background: var(--key); box-shadow: 0 clamp(1px, 0.25vw, 3px) 0 var(--key-edge); color: var(--quiet); }
+  .map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .leg { fill: none; stroke: var(--fur); stroke-width: 5; stroke-linecap: round; }
+  .light { position: absolute; display: grid; width: 12.5%; height: 12.5%; }
+  .map .lit { background: var(--fur); color: #0a0a0a; font-weight: 600; }
+  .walker { position: absolute; inset: 0; pointer-events: none; }
+  /* It stands on the top edge of a key, so the number stays readable. */
+  .map :global(.cat) { top: 0; left: 0; display: grid; align-items: start; width: 12.5%; height: 12.5%; transform: translate(var(--column), var(--row)); --cat-size: 1.75; }
+  .map :global(.hop) { margin-top: -24px; }
+
+  .result { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 20px clamp(24px, 4vw, 64px); margin-top: 24px; }
+  .chips { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .chips li { display: grid; justify-items: center; align-content: center; min-width: 44px; margin: 0; padding: 8px 6px; border: 1px solid var(--line); border-radius: 9px; line-height: 1.2; }
+  .chips b { font-weight: 600; }
+  .chips span { color: var(--quiet); font-size: 14px; font-variant-numeric: tabular-nums; }
+  .chips .space { padding-inline: 12px; }
+  .result .grow { font-size: clamp(32px, 5vw, 64px); }
+  @media (max-width: 700px) { .map :global(.cat) { --cat-size: 1.25; } .map :global(.hop) { margin-top: -28px; } .map .board { aspect-ratio: 5 / 4; } .leg { stroke-width: 10; } }
+  @media (max-width: 900px) { .result { grid-template-columns: minmax(0, 1fr); } }
+
   dl > div { display: grid; grid-template-columns: 1fr 1fr 4ch; gap: 8px 16px; align-items: baseline; padding-block: 14px; border-top: 1px solid var(--line); }
   .example { color: var(--quiet); }
   .share { order: 1; font-variant-numeric: tabular-nums; text-align: right; }
-  .bar { order: 2; grid-column: 1 / -1; }
-  .bar span { display: block; height: 6px; border-radius: 6px; background: var(--fur); }
+  /* One card is one percent, so the rows compare like bars. */
+  .cards { order: 2; grid-column: 1 / -1; display: grid; grid-template-columns: repeat(48, minmax(0, 1fr)); }
+  .card { height: 26px; margin-right: 2px; border-radius: 2px; background: var(--fur); }
+  .keeps .card { background: var(--edge); }
+
+  .leaves { --cat-size: 2; --cat-width: 64px; }
+  @media (max-width: 700px) { .count, .leaves { --cat-size: 1.25; --cat-width: 40px; } }
+  .street { position: relative; display: flex; gap: 0.3em; justify-content: space-between; align-items: baseline; padding: 88px calc(var(--cat-width) + 8px) 10px 0; border-bottom: 2px solid var(--edge); font-size: clamp(20px, 5.4vw, 72px); font-weight: 600; line-height: 1.15; }
+  .swap { display: inline-grid; }
+  .swap > span { grid-area: 1 / 1; }
+  .before { opacity: 0; }
+  .leaves :global(.cat) { bottom: 0; left: 0; width: calc(100% - var(--cat-width)); transform: translateX(100%); }
+
+  .leaves :global(.sprite) { margin-inline: calc((var(--cat-width) - 32px) / 2) auto; }
 
   ul { padding-left: 1.1em; }
   li + li { margin-top: 10px; }

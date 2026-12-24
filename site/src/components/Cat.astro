@@ -1,0 +1,23 @@
+---
+/** Oneko's sprite, still or running to the right. The page sets --sheet; scripts/how-it-works.ts swaps the two. */
+---
+
+<span class="cat" aria-hidden="true">
+  <span class="hop">
+    <span class="sprite">
+      <span class="sit"></span>
+      <span class="run"><span class="legs"></span></span>
+    </span>
+  </span>
+</span>
+
+<style>
+  .cat, .hop, .sprite { display: block; }
+  .cat { position: absolute; z-index: 1; pointer-events: none; }
+  .sprite { position: relative; width: 32px; height: 32px; margin-inline: auto; scale: var(--cat-size, 2); transform-origin: 50% 100%; image-rendering: pixelated; }
+  .sit, .run { position: absolute; inset: 0; overflow: hidden; }
+  .sit { background: var(--sheet) -96px -96px; }
+  .run { opacity: 0; }
+  /* Both running frames, one above the other. */
+  .legs { display: block; height: 128px; background: var(--sheet) -96px 0; }
+</style>
