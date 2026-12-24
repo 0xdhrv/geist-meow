@@ -1,3 +1,4 @@
+import json
 import random
 import re
 import unittest
@@ -8,6 +9,7 @@ from fontTools.ttLib import TTFont
 
 from build import BOOK, KITTEN, SOURCE, Sound
 from say import FONTS, load, say, shape
+from triggers import OUT as TRIGGERS, triggers
 
 STATIC, VARIABLE = "GeistMeow-Regular.ttf", "GeistMeow-Variable.ttf"
 SOUNDS = [Sound(i, p) for i, p in enumerate(BOOK["sounds"])]
@@ -87,6 +89,16 @@ class Modes(unittest.TestCase):
             plain = [(i.codepoint, p.x_advance, i.cluster) for i, p in zip(buf.glyph_infos, buf.glyph_positions)]
             for font in (STATIC, VARIABLE):
                 self.assertEqual(shape(text, font, calt=False, liga=True, **features), plain)
+
+
+class Phrasebook(unittest.TestCase):
+    def test_the_page_matches_the_font(self):
+        self.assertEqual(json.loads(TRIGGERS.read_text()), triggers())
+
+    def test_every_phrase_has_a_word(self):
+        for deck in triggers().values():
+            for phrase in deck:
+                self.assertTrue(phrase["words"], phrase["text"])
 
 
 class Files(unittest.TestCase):

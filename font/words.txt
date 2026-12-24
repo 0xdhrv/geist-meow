@@ -1,0 +1,63 @@
+# Words the phrasebook page may show as triggers, best first.
+i a we he me my you it is am be do go so up us at in on by to of or no hi ok oh if an as cat dog mum dad boss
+chair table coffee tea milk bread butter cheese pizza pasta salad soup sugar lunch dinner breakfast snack cake
+cookie chocolate banana apple orange lemon potato tomato onion garlic pepper chicken fish burger noodle rice
+egg toast honey jam wine beer water juice glass bottle kitchen fridge oven spoon fork knife plate bowl cup mug
+monday tuesday wednesday thursday friday saturday sunday weekend january february march april may june july
+august september october november december today tomorrow yesterday tonight morning afternoon evening night
+week month year hour minute second summer winter spring autumn holiday birthday christmas party vacation work
+office meeting manager email laptop keyboard mouse screen phone password deadline invoice budget salary report
+project team client customer contract interview letter résumé cover experience detail pressure calendar
+schedule spreadsheet presentation slide printer paper pencil pen desk job career promotion colleague company
+business money bank price discount hello goodbye please thanks thank sorry welcome dear regards sincerely
+cheers yes maybe never always sometimes really very quite actually literally honestly obviously basically
+probably perhaps love hate like want need think know feel hope wish dream believe remember forget understand
+agree happy sad angry tired hungry bored excited nervous proud busy funny beautiful pretty clever boring
+perfect great good bad nice awesome terrible amazing weird strange normal important urgent serious simple easy
+difficult hard impossible possible house home room bedroom bathroom garden window door floor ceiling wall roof
+stairs sofa couch pillow blanket bed lamp carpet curtain mirror shower towel soap toilet laundry vacuum dishes
+cleaning mother father sister brother son daughter baby child children kids family friend friends neighbour
+grandma grandpa uncle aunt cousin person human doctor teacher student artist writer designer developer
+engineer lawyer nurse chef driver pilot king queen car bus train plane bike boat taxi ticket airport station
+hotel travel trip journey map road street bridge city town village country world beach mountain river lake
+ocean forest island desert sky sun moon star cloud rain snow wind storm weather thunder rainbow animal bird
+horse cow pig sheep duck rabbit tiger lion bear elephant monkey snake spider kitten puppy whale shark dolphin
+penguin frog bee butterfly book story poem song music movie film game football tennis guitar piano drum dance
+picture photo camera painting colour red blue green yellow purple pink grey gold silver body head hair face
+eye ear nose mouth tooth teeth tongue neck shoulder arm hand finger leg knee foot feet heart brain stomach
+skin bone run walk jump swim climb sit stand sleep wake eat drink cook clean wash write read draw sing listen
+hear watch look see talk speak speaking shout whisper laugh laughing smile smiling fight kiss hug play playing
+win lose buy sell pay send receive open close start stop finish begin begun wait hurry break fix build make
+making take taking give giving bring carry push pull throw catch drop hold hide find search help ask answer
+call text type typing delete copy paste save print share post reply follow download upload login logout update
+install restart shirt shoes socks hat coat jacket dress trousers jeans skirt sweater scarf gloves umbrella bag
+wallet keys ring glasses school university lesson homework exam science history maths language word sentence
+paragraph chapter grammar spelling typo font design internet website computer software hardware robot battery
+charger cable wifi bluetooth browser button server database code bug feature release version test testing
+error warning problem solution question idea plan goal success failure mistake secret surprise mystery
+adventure magic ghost monster dragon wizard princess pirate ninja zombie planet rocket space universe
+apartment building elevator supermarket restaurant hospital library museum theatre cinema church castle farm
+factory market shop store pharmacy bakery one two three four five six seven eight nine ten eleven twelve
+twenty thirty hundred thousand million first third last next bow tie box fox sandwich pancake waffle popcorn
+mushroom broccoli carrot cucumber avocado strawberry blueberry raspberry pineapple mango peach cherry grape
+melon coconut almond peanut walnut vanilla cinnamon ginger mustard ketchup mayonnaise vinegar early late fast
+slow quick loud quiet soft heavy light dark bright cold hot warm cool wet dry dirty fresh old young new big
+small tall short long wide narrow deep empty full rich cheap expensive free strong weak sharp smooth rough
+round square alphabet bicycle motorcycle helicopter submarine telescope microscope volcano earthquake
+hurricane tornado avalanche waterfall friendship happiness sadness kindness darkness weakness freedom kingdom
+wisdom boredom childhood neighbourhood relationship leadership membership championship shopping gardening
+swimming running reading writing cooking driving waiting sleeping dreaming thinking working drinking eating
+singing dancing fishing feeding parking wedding closed opened painted wanted needed started finished waited
+invited wasted deleted married buried hurried worried tried fried tax fax relax index syntax lynx phoenix
+matrix mix wax truth youth south north earth birth breath health wealth strength growth cloth bath path bench
+branch punch brunch crunch launch inch ranch pouch touch drama panda opera agenda taco radio studio video hero
+zero echo casino disco kilo logo s x ad id hm ah pa la os ut sync logic relic manic ethic influx sides apply
+area days security memory category summary property repository entirely extended void wrapped mind card
+rebuild times address pass dump progress menu cuff rickshaw toff and its fed kid contain again plain learn
+motion okra asterisk archaic channel hull verbatim blob grab stub dumb off top tab returned mode source true
+were once made core quote move profile bingo dingo lingo stack parallel classic trick around sorted file their
+later prior everything beginning along meaning class might compact strict interest conflict collect somehow
+number column unknown alpha quota arena being doing going explaining improving been even turn upon warn yarn
+will useful well protocol since ignore figure nature group lookup static backup panic pickup shell self show
+kebab verb gamma adverb direct event expect recent lots accomplish block link track click clock stuck main
+spin pip access ways fill tell turns fall regular circular proof downpour

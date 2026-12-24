@@ -1,4 +1,9 @@
 <footer>
+  <nav aria-label="Pages">
+    <a href="/">Home</a>
+    <a href="/how-it-works/">How it works</a>
+    <a href="/phrasebook/">Phrasebook</a>
+  </nav>
   <p>
     Made by <a href="https://dhrv.pw" rel="author">Dhruv Suthar</a> from{' '}
     <a href="https://github.com/vercel/geist-font">Geist</a>, under the <a href="/fonts/OFL.txt">Open Font License</a>.
@@ -9,5 +14,8 @@
 
 <style>
   footer { padding-block: clamp(96px, 12vw, 160px) 48px; color: var(--quiet); font-size: 15px; }
+  nav { display: flex; flex-wrap: wrap; gap: 0 24px; margin-bottom: 12px; }
+  nav a { padding-block: 11px; color: var(--ink); text-decoration: none; }
+  @media (hover: hover) { nav a:hover { text-decoration: underline; } }
   p { max-width: 60ch; }
 </style>

@@ -3,16 +3,12 @@ import CatKeyboard from '../components/CatKeyboard.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import Page from '../layouts/Page.astro';
-import phrasebook from '../../../font/phrasebook.toml?raw';
+import { sounds } from '../phrasebook';
 
 const letter = 'Dear hiring manager, I am very detail oriented and work well under pressure.';
 const shortLetter = 'Dear hiring manager, I am very detail oriented.';
 const typing = ['h', 'he', 'hel', 'hell', 'hello'];
 const words = ['important', 'manager', 'Monday', 'weekend', 'chair', 'production'];
-// The font's own table of sounds: "me(o)w" = "tm" means words starting with t or m.
-const sounds = [...phrasebook.split('[pounce]')[0]!.matchAll(/^"(\w+)\((\w+)\)(\w)" = "(\w+)"/gm)].map(
-  ([, start, loop, end, keys]) => ({ id: `${start}(${loop})${end}`, text: `${start}${loop}${end}`, keys: [...keys!] }),
-);
 const css = `@font-face {
   font-family: "Geist Meow";
   src: url("/fonts/GeistMeow-Variable.woff2") format("woff2");
@@ -96,7 +92,7 @@ const schema = {
       </dl>
     </section>
 
-    <section class="board" data-board>
+    <section class="board" id="sounds" data-board>
       <h2>Hear all {sounds.length} of them</h2>
       <p class="lead">The first letter of a word decides what the cat says out loud, too. Longer words get longer meows.</p>
       <div class="pads">
@@ -109,7 +105,7 @@ const schema = {
     <section class="split">
       <div>
         <h2>Finish a word and it may pounce</h2>
-        <p>About half of finished words turn into cat words, taunts, quotes or a face full of keyboard. The same word always gets the same answer. <a href="/how-it-works/">See how the cat decides</a>.</p>
+        <p>About half of finished words turn into cat words, taunts, quotes or a face full of keyboard. The same word always gets the same answer. <a href="/how-it-works/">See how the cat decides</a>, or read <a href="/phrasebook/">everything it can say</a>.</p>
       </div>
       <dl class="words">
         {/* A no-break space ends the word without leaving a gap to trim. */}
@@ -163,7 +159,8 @@ const schema = {
   textarea {
     display: block; width: 100%; margin: clamp(20px, 3vh, 32px) 0 0; padding: 0 0 0.2em; border: 0; border-bottom: 2px solid transparent;
     resize: none; background: none; field-sizing: content; min-height: 3.36em;
-    font-size: clamp(27px, 4.1vw, 56px); font-weight: 500; line-height: 1.12;
+    /* On the narrowest phones, small enough that no phrase is split across lines. */
+    font-size: min(clamp(27px, 4.1vw, 56px), (100vw - 2 * var(--gutter)) / 11.2); font-weight: 500; line-height: 1.12;
     caret-color: var(--focus); overflow-wrap: anywhere;
   }
   textarea:focus-visible { outline: none; border-bottom-color: var(--focus); }

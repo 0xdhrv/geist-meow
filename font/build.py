@@ -362,6 +362,7 @@ def build():
             archive.write(path, path.name)
             print(f"{path.stat().st_size / 1024:7.0f} KB  {path.name}")
         archive.write(ROOT / "source" / "OFL.txt", "OFL.txt")
+    subprocess.run([sys.executable, ROOT / "triggers.py"], check=True)
 
 
 if __name__ == "__main__":

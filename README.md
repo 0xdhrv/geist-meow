@@ -8,6 +8,8 @@
     ·
     <a href="https://geist-meow.dhrv.pw/how-it-works/">How it works</a>
     ·
+    <a href="https://geist-meow.dhrv.pw/phrasebook/">Phrasebook</a>
+    ·
     <a href="./site/public/fonts/GeistMeow.zip">Download</a>
   </p>
   <br />
@@ -80,7 +82,9 @@ python3 -m venv .venv
 | `.venv/bin/python -m unittest`            | Test the built fonts                              |
 | `.venv/bin/python loop.py`                | Redraw `docs/loop.svg`, the picture at the top    |
 
-New phrases move the old ones to different words. To deal them again, change `SEED` in `build.py`.
+New phrases move the old ones to different words. To deal them again, change `SEED` in `build.py`. The
+build also looks up words that set off each phrase, for the site's phrasebook page. If it can't find one,
+add more to [`font/words.txt`](./font/words.txt).
 
 ## Run the site
 

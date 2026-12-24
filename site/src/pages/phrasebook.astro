@@ -1,0 +1,135 @@
+---
+import book from '../assets/triggers.json';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import Page from '../layouts/Page.astro';
+import { sounds } from '../phrasebook';
+
+const decks = [
+  { name: 'Taunts', note: 'From words of three letters or more.', phrases: book.taunts },
+  { name: 'Cat philosophy', note: 'Rare. Only from words of four letters or more.', phrases: book.quotes },
+  { name: 'Things cats think about', note: 'From words of three letters or more.', phrases: book.words },
+  { name: 'The whole cat lies down', note: 'Not a typo. That is where it sat.', phrases: book.mash },
+  { name: 'Tiny words', note: 'One or two letters always become one of these.', phrases: book.tiny },
+];
+const total = new Set(decks.flatMap((d) => d.phrases.map((p) => p.text))).size;
+
+const title = 'Geist Meow phrasebook · Everything the cat can say';
+const description = `All ${total} phrases and ${sounds.length} sounds in Geist Meow, with the words that set them off. Type “boss” and the cat says “I sat on it”.`;
+const at = (path: string) => new URL(path, Astro.site).href;
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage', name: 'Geist Meow phrasebook', description, url: at('/phrasebook/'), inLanguage: 'en',
+      author: { '@type': 'Person', '@id': 'https://dhrv.pw/#person', name: 'Dhruv Suthar', url: 'https://dhrv.pw' },
+      about: { '@id': at('/#font') },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Geist Meow', item: at('/') },
+        { '@type': 'ListItem', position: 2, name: 'Phrasebook', item: at('/phrasebook/') },
+      ],
+    },
+  ],
+};
+---
+
+<Page {title} {description}>
+  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <noscript slot="head"><style is:inline>[data-lookup] { display: none !important; }</style></noscript>
+  <Header />
+
+  <main>
+    <section class="intro">
+      <h1>Everything the cat can say</h1>
+      <p>{total} phrases and {sounds.length} sounds. Under each phrase are words that become it when you finish typing them.</p>
+    </section>
+
+    <div class="lookup" data-lookup>
+      <label for="find">Look up a word or a phrase</label>
+      <input id="find" type="search" placeholder="boss" spellcheck="false" autocomplete="off" autocapitalize="off" maxlength="40" />
+      <p class="answer"><span aria-live="polite" data-count></span> <span data-says hidden>The cat says: <span class="meow" data-drawn></span></span></p>
+    </div>
+
+    {decks.map((deck) => (
+      <section data-deck>
+        <h2>{deck.name}</h2>
+        <p class="note">{deck.note}</p>
+        <dl>
+          {deck.phrases.map((p) => <div data-phrase={p.text.toLowerCase()} data-words={p.words.join(' ')}><dt>{p.text}</dt><dd>{p.words.join(', ')}</dd></div>)}
+        </dl>
+      </section>
+    ))}
+
+    <section data-sounds>
+      <h2>Sounds</h2>
+      <p class="note">What you see until the word ends. The first letter picks it. <a href="/#sounds">Hear them all</a>.</p>
+      <dl>
+        {sounds.map((s) => <div><dt>{s.text}</dt><dd>words starting with {s.keys.join(', ')}</dd></div>)}
+      </dl>
+    </section>
+
+    <section>
+      <h2>Why always the same answer?</h2>
+      <p class="note">Nothing here is random. <a href="/how-it-works/">See how the font decides</a>, or put the cat on your own keyboard.</p>
+      <a class="button solid" href="/fonts/GeistMeow.zip" download>Download the font</a>
+    </section>
+  </main>
+
+  <Footer />
+</Page>
+
+<script>
+  const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
+  const input = $<HTMLInputElement>('#find');
+  const phrases = [...document.querySelectorAll<HTMLElement>('[data-phrase]')];
+  const decks = [...document.querySelectorAll<HTMLElement>('[data-deck]')];
+
+  function find() {
+    const query = input.value.trim().toLowerCase().replaceAll('’', "'");
+    let shown = 0;
+    for (const p of phrases) {
+      const match = p.dataset.phrase!.includes(query) || p.dataset.words!.split(' ').some((w) => w.startsWith(query));
+      p.hidden = !match;
+      if (match) shown++;
+    }
+    for (const d of decks) d.hidden = !d.querySelector('[data-phrase]:not([hidden])');
+    $('[data-sounds]').hidden = query !== '';
+    $('[data-count]').textContent = !query ? '' : shown ? `${shown} found.` : 'Not listed here.';
+    $('[data-says]').hidden = !query;
+    // The no-break space ends the last word, so the cat gives its answer.
+    $('[data-drawn]').textContent = `${input.value.trim()}\u00a0`;
+  }
+  input.addEventListener('input', find);
+  find(); // Browsers can restore an old search on reload.
+</script>
+
+<style>
+  h1 { font-size: clamp(34px, 5.4vw, 72px); }
+  .intro { padding-top: clamp(24px, 5vh, 64px); }
+  .intro p { margin-top: 24px; max-width: 56ch; color: var(--quiet); }
+
+  .lookup { padding-top: clamp(32px, 5vw, 56px); }
+  label { color: var(--quiet); font-size: 15px; }
+  input {
+    display: block; width: 100%; margin-top: 8px; padding: 0 0 0.2em; border: 0; border-bottom: 2px solid var(--edge); border-radius: 0; background: none; appearance: none;
+    font-size: clamp(28px, 4vw, 48px); font-weight: 500; line-height: 1.2; caret-color: var(--focus);
+  }
+  input::placeholder { color: var(--edge); opacity: 1; }
+  input:focus-visible { outline: none; border-bottom-color: var(--focus); }
+  .answer { min-height: 1.55em; margin-top: 12px; color: var(--quiet); }
+  .answer .meow { color: var(--ink); font-weight: 600; overflow-wrap: anywhere; }
+
+  [hidden] { display: none !important; }
+  section:not(.intro) { padding-top: clamp(56px, 7vw, 88px); }
+  .note { margin-top: 12px; color: var(--quiet); }
+  .note + .button { margin-top: 24px; }
+  dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(20px, 3vw, 40px); margin-top: 28px; }
+  dl > div { padding-block: 16px 20px; border-top: 1px solid var(--line); }
+  dt { font-size: clamp(19px, 1.7vw, 23px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; overflow-wrap: anywhere; }
+  dd { margin-top: 6px; color: var(--quiet); font-size: 15px; }
+  @media (max-width: 900px) { dl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 480px) { dl { grid-template-columns: minmax(0, 1fr); } }
+</style>
