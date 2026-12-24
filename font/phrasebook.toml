@@ -1,0 +1,65 @@
+# Everything the cat can say. Edit, then run build.py.
+
+# Sounds grow with the word being typed: prefix(loop)end.
+# "me(o)w" draws m, me, mew, meow, meoow, meooow...
+# The first letter of the word picks the sound.
+[sounds]
+"me(o)w" = "tm"
+"me(e)w" = "ay"
+"mre(o)w" = "n"
+"pu(r)r" = "sp"
+"mr(r)p" = "wr"
+"nya(a)n" = "iv"
+"me(i)w" = "o"
+"mrro(o)w" = "h"
+"pr(r)t" = "bk"
+"mia(o)w" = "cu"
+"bl(e)p" = "f"
+"hs(s)s" = "djx"
+"ml(e)m" = "l"
+"ek(ek)k" = "e"
+"yo(w)l" = "g"
+"zz(z)z" = "qz"
+
+# When a word is finished (space or punctuation), the cat may pounce and swap
+# it for one of these. Words of one or two letters always become a tiny one.
+[pounce]
+tiny = ["mew", "mrp", "prr", "hm", "meh", "psst", "no", "mine", "ow", "nya", "eep", "zzz"]
+
+words = [
+  "tuna", "loaf", "zoomies", "whiskers", "beans", "treats", "nap", "catnip",
+  "biscuits", "box", "string", "birb", "laser", "sunbeam", "3am", "scritches",
+  "churu", "murder mittens", "floof", "hairball", "the void", "tail", "vacuum",
+  "chonk", "boop", "pspsps", "snacks", "belly trap",
+]
+
+taunts = [
+  "feed me, human", "I saw that", "no", "wrong", "my keyboard now",
+  "bow to me", "pet me", "stop petting me", "open the door", "close the door",
+  "your chair is mine", "I bite", "try harder", "is that all", "fetch it yourself",
+  "you type loudly", "knocked it over", "clean my box", "worship me", "not impressed",
+  "I sat on it", "that was ugly", "deadlines are toys", "more tuna", "silence, human",
+  "I own you", "delete this", "you may leave", "I licked that", "late again",
+]
+
+quotes = [
+  "I nap, therefore I am", "if I fits, I sits", "gravity needs testing",
+  "every cup must fall", "home is where I shed", "I came, I saw, I slept",
+  "to err is human", "trust no closed door", "sleep now, judge later",
+  "one more nap", "all laps are temporary", "the bowl is half empty",
+]
+
+# What it looks like when the whole cat lies down.
+mash = [
+  "jkl;;;;;", "ghhhhhhhh", "fffffff", "asdfghj", "]]]]]]]", "vbnmmmmm",
+  ";;;;;;lll", "qqqqqqw", "lkjhgf", "/////////", "uiiiiiii", "=====-",
+]
+
+# How often each kind turns up once a word is finished, in parts per hundred.
+# "sound" keeps whatever the word was already meowing.
+[mix]
+sound = 48
+words = 18
+taunts = 19
+quotes = 7
+mash = 8
