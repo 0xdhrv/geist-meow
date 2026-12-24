@@ -1,0 +1,182 @@
+---
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import Page from '../layouts/Page.astro';
+import phrasebook from '../../../font/phrasebook.toml?raw';
+
+const title = 'How Geist Meow works · A cat made of ligature rules';
+const description = 'Geist Meow has no script and no randomness. See how OpenType contextual alternates turn a word into a meow, and how the font picks its answer.';
+
+// Which states "chair" passes through in the built font.
+const steps = [
+  { letter: 'c', state: 2, drawn: 'm' },
+  { letter: 'h', state: 11, drawn: 'mi' },
+  { letter: 'a', state: 30, drawn: 'mia' },
+  { letter: 'i', state: 42, drawn: 'miaw' },
+  { letter: 'r', state: 61, drawn: 'miaow' },
+];
+
+const about: Record<string, [name: string, example: string]> = {
+  sound: ['Keeps its meow', 'purrrr'],
+  taunts: ['A taunt', 'open the door'],
+  words: ['A cat word', 'murder mittens'],
+  mash: ['A face full of keyboard', 'ghhhhhhhh'],
+  quotes: ['Cat philosophy', 'if I fits, I sits'],
+};
+const odds = [...phrasebook.split('[mix]')[1]!.matchAll(/^(\w+) = (\d+)/gm)]
+  .map(([, kind, share]) => ({ share: Number(share), name: about[kind!]![0], example: about[kind!]![1] }))
+  .sort((a, b) => b.share - a.share);
+
+const at = (path: string) => new URL(path, Astro.site).href;
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'TechArticle', headline: 'How Geist Meow works', description, url: at('/how-it-works/'), image: at('/og.png'), inLanguage: 'en',
+      author: { '@type': 'Person', '@id': 'https://dhrv.pw/#person', name: 'Dhruv Suthar', url: 'https://dhrv.pw' },
+      about: { '@id': at('/#font') },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Geist Meow', item: at('/') },
+        { '@type': 'ListItem', position: 2, name: 'How it works', item: at('/how-it-works/') },
+      ],
+    },
+  ],
+};
+---
+
+<Page {title} {description}>
+  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <Header />
+
+  <main>
+    <section class="intro">
+      <h1>There is no script. The cat is in the font.</h1>
+      <p>Fonts can swap one letter shape for another depending on its neighbours. That’s how “fi” joins up in a book. Geist Meow uses the same feature to sit on your keyboard.</p>
+    </section>
+
+    <section class="try" data-try>
+      <label for="word">Type a word, then press space</label>
+      <input id="word" class="meow" value="chair" spellcheck="false" autocomplete="off" autocapitalize="off" maxlength="40" />
+      <p>Your computer still has: <output for="word">chair</output></p>
+    </section>
+
+    <section>
+      <h2>Your text never changes</h2>
+      <p>The font only decides what gets drawn. Copy it, search it or paste it somewhere else and you get the letters you typed. The feature is called contextual alternates, and most browsers and design apps have it on by default.</p>
+    </section>
+
+    <section>
+      <h2>While you type, it counts</h2>
+      <p>The first letter of a word picks one of 16 sounds. Each letter after it moves one step along that sound, and part of the sound repeats, so longer words get longer meows. An h starts “mrrow”. A p starts “purr”.</p>
+    </section>
+
+    <section>
+      <h2>When the word ends, it judges</h2>
+      <p>Under the meow, the font walks a map of 64 numbered states. Each letter picks the next state from the one before it. When a space or full stop arrives, the last state and the last letter decide the answer.</p>
+      <div class="scroll" tabindex="0" role="region" aria-label="How the word chair is read">
+        <table>
+          <thead><tr><th scope="col">You type</th><th scope="col">State</th><th scope="col">It draws</th></tr></thead>
+          <tbody>
+            {steps.map((s) => <tr><td>{s.letter}</td><td>{s.state}</td><td>{s.drawn}</td></tr>)}
+            <tr class="end"><td>space</td><td>61 + r</td><td>your chair is mine</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>So it looks random, but it isn’t. “chair” ends in the same place every time, on every computer.</p>
+    </section>
+
+    <section>
+      <h2>The odds</h2>
+      <p>There are 1,728 endings, and each was dealt an answer when the font was built. For words of four letters or more, the deck was stacked like this:</p>
+      <dl>
+        {odds.map((o) => (
+          <div>
+            <dt>{o.name}</dt>
+            <dd class="share">{o.share}%</dd>
+            <dd class="example">{o.example}</dd>
+            <dd class="bar" aria-hidden="true"><span style={`width: ${(o.share / odds[0]!.share) * 100}%`}></span></dd>
+          </div>
+        ))}
+      </dl>
+      <p>Three-letter words only get short answers. One or two letters always become something tiny, like “mrp”.</p>
+    </section>
+
+    <section>
+      <h2>What the cat leaves alone</h2>
+      <ul>
+        <li><strong>Numbers and symbols.</strong> 12:30 is still 12:30.</li>
+        <li><strong>Other alphabets.</strong> Привет stays Привет. Accented Latin letters count as plain ones.</li>
+        <li><strong>Capitals.</strong> SHOUT and it shouts back.</li>
+        <li><strong>Almost all punctuation.</strong> Three dots become paw prints: <span class="meow">...</span></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>When the cat won’t come</h2>
+      <ul>
+        <li><strong>Letter-spacing is on.</strong> Browsers switch contextual alternates off for spaced-out text. Set <code>letter-spacing: 0</code>.</li>
+        <li><strong>The app has them off.</strong> Look for “contextual alternates” in its type settings.</li>
+        <li><strong>The app doesn’t support them.</strong> You’ll see plain Geist.</li>
+      </ul>
+      <p>To shoo it on purpose, use <code>font-variant-ligatures: no-contextual</code>. For kittens, who only meow and never pounce, use <code>font-feature-settings: "ss20"</code>.</p>
+      <p>And don’t use it for passwords. You won’t see what you typed.</p>
+      <a class="button solid" href="/fonts/GeistMeow.zip" download>Download the font</a>
+      <a class="button" href="/">Back to the cat</a>
+    </section>
+  </main>
+
+  <Footer />
+</Page>
+
+<script>
+  const input = document.querySelector<HTMLInputElement>('#word')!;
+  const output = document.querySelector('output')!;
+  const show = () => (output.textContent = input.value || 'nothing');
+  input.addEventListener('input', show);
+  show(); // Browsers can restore an old value on reload.
+</script>
+
+<style>
+  h1 { font-size: clamp(34px, 5.4vw, 72px); max-width: 15ch; }
+  .intro { padding-top: clamp(24px, 5vh, 64px); }
+  .intro p { margin-top: 24px; max-width: 56ch; color: var(--quiet); }
+  section { max-width: 760px; }
+  section + section { padding-top: clamp(64px, 8vw, 104px); }
+  section > p, section > ul, .scroll { margin-top: 18px; }
+  section > p { max-width: 62ch; }
+  section > p + .button { margin-top: 28px; margin-right: 8px; }
+
+  .intro + .try { max-width: none; padding-top: clamp(40px, 6vw, 64px); }
+  .try label, .try p { color: var(--quiet); font-size: 15px; }
+  .try p { margin-top: 12px; }
+  output { color: var(--ink); overflow-wrap: anywhere; }
+  input {
+    display: block; width: 100%; margin-top: 8px; padding: 0 0 0.15em; border: 0; border-bottom: 2px solid var(--edge); border-radius: 0; background: none;
+    font-size: clamp(32px, 6vw, 80px); font-weight: 500; line-height: 1.2; caret-color: var(--focus);
+  }
+  input:focus-visible { outline: none; border-bottom-color: var(--focus); }
+
+  .scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; text-align: left; }
+  th { color: var(--quiet); font-size: 15px; font-weight: 400; }
+  th { white-space: nowrap; }
+  th, td { padding: 10px 24px 10px 0; border-bottom: 1px solid var(--line); }
+  td { font-size: clamp(18px, 2vw, 24px); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td:nth-child(2) { color: var(--quiet); }
+  td:last-child { width: 60%; font-weight: 600; }
+
+  dl { margin-top: 24px; }
+  dl > div { display: grid; grid-template-columns: 1fr 1fr 4ch; gap: 8px 16px; align-items: baseline; padding-block: 14px; border-top: 1px solid var(--line); }
+  .example { color: var(--quiet); }
+  .share { order: 1; font-variant-numeric: tabular-nums; text-align: right; }
+  .bar { order: 2; grid-column: 1 / -1; }
+  .bar span { display: block; height: 6px; border-radius: 6px; background: var(--fur); }
+
+  ul { padding-left: 1.1em; }
+  li + li { margin-top: 10px; }
+  strong { font-weight: 600; }
+  code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.86em; overflow-wrap: anywhere; }
+</style>

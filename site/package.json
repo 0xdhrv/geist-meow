@@ -1,0 +1,28 @@
+{
+  "name": "geist-meow-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "font": "../font/.venv/bin/python ../font/build.py",
+    "loop": "../font/.venv/bin/python ../font/loop.py",
+    "check": "astro check",
+    "build": "astro build",
+    "preview": "astro preview",
+    "og": "node scripts/og.mjs",
+    "deploy": "npm run build && cf deploy ./dist"
+  },
+  "dependencies": {
+    "@ui-sdk/core": "^0.1.0-beta.26",
+    "@ui-sdk/web": "^0.1.0-beta.26",
+    "animejs": "^5.1.0",
+    "astro": "^7.5.3",
+    "oneko": "^0.6.1"
+  },
+  "devDependencies": {
+    "@animatorkit/editor": "^1.2.0",
+    "@astrojs/check": "^0.9.12",
+    "cf": "^1.4.0",
+    "typescript": "^5.9.3"
+  }
+}

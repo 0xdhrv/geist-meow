@@ -1,0 +1,16 @@
+<header>
+  <a class="name" href="/">Geist Meow</a>
+  <nav>
+    <a href="/how-it-works/" aria-current={Astro.url.pathname.startsWith('/how-it-works') ? 'page' : undefined}>How it works</a>
+    <a class="button solid" href="/fonts/GeistMeow.zip" download>Download</a>
+  </nav>
+</header>
+
+<style>
+  header { display: flex; align-items: center; justify-content: space-between; min-height: 76px; }
+  .name { font-weight: 600; font-size: 18px; letter-spacing: -0.02em; text-decoration: none; padding-block: 10px; }
+  nav { display: flex; align-items: center; gap: clamp(14px, 2vw, 28px); font-size: 15px; }
+  nav a:not(.button) { text-decoration: none; padding-block: 11px; }
+  nav a[aria-current]:not(.button) { text-decoration: underline; }
+  @media (hover: hover) { nav a:not(.button):hover { text-decoration: underline; } }
+</style>

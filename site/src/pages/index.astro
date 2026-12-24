@@ -1,0 +1,245 @@
+---
+import CatKeyboard from '../components/CatKeyboard.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import Page from '../layouts/Page.astro';
+import phrasebook from '../../../font/phrasebook.toml?raw';
+
+const letter = 'Dear hiring manager, I am very detail oriented and work well under pressure.';
+const shortLetter = 'Dear hiring manager, I am very detail oriented.';
+const typing = ['h', 'he', 'hel', 'hell', 'hello'];
+const words = ['important', 'manager', 'Monday', 'weekend', 'chair', 'production'];
+// The font's own table of sounds: "me(o)w" = "tm" means words starting with t or m.
+const sounds = [...phrasebook.split('[pounce]')[0]!.matchAll(/^"(\w+)\((\w+)\)(\w)" = "(\w+)"/gm)].map(
+  ([, start, loop, end, keys]) => ({ id: `${start}(${loop})${end}`, text: `${start}${loop}${end}`, keys: [...keys!] }),
+);
+const css = `@font-face {
+  font-family: "Geist Meow";
+  src: url("/fonts/GeistMeow-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+}
+
+/* Letter-spacing turns contextual alternates off. */
+.cat-on-keyboard { font-family: "Geist Meow"; letter-spacing: 0; }
+.kitten { font-feature-settings: "ss20"; }
+.cat-shooed { font-variant-ligatures: no-contextual; }`;
+
+const title = 'Geist Meow · A free font with a cat on the keyboard';
+const description = 'You type. The cat edits. Geist Meow is a free variable font that draws everything you write as meows, taunts and cat philosophy. Try it and download it.';
+const at = (path: string) => new URL(path, Astro.site).href;
+const author = { '@id': 'https://dhrv.pw/#person' };
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Person', ...author, name: 'Dhruv Suthar', url: 'https://dhrv.pw', sameAs: ['https://x.com/0xdhrv'] },
+    { '@type': 'WebSite', '@id': at('/#website'), url: at('/'), name: 'Geist Meow', description, inLanguage: 'en', publisher: author },
+    {
+      '@type': 'CreativeWork', '@id': at('/#font'), name: 'Geist Meow', genre: 'Typeface', url: at('/'), description,
+      image: at('/og.png'), author, isAccessibleForFree: true, license: 'https://openfontlicense.org',
+      isBasedOn: 'https://github.com/vercel/geist-font',
+      encoding: { '@type': 'MediaObject', contentUrl: at('/fonts/GeistMeow.zip'), encodingFormat: 'application/zip' },
+    },
+  ],
+};
+---
+
+<Page
+  {title}
+  {description}
+>
+  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+  {/* What needs the script is laid out from the start, so nothing jumps when it arrives. */}
+  <noscript slot="head"><style is:inline>[data-controls], [data-board], [data-copy] { display: none !important; }</style></noscript>
+  <Header />
+
+  <main data-sounds={JSON.stringify(Object.fromEntries(sounds.flatMap((s) => s.keys.map((k) => [k, s.id]))))}>
+    <section class="hero">
+      <div class="intro">
+        <h1>You type. The cat edits.</h1>
+        <p>Geist Meow is a free font: Geist, with a cat on the keyboard. Your words are still there underneath.</p>
+      </div>
+
+      <textarea class="meow" data-pad rows="3" aria-label="Type here to try Geist Meow" spellcheck="false" autocomplete="off" autocapitalize="off">{letter}</textarea>
+      <script is:inline define:vars={{ shortLetter }}>
+        // Before first paint, so a phone never shows the long one.
+        if (matchMedia('(max-width: 560px)').matches) document.querySelector('[data-pad]').value = shortLetter;
+      </script>
+
+      <div class="controls" data-controls>
+        <div class="toys">
+          <ui-button data-shoo><button class="button swap"><span>Shoo the cat</span><span>Let the cat back</span></button></ui-button>
+          <ui-button data-treat><button class="button">Give a treat</button></ui-button>
+          <ui-toggle data-laser><button class="button"><ui-toggle-icon><span class="dot"></span></ui-toggle-icon>Laser</button></ui-toggle>
+        </div>
+        <label class="setting">Sound <ui-switch data-sound default-checked><ui-switch-thumb></ui-switch-thumb></ui-switch></label>
+        <label class="setting">Kitten <ui-switch data-kitten-toggle><ui-switch-thumb></ui-switch-thumb></ui-switch></label>
+        <ui-slider class="weight" data-weight thumb-alignment="edge" min="100" max="900" step="10" default-value="500">
+          <span aria-hidden="true">Weight</span>
+          <ui-slider-control>
+            <ui-slider-track><ui-slider-indicator></ui-slider-indicator><ui-slider-thumb aria-label="Weight, of the font and the cat"></ui-slider-thumb></ui-slider-track>
+          </ui-slider-control>
+          <ui-slider-value></ui-slider-value>
+        </ui-slider>
+      </div>
+      <p class="verdict" data-verdict aria-live="polite"></p>
+
+      <div class="keyboard"><CatKeyboard /></div>
+    </section>
+
+    <section class="split">
+      <div>
+        <h2>Every key is a meow</h2>
+        <p>Your first letter picks the sound. Each letter after it makes the sound longer.</p>
+      </div>
+      <dl class="growth">
+        {typing.map((t) => <div><dt>{t}</dt><dd class="meow">{t}</dd></div>)}
+      </dl>
+    </section>
+
+    <section class="board" data-board>
+      <h2>Hear all {sounds.length} of them</h2>
+      <p class="lead">The first letter of a word decides what the cat says out loud, too. Longer words get longer meows.</p>
+      <div class="pads">
+        {sounds.map((s) => (
+          <ui-button data-say={s.id}><button class="pad"><span>{s.text}</span><small>{s.keys.join(' ')}</small></button></ui-button>
+        ))}
+      </div>
+    </section>
+
+    <section class="split">
+      <div>
+        <h2>Finish a word and it may pounce</h2>
+        <p>About half of finished words turn into cat words, taunts, quotes or a face full of keyboard. The same word always gets the same answer. <a href="/how-it-works/">See how the cat decides</a>.</p>
+      </div>
+      <dl class="words">
+        {/* A no-break space ends the word without leaving a gap to trim. */}
+        {words.map((w) => <div><dt>{w}</dt><dd class="meow">{w}&nbsp;</dd></div>)}
+      </dl>
+    </section>
+
+    <section class="mail">
+      <h2>Nothing you wrote is lost</h2>
+      <p class="lead">Both messages hold the same text. Copy the one on the right and paste it anywhere else to check.</p>
+      <div class="letters">
+        {[{ title: 'What you sent', cat: false }, { title: 'What they see', cat: true }].map(({ title, cat }) => (
+          <figure>
+            <figcaption>{title}</figcaption>
+            <div class:list={{ meow: cat }}>
+              <p>Hi Sam,</p>
+              <p>Sorry for the slow reply. The invoice is attached, please pay by Friday. I would be happy to talk about the budget before the meeting on Monday...</p>
+              <p>Kind regards,<br />Alex</p>
+            </div>
+          </figure>
+        ))}
+      </div>
+    </section>
+
+    <section class="split" id="install">
+      <div>
+        <h2>Let it in</h2>
+        <p>The download has a variable font, a Regular and web versions of both. Install the TTF, then pick Geist Meow in any app that supports contextual alternates.</p>
+        <p>There is no script. The cat lives in the font’s own substitution rules, so numbers, links and other alphabets keep their characters, but every Latin letter is fair game. Don’t use it for passwords.</p>
+        <a class="button solid" href="/fonts/GeistMeow.zip" download>Download the font</a>
+      </div>
+      <div class="code">
+        <pre data-css tabindex="0"><code>{css}</code></pre>
+        <ui-button data-copy><button class="button">Copy CSS</button></ui-button>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Page>
+
+<script>
+  import '../scripts/page';
+</script>
+
+<style>
+  .intro { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 40px; padding-top: clamp(8px, 1.6vh, 20px); }
+  h1 { font-size: clamp(30px, 3.4vw, 46px); }
+  .intro p { max-width: 44ch; color: var(--quiet); }
+
+  textarea {
+    display: block; width: 100%; margin: clamp(20px, 3vh, 32px) 0 0; padding: 0 0 0.2em; border: 0; border-bottom: 2px solid transparent;
+    resize: none; background: none; field-sizing: content; min-height: 3.36em;
+    font-size: clamp(27px, 4.1vw, 56px); font-weight: 500; line-height: 1.12;
+    caret-color: var(--focus); overflow-wrap: anywhere;
+  }
+  textarea:focus-visible { outline: none; border-bottom-color: var(--focus); }
+
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 16px; font-size: 15px; }
+  .toys { display: flex; flex-wrap: wrap; gap: 8px; }
+  /* Both labels take up room, so the wider one never pushes its neighbours. */
+  .swap { display: inline-grid; }
+  .swap span { grid-area: 1 / 1; }
+  [data-shoo]:not([data-away]) .swap span:last-child, [data-shoo][data-away] .swap span:first-child { visibility: hidden; }
+  .setting { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
+  .dot { display: block; width: 10px; height: 10px; margin-right: 8px; border-radius: 50%; background: #e5202b; }
+  .verdict { min-height: 1.55em; margin-top: 8px; color: var(--quiet); font-size: 15px; }
+  /* The live cat is off with reduced motion, so the laser has nobody to tease. */
+  @media (prefers-reduced-motion: reduce) { [data-laser] { display: none; } }
+
+  .board { padding-top: clamp(96px, 13vw, 176px); }
+  .pads { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px; margin-top: 40px; }
+  @media (max-width: 1100px) { .pads { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .pads { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .pad {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 18px; width: 100%; padding: 16px 18px 14px;
+    border: 1px solid var(--key-edge); border-radius: 12px; background: var(--key); box-shadow: 0 5px 0 var(--key-edge); cursor: pointer;
+    font-size: 26px; font-weight: 600; letter-spacing: -0.03em; line-height: 1; text-align: left;
+  }
+  .pad small { color: var(--quiet); font-size: 14px; font-weight: 400; letter-spacing: 0.02em; }
+  @media (prefers-reduced-motion: no-preference) {
+    .pad { transition: translate 90ms ease-out, box-shadow 90ms ease-out; }
+    .pad:active, .pad[data-playing] { translate: 0 5px; box-shadow: 0 0 0 var(--key-edge); }
+  }
+  .pad[data-playing] { background: var(--fur); color: #0a0a0a; }
+  .pad[data-playing] small { color: inherit; }
+  /* Containment makes the board the frame for the cat's fixed position: see cat.ts. */
+  .keyboard { position: relative; contain: layout; max-width: 1040px; margin: clamp(20px, 3vh, 36px) auto 0; }
+  /* Only its body takes clicks: the sprite's empty corners would block the letters around it. At least 44px. */
+  .keyboard :global([data-oneko-cat]::before) {
+    content: ""; position: absolute; bottom: 4%; left: 50%; translate: -50% 0; pointer-events: auto; cursor: pointer;
+    width: max(58%, calc(22px * var(--bubble))); height: max(64%, calc(22px * var(--bubble)));
+  }
+  /* Everything in the cat is drawn 1x and scaled up, so its ring is scaled back down. The outline is for forced colors. */
+  .keyboard :global([data-oneko-cat]:focus-visible) { outline-color: transparent !important; box-shadow: 0 0 0 calc(1px * var(--bubble)) var(--focus); }
+  .keyboard :global([data-bubble] > div:first-child) { max-width: calc(260px * var(--bubble)) !important; padding: calc(7px * var(--bubble)) calc(11px * var(--bubble)) !important; border-width: calc(1px * var(--bubble)) !important; border-radius: calc(12px * var(--bubble)) !important; font-size: calc(15px * var(--bubble)) !important; text-wrap: balance; }
+
+  .split, .mail { padding-top: clamp(96px, 13vw, 176px); }
+  .split { display: grid; grid-template-columns: 5fr 7fr; gap: 40px clamp(32px, 7vw, 112px); align-items: start; }
+  .split > * { min-width: 0; }
+  .split p, .lead { margin-top: 18px; max-width: 46ch; color: var(--quiet); }
+  .split p + .button { margin-top: 28px; }
+
+  dl > div { display: grid; align-items: baseline; border-top: 1px solid var(--line); }
+  dl > div:last-child { border-bottom: 1px solid var(--line); }
+  dt { color: var(--quiet); }
+  .growth > div { grid-template-columns: 1fr 2fr; font-size: clamp(28px, 3.6vw, 48px); line-height: 1.1; padding-block: 12px; }
+  .growth dd { font-weight: 600; }
+  .growth dt { letter-spacing: -0.035em; }
+  .words > div { grid-template-columns: 1fr 2fr; gap: 16px; font-size: clamp(18px, 2vw, 26px); line-height: 1.25; padding-block: 16px; }
+  .words dd { font-weight: 600; }
+
+  .letters { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 40px; }
+  figure { border: 1px solid var(--line); border-radius: 14px; padding: clamp(20px, 2.6vw, 36px); }
+  figcaption { color: var(--quiet); font-size: 15px; margin-bottom: 24px; }
+  figure p { font-size: clamp(17px, 1.5vw, 20px); line-height: 1.5; overflow-wrap: anywhere; }
+  figure p + p { margin-top: 1em; }
+
+  .code { position: relative; }
+  pre { margin: 0; padding: 24px; border-radius: 14px; background: var(--board); overflow-x: auto; font: 14px/1.65 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  .code .button { margin-top: 12px; }
+
+  @media (max-width: 820px) {
+    .split, .letters { grid-template-columns: minmax(0, 1fr); }
+    /* The cat comes before its controls, or it starts below the fold. */
+    .hero { display: flex; flex-direction: column; }
+    .controls, .verdict { order: 1; }
+    .controls { margin-top: 24px; }
+    .keyboard { margin-inline: calc(var(--gutter) * -0.6); }
+    /* Oneko keeps bubbles inside the window, but counts from the board's edge. */
+    .keyboard :global([data-bubble]) { margin-left: -10px; }
+  }
+</style>

@@ -1,0 +1,102 @@
+@layer ui-sdk;
+
+/* The site has one font file: Geist Meow. With `calt` off it is plain Geist,
+   so the page is set in it and only .meow lets the cat in. */
+@font-face {
+  font-family: "Geist Meow";
+  src: url("/fonts/GeistMeow-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fff, #0a0a0a);
+  --ink: light-dark(#0a0a0a, #ededed);
+  --quiet: light-dark(#5c5c5c, #a0a0a0);
+  --edge: light-dark(#858585, #757575);
+  --line: light-dark(#e6e6e6, #262626);
+  --key: light-dark(#fff, #1b1b1b);
+  --key-edge: light-dark(#d2d2d2, #000);
+  --board: light-dark(#ececec, #111);
+  --fur: #f08a24;
+  --focus: light-dark(#c2620a, #f08a24);
+  /* Oneko's speech bubble and laser pen read these. */
+  --background: var(--bg);
+  --foreground: var(--ink);
+  --border: var(--edge);
+  --destructive: #e5202b;
+  --accent: #ffd9d9;
+  --primary: #7d0f16;
+  --primary-foreground: #ff8a90;
+  --font-geist-pixel-square: "Geist Meow";
+  --gutter: clamp(20px, 4vw, 56px);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  /* No `font` shorthand: the build's minifier moves it below the ligature rule,
+     which resets it and lets the cat loose on the whole page. */
+  font-family: "Geist Meow", system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+  font-variant-ligatures: no-contextual;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+/* The cat. Tracking must stay at 0: browsers drop contextual alternates from
+   letter-spaced text, and it would also space out the letters a phrase hides. */
+.meow { font-variant-ligatures: contextual; letter-spacing: 0; }
+.meow[data-kitten] { font-feature-settings: "ss20"; }
+.meow[data-shooed] { font-variant-ligatures: no-contextual; }
+
+h1, h2, h3, p, ul, dl, dd, figure { margin: 0; padding: 0; }
+h1, h2 { font-weight: 600; letter-spacing: -0.04em; line-height: 1.05; text-wrap: balance; }
+h2 { font-size: clamp(30px, 3.4vw, 46px); }
+p { text-wrap: pretty; }
+a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+button, input, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+::selection { background: var(--fur); color: #0a0a0a; }
+
+body > header, body > main, body > footer { max-width: 1320px; margin-inline: auto; padding-inline: var(--gutter); }
+
+.button {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 0 20px; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--bg); font-size: 15px; font-weight: 500; line-height: 1;
+  text-decoration: none; white-space: nowrap; cursor: pointer;
+}
+.button.solid { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.button:active { translate: 0 1px; }
+@media (hover: hover) {
+  .button:hover { border-color: var(--ink); }
+  .button.solid:hover { background: color-mix(in oklab, var(--ink) 84%, var(--bg)); }
+}
+.button[data-pressed] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+
+[data-slot="switch"] {
+  display: inline-flex; flex: none; align-items: center; width: 44px; height: 26px; padding: 3px;
+  border: 1px solid var(--edge); border-radius: 999px; background: var(--key); cursor: pointer;
+}
+[data-slot="switch-thumb"] { width: 18px; height: 18px; border-radius: 50%; background: var(--edge); transition: translate 140ms ease-out; }
+[data-slot="switch"][data-checked] { background: var(--ink); border-color: var(--ink); }
+[data-slot="switch-thumb"][data-checked] { translate: 18px 0; background: var(--bg); }
+
+[data-slot="slider"] { display: inline-flex; align-items: center; gap: 12px; }
+[data-slot="slider-control"] { display: flex; align-items: center; width: 150px; height: 44px; touch-action: none; cursor: pointer; }
+[data-slot="slider-track"] { width: 100%; height: 4px; border-radius: 4px; background: var(--edge); }
+[data-slot="slider-indicator"] { border-radius: inherit; background: var(--ink); }
+[data-slot="slider-thumb"] { width: 22px; height: 22px; border: 2px solid var(--bg); border-radius: 50%; background: var(--ink); }
+[data-slot="slider-thumb"]:has(:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
+[data-slot="slider-value"] { min-width: 3ch; font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { [data-slot="switch-thumb"] { transition: none; } }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

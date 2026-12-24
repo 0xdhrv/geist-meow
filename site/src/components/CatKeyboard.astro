@@ -1,0 +1,103 @@
+---
+import sheet from '../assets/oneko-ginger.json';
+
+// Widths are in key units.
+type Key = [label: string, width?: number, code?: string];
+const letters = (s: string): Key[] => [...s].map((c) => [c]);
+
+function lay(rows: Key[][], unit: number, height: number, gap: number, left: number) {
+  return rows.flatMap((row, r) => {
+    let x = left;
+    return row.map(([label, width = 1, code = label]) => {
+      const key = { label, code, x: x + gap / 2, y: r * (height + gap), w: width * unit - gap, h: height };
+      x += width * unit;
+      return key;
+    });
+  });
+}
+
+const full = lay([
+  [['tab'], ...letters('qwertyuiop'), ['del', 1, 'Backspace']],
+  [['caps', 1.5], ...letters('asdfghjkl'), ['return', 1.5, 'Enter']],
+  [['shift', 2], ...letters('zxcvbnm'), ['.'], ['shift', 2]],
+  [['ctrl', 1.5], ['alt', 1.5], ['', 6, ' '], ['alt', 1.5], ['ctrl', 1.5]],
+], 96, 84, 8, 24);
+
+// For phones: only keys that type, drawn taller. The free corner is the cat's bed.
+const compact = lay([
+  letters('qwertyuiop'),
+  letters('asdfghjkl'),
+  letters('zxcvbnm'),
+  [['del', 1.5, 'Backspace'], ['', 5.5, ' ']],
+], 38, 48, 7, 6);
+---
+
+<!-- .sitting is oneko's sitting frame, for when the live cat cannot run: no script,
+     reduced motion, and the share image. It sits where the live one does. -->
+<svg class="scene" viewBox="0 -26 1200 418" aria-hidden="true">
+  <g class="keys">
+    <rect class="case" x="8" y="-18" width="1184" height="398" rx="26" />
+    {full.map((k) => (
+      <g class="key" data-key={k.code}>
+        <rect class="edge" x={k.x} y={k.y + 5} width={k.w} height={k.h} rx="11" />
+        <g class="cap">
+          <rect class="top" x={k.x} y={k.y} width={k.w} height={k.h} rx="11" />
+          <text x={k.x + 14} y={k.y + 32} class:list={{ small: k.label.length > 1 }}>{k.label}</text>
+        </g>
+      </g>
+    ))}
+  </g>
+  <svg class="sitting" x="944" y="135" width="222" height="222" viewBox="96.1 96.1 31.8 31.8">
+    <image href={sheet} width="256" height="128" />
+  </svg>
+</svg>
+
+<svg class="scene compact" viewBox="0 -8 392 232" aria-hidden="true">
+  <g class="keys">
+    <rect class="case" x="0" y="-8" width="392" height="232" rx="14" />
+    <rect class="bed" x="275.5" y="110" width="107" height="107" rx="8" />
+    {compact.map((k) => (
+      <g class="key" data-key={k.code}>
+        <rect class="edge" x={k.x} y={k.y + 4} width={k.w} height={k.h} rx="7" />
+        <g class="cap">
+          <rect class="top" x={k.x} y={k.y} width={k.w} height={k.h} rx="7" />
+          <text x={k.x + k.w / 2} y={k.y + 30} class:list={{ small: k.label.length > 1 }}>{k.label}</text>
+        </g>
+      </g>
+    ))}
+  </g>
+  <svg class="sitting" x="284" y="114" width="96" height="96" viewBox="96.1 96.1 31.8 31.8">
+    <image href={sheet} width="256" height="128" />
+  </svg>
+</svg>
+
+<style>
+  .scene { display: block; width: 100%; height: auto; overflow: visible; pointer-events: none; user-select: none; -webkit-user-select: none; }
+  .keys { pointer-events: auto; cursor: pointer; }
+  .case { fill: var(--board); }
+  .edge { fill: var(--key-edge); }
+  .top { fill: var(--key); stroke: var(--key-edge); stroke-width: 1.5; }
+  text { fill: var(--quiet); font-size: 23px; font-weight: 500; }
+  .small { font-size: 17px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .cap { transition: translate 90ms ease-out; }
+    .key[data-down] .cap { translate: 0 5px; }
+    .compact .key[data-down] .cap { translate: 0 4px; }
+  }
+  .key[data-down] .top { fill: var(--ink); }
+  .key[data-down] text { fill: var(--bg); }
+
+  .sitting { overflow: hidden; image-rendering: pixelated; }
+  :global([data-live]) .sitting { display: none; }
+  :global([data-away]) .sitting { translate: -910px 0; }
+  :global([data-away]) .compact .sitting { translate: -272px 0; }
+
+  .compact { display: none; }
+  .compact text { font-size: 19px; text-anchor: middle; }
+  .compact .small { font-size: 15px; }
+  .bed { fill: var(--key-edge); opacity: 0.5; }
+  @media (max-width: 560px) {
+    .scene { display: none; }
+    .compact { display: block; }
+  }
+</style>
