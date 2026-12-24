@@ -1,0 +1,178 @@
+---
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import Page from '../layouts/Page.astro';
+import { LONGEST } from '../scripts/share';
+
+const title = 'Cat translator · Say it in Geist Meow';
+const description = 'Write a message, see it in cat, and send the link. Your friend gets the meows first, and can ask what you really said.';
+const at = (path: string) => new URL(path, Astro.site).href;
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebApplication', name: 'Geist Meow cat translator', description, url: at('/translate/'), inLanguage: 'en',
+      applicationCategory: 'EntertainmentApplication', operatingSystem: 'Any', browserRequirements: 'Requires JavaScript',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      author: { '@type': 'Person', '@id': 'https://dhrv.pw/#person', name: 'Dhruv Suthar', url: 'https://dhrv.pw' },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Geist Meow', item: at('/') },
+        { '@type': 'ListItem', position: 2, name: 'Cat translator', item: at('/translate/') },
+      ],
+    },
+  ],
+};
+---
+
+<Page {title} {description}>
+  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+  {/* Before the first paint, so a shared link never flashes the writing view. */}
+  <script slot="head" is:inline>if (new URLSearchParams(location.search).has('m')) document.documentElement.dataset.shared = '';</script>
+  <noscript slot="head"><style is:inline>[data-needs-script] { display: none !important; }</style></noscript>
+  <Header />
+
+  <main>
+    <h1><span class="writing">Say it in cat</span><span class="shared">Someone sent you a message in cat</span></h1>
+
+    <p class="drawn meow" data-drawn></p>
+
+    <div class="shared actions" data-needs-script>
+      <button class="button solid" type="button" data-reveal>What does it really say?</button>
+      <button class="button" type="button" data-reply>Write one back</button>
+    </div>
+
+    <form class="writing" data-needs-script>
+      <label for="message">Your message</label>
+      <textarea id="message" rows="3" maxlength={LONGEST} placeholder="Please feed the cat before the meeting" autocomplete="off" aria-describedby="where"></textarea>
+      <div class="actions">
+        <button class="button solid" type="submit">Copy link</button>
+        <button class="button" type="button" data-share hidden>Share…</button>
+      </div>
+      <p class="status" role="status" data-status></p>
+      <p class="where" id="where">The message is packed into the link, not encrypted. Anyone with the link can read it, so don’t send secrets.</p>
+    </form>
+
+    <noscript><p>The translator needs JavaScript. <a href="/phrasebook/">The phrasebook</a> doesn’t.</p></noscript>
+  </main>
+
+  <Footer />
+</Page>
+
+<script>
+  import { pack, unpack } from '../scripts/share';
+
+  const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
+  const page = document.documentElement;
+  const drawn = $('[data-drawn]');
+  const message = $<HTMLTextAreaElement>('#message');
+  const status = $('[data-status]');
+  const share = $('[data-share]');
+  const reveal = $('[data-reveal]');
+  let timer = 0;
+
+  // The no-break space ends the last word, so the cat gives its answer.
+  const draw = (text: string, ended: boolean) => {
+    drawn.textContent = (text || message.placeholder) + (ended ? '\u00a0' : '');
+    drawn.toggleAttribute('data-example', !text);
+    drawn.toggleAttribute('data-loud', /\p{Lu}{2}/u.test(text));
+  };
+
+  /** Puts the message in the address bar and returns the link. */
+  function link() {
+    const url = new URL(location.pathname, location.origin);
+    if (message.value.trim()) url.searchParams.set('m', pack(message.value.trim()));
+    history.replaceState(null, '', url);
+    return url.href;
+  }
+
+  function settle() {
+    clearTimeout(timer);
+    draw(message.value.trim(), true);
+    return link();
+  }
+
+  function write() {
+    delete page.dataset.shared;
+    drawn.removeAttribute('data-shooed');
+    settle();
+  }
+
+  message.addEventListener('input', () => {
+    status.textContent = '';
+    draw(message.value, !message.value);
+    clearTimeout(timer);
+    timer = window.setTimeout(settle, 600);
+  });
+
+  /** The link, or nothing when there is no message to send yet. */
+  function ready() {
+    if (message.value.trim()) return settle();
+    status.textContent = 'Write something first.';
+    message.focus();
+  }
+
+  $('form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const url = ready();
+    if (!url) return;
+    try {
+      await navigator.clipboard.writeText(url);
+      status.textContent = 'Link copied. Send it to someone who deserves it.';
+    } catch {
+      status.textContent = 'Your browser blocked copying. The link is in the address bar.';
+    }
+  });
+
+  share.hidden = !navigator.share;
+  share.addEventListener('click', () => {
+    const url = ready();
+    // Rejects when the person closes the share sheet.
+    if (url) navigator.share({ title: 'A message in cat', url }).catch(() => {});
+  });
+
+  reveal.addEventListener('click', () => {
+    const shown = drawn.toggleAttribute('data-shooed');
+    reveal.textContent = shown ? 'Back to cat' : 'What does it really say?';
+  });
+
+  $('[data-reply]').addEventListener('click', () => {
+    message.value = '';
+    write();
+    message.focus();
+  });
+
+  const packed = new URLSearchParams(location.search).get('m');
+  const text = packed === null ? null : unpack(packed);
+  if (text !== null) draw(text, true);
+  else {
+    write();
+    if (packed !== null) status.textContent = 'That link is broken or cut short. Ask for it again, or write your own.';
+  }
+</script>
+
+<style>
+  [hidden], :global(html[data-shared]) .writing, :global(html:not([data-shared])) .shared { display: none; }
+  h1 { padding-top: clamp(24px, 5vh, 64px); font-size: clamp(30px, 3.4vw, 46px); }
+  .drawn {
+    min-height: 2.3em; margin-top: clamp(24px, 4vw, 48px);
+    /* The longest phrase must fit on a line. Splitting a word makes the font answer each half. */
+    --widest: 11.2;
+    font-size: min(clamp(34px, 6vw, 84px), (100vw - 2 * var(--gutter)) / var(--widest)); font-weight: 500; line-height: 1.15; white-space: pre-wrap; overflow-wrap: anywhere; text-wrap: wrap;
+  }
+  .drawn[data-loud] { --widest: 14; }
+  .drawn[data-example] { color: var(--edge); }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .shared.actions { margin-top: 32px; }
+  form { max-width: 760px; margin-top: clamp(32px, 5vw, 56px); }
+  label { font-size: 15px; color: var(--quiet); }
+  textarea {
+    display: block; width: 100%; margin-top: 8px; padding: 14px 16px; border: 1px solid var(--edge); border-radius: 12px; background: none;
+    font-size: 18px; line-height: 1.5; resize: vertical; field-sizing: content; min-height: 6em; max-height: 50vh; caret-color: var(--focus);
+  }
+  textarea::placeholder { color: var(--quiet); opacity: 1; }
+  .status { min-height: 1.55em; margin-top: 12px; }
+  .where { margin-top: 4px; color: var(--quiet); font-size: 15px; }
+</style>

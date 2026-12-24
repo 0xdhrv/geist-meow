@@ -6,6 +6,8 @@
   <p>
     <a href="https://geist-meow.dhrv.pw">Try it</a>
     ·
+    <a href="https://geist-meow.dhrv.pw/translate/">Translate</a>
+    ·
     <a href="https://geist-meow.dhrv.pw/how-it-works/">How it works</a>
     ·
     <a href="https://geist-meow.dhrv.pw/phrasebook/">Phrasebook</a>
@@ -104,7 +106,7 @@ npm run dev
 | `npm run deploy` | Build, then publish to Cloudflare                               |
 
 It's [Astro](https://astro.build), with controls from [ui-sdk](https://ui-sdk.dev), sounds made live
-with the Web Audio API, and [oneko](https://oneko.dhrv.pw) as the cat.
+with the Web Audio API, translator links packed by [pako](https://github.com/nodeca/pako), and [oneko](https://oneko.dhrv.pw) as the cat.
 
 ```
 font/             The font: build script, phrasebook, tests
