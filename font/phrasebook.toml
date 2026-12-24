@@ -22,44 +22,342 @@
 "zz(z)z" = "qz"
 
 # When a word is finished (space or punctuation), the cat may pounce and swap
-# it for one of these. Words of one or two letters always become a tiny one.
+# it for one of these. It picks one about as long as the word: at most one
+# character longer. So keep these to 14 characters, and have some of every length.
+# Longer ones belong under [answers]. Words of one or two letters get a tiny one.
 [pounce]
-tiny = ["mew", "mrp", "prr", "hm", "meh", "psst", "no", "mine", "ow", "nya", "eep", "zzz"]
+tiny = ["hm", "no", "ow", "oh", "eh", "ha", "mew", "mrp", "prr", "meh", "nya", "eep", "zzz"]
 
 words = [
-  "tuna", "loaf", "zoomies", "whiskers", "beans", "treats", "nap", "catnip",
-  "biscuits", "box", "string", "birb", "laser", "sunbeam", "3am", "scritches",
-  "churu", "murder mittens", "floof", "hairball", "the void", "tail", "vacuum",
-  "chonk", "boop", "pspsps", "snacks", "belly trap",
+  "nap", "box", "3am", "yum",
+  "tuna", "loaf", "birb", "boop", "tail", "blep",
+  "beans", "churu", "floof", "chonk", "naps",
+  "treats", "catnip", "string", "vacuum", "snacks", "pspsps", "my lap",
+  "zoomies", "sunbeam", "my spot", "3am run",
+  "whiskers", "biscuits", "the void", "hairball",
+  "scritches", "more tuna", "belly trap", "warm laundry", "murder mittens",
 ]
 
 taunts = [
-  "feed me, human", "I saw that", "no", "wrong", "my keyboard now",
-  "bow to me", "pet me", "stop petting me", "open the door", "close the door",
-  "your chair is mine", "I bite", "try harder", "is that all", "fetch it yourself",
-  "you type loudly", "knocked it over", "clean my box", "worship me", "not impressed",
-  "I sat on it", "that was ugly", "deadlines are toys", "more tuna", "silence, human",
-  "I own you", "delete this", "you may leave", "I licked that", "late again",
-]
-
-quotes = [
-  "I nap, therefore I am", "if I fits, I sits", "gravity needs testing",
-  "every cup must fall", "home is where I shed", "I came, I saw, I slept",
-  "to err is human", "trust no closed door", "sleep now, judge later",
-  "one more nap", "all laps are temporary", "the bowl is half empty",
+  "nah", "mine", "nope", "psst", "wrong", "as if", "bored",
+  "pet me", "I bite", "not me", "feed me", "too slow", "not now", "I saw it",
+  "bow to me", "I own you", "not sorry", "oh, please", "worship me", "I saw that",
+  "try harder", "late again", "is that all", "I sat on it", "delete this", "one more nap",
+  "clean my box", "that was ugly", "you may leave", "I licked that", "not impressed",
+  "open the door", "close the door", "feed me, human", "silence, human",
 ]
 
 # What it looks like when the whole cat lies down.
 mash = [
-  "jkl;;;;;", "ghhhhhhhh", "fffffff", "asdfghj", "]]]]]]]", "vbnmmmmm",
-  ";;;;;;lll", "qqqqqqw", "lkjhgf", "/////////", "uiiiiiii", "=====-",
+  "fffgh", "lkjhgf", "fffffff", "asdfghj", "]]]]]]]", "qqqqqqw", "uiiiiiii", "=====-",
+  "jkl;;;;;", "vbnmmmmm", "ghhhhhhhh", ";;;;;;lll", "/////////",
 ]
 
-# How often each kind turns up once a word is finished, in parts per hundred.
-# "sound" keeps whatever the word was already meowing.
+# A word right before a question mark or an exclamation mark always gets one of
+# these, by the same rule of length.
+ask = [
+  "no", "hm", "eh", "meh", "nope", "pass", "maybe", "never", "later", "ask me",
+  "who, me", "not now", "why ask", "says who", "do I care", "ask later", "is it food",
+  "I doubt it", "ask the dog", "yes, but no", "blink twice", "not telling", "ask again. no", "if you feed me",
+]
+shout = [
+  "ow", "no", "shh", "eek", "hiss", "rude", "calm", "ouch", "relax", "yikes", "hissss",
+  "my ears", "so loud", "how rude", "easy now", "ears back", "calm down", "no yelling",
+  "I heard you", "why so loud", "inside voice", "you scared me",
+]
+
+# Out of a hundred finished words of three letters or more, how many keep the
+# sound they were already meowing. The rest become a phrase from the decks above.
 [mix]
 sound = 48
-words = 18
-taunts = 19
-quotes = 7
-mash = 8
+phrase = 52
+
+# Words the cat knows, of two letters or more. They always get this answer,
+# whatever comes after them. "noo+" is noo, nooo, noooo and so on, and "good_night"
+# is two words that get one answer between them. The longest match wins.
+# Leave out table, human and hello: the site shows how the hash deals with them.
+# Phrases can use the symbols in symbols.py: 🐾 🐟 🧶 🎾 🐁 🐦 🐱 📦 🥣 ❤
+[answers]
+# Animals
+"I bite" = "dog dogs doggo puppy puppies hound"
+"that would be me 🐱" = "cat cats kitty kitties feline good_cat good_kitty"
+"smaller. still evil" = "kitten kittens baby babies toddler"
+"your accent is bad" = "meow meows meoow+ purr purrr+ nya"
+"I almost had it 🐦" = "bird birds pigeon pigeons sparrow butterfly duck ducks parrot chick"
+"it's on your pillow 🐁" = "mouse mice rat rats squirrel hamster"
+"I'm the small one" = "lion lions tiger tigers leopard panther cheetah"
+"too big to eat" = "horse horses cow cows elephant whale giraffe bear bears"
+"I ate it. crunchy" = "spider spiders insect insects fly flies mosquito ant ants bee bees"
+"tastes like chicken" = "frog snake lizard rabbit bunny turkey"
+"wild. unlike me" = "animal animals zoo wildlife wolf wolves fox monkey"
+
+# Play
+"fine, one throw 🎾" = "ball balls toy toys fetch tennis"
+"I untangled it 🧶" = "yarn wool thread knitting"
+"not the paws 🐾" = "paw paws claw claws finger fingers"
+"the red dot lies" = "laser lasers"
+"I play to win" = "game games gaming match league"
+"I bat it, I win" = "sport sports football soccer basketball cricket baseball golf hockey"
+"I won. I always win" = "win wins winner won winning victory champion trophy medal"
+"I let you lose" = "lose losing lost defeat"
+"I run at 3am" = "run running runner marathon jog jogging race"
+"I stretch. it counts" = "gym workout exercise yoga fitness training muscle"
+
+# Food
+"feed me, human" = "food hungry feed feeding dinner breakfast meal meals kibble bowl eat eating supper"
+"I saw that" = "lunch secret secrets hide hiding password passwords"
+"that's my fish 🐟" = "fish salmon sushi tuna shrimp seafood crab lobster"
+"I can see the bottom 🥣" = "refill empty"
+"snacks? I'm awake" = "snack snacks treat treats cheese chicken bacon ham chips crisps popcorn"
+"I drank from it" = "coffee tea milk water juice espresso latte soda"
+"I prefer catnip" = "beer wine cocktail whiskey vodka alcohol drunk hangover weed"
+"I'm not fat, I'm fluff" = "fat diet weight chubby calories"
+"I licked it first" = "butter cream yogurt icecream dessert cake cakes cookie cookies chocolate"
+"meat, please" = "salad vegetable vegetables vegan vegetarian broccoli carrot spinach kale tofu"
+"I'll have the topping" = "pizza burger burgers sandwich taco tacos pasta noodles"
+"one bite. all of it" = "steak beef meat pork sausage egg eggs"
+"I don't do fruit" = "fruit apple apples banana orange lemon grape strawberry mango"
+"I knead that" = "bread dough bake baking toast flour"
+"it fell. it's mine" = "rice potato potatoes fries soup curry"
+"smells done. share" = "cook cooking kitchen recipe recipes oven fridge chef"
+"table for one cat" = "restaurant restaurants cafe menu reservation waiter takeaway takeout"
+
+# House
+"not the vet" = "vet vets veterinarian doctor doctors medicine pill pills dentist nurse clinic"
+"water is a crime" = "bath baths shower rain raining wet swim swimming pool umbrella"
+"the vacuum started it" = "vacuum vacuums vacuuming hoover"
+"my box now 📦" = "box boxes parcel package packages delivery cardboard"
+"knocked it over" = "vase cup cups mug mugs glass plant plants bottle lamp candle"
+"that is my bed" = "bed pillow blanket sofa couch mattress"
+"your chair is mine" = "chair chairs seat seats stool"
+"now with fur" = "laundry clothes sweater shirt coat jacket dress trousers jeans"
+"I hid the other one" = "sock socks shoe shoes glove gloves earring sneakers"
+"it's called art" = "scratch scratched scratching art artist design designer painting drawing"
+"open the door" = "door doors outside"
+"trust no closed door" = "closed locked"
+"pet me" = "pet pets petting hug hugs cuddle cuddles"
+"belly trap" = "belly tummy stomach"
+"allergic to you too" = "allergy allergic allergies sneeze"
+"I live here. you pay" = "house home apartment flat landlord mortgage tenant roommate"
+"best seat for birds" = "window windows balcony curtain curtains"
+"I see you in there" = "bathroom toilet bathtub sink"
+"clean my box" = "clean cleaning tidy mess messy dirty dust chores"
+"I pushed it off" = "tables desk shelf counter"
+"I hid them. try 3am" = "key keys wallet lost_my_keys"
+"I dug that up" = "garden gardening flower flowers grass soil"
+"who needs stairs" = "stairs ladder roof ceiling climb climbing"
+
+# Work
+"I sat on it" = "boss bosses laptop book books homework newspaper manager managers"
+"my keyboard now" = "keyboard keyboards spreadsheet spreadsheets excel"
+"cancel it, feed me" = "meeting meetings standup calendar agenda conference webinar"
+"I was on mute. hiss" = "zoom webcam microphone"
+"deadlines are toys" = "deadline deadlines urgent asap overdue eod"
+"shredded it" = "invoice invoices contract contracts document documents"
+"work is a warm lap" = "work working job jobs office career"
+"hire the cat" = "hire hired hiring interview interviews recruiter resume cv job_offer"
+"I'd nap through it" = "monday_morning overtime shift shifts busy workload schedule"
+"nine lives, no boss" = "fired layoff layoffs quit quitting resign resignation unemployed retired"
+"paid in tuna" = "money cash salary budget pay paid paycheck bank price"
+"I spent it on churu" = "tax taxes loan debt credit savings invest investment stock stocks crypto bitcoin"
+"add it to my tab" = "buy buying bought shop shopping store sale discount cheap expensive"
+"I own the company" = "company business startup ceo founder client clients customer customers"
+"my plan is a nap" = "planning goal goals strategy roadmap project projects"
+"I pressed send" = "email emails mail inbox newsletter spam"
+"noted. ignored" = "notes reminder memo fyi"
+"I have feedback" = "feedback review reviews survey"
+"the team is me" = "teams colleague colleagues coworker coworkers"
+
+# School
+"I graded it. with fur" = "exam exams test tests quiz grade grades essay assignment"
+"I nap in class" = "school classes lesson lecture college university classroom"
+"I teach naps" = "teacher teachers professor tutor teach teaching"
+"I'm self taught" = "student students study studying learning education degree"
+"I count to food" = "math maths counting calculate"
+"I read you easily" = "reader novel chapter library"
+"I sit on writers" = "writer author blog article"
+
+# Computers
+"it was like that" = "broken broke crash crashed error errors bug bugs glitch"
+"works on my lap" = "code coding developer developers engineer programming software computer computers"
+"I shipped a hairball" = "release released ship shipped launch production deploy deployed"
+"I chewed the cable" = "wifi internet cable cables charger router headphones"
+"I sleep smarter" = "robot robots chatgpt ai chatbot claude"
+"I kerned that" = "font fonts typeface typography kerning geist"
+"I sat on the server" = "server servers database backup cloud hosting outage"
+"I stepped on update" = "upgrade install download restart reboot"
+"I deleted it. twice" = "delete deleted deleting undo"
+"I walked on it" = "typo typos typing spelling autocorrect grammar"
+"I watch the cursor" = "screen monitor website websites browser app apps cursor click"
+"it's warm. I lie on it" = "phone phones iphone ipad tablet battery pc macbook"
+"no photos. okay, one" = "photo photos picture pictures camera selfie selfies photography"
+"I'm the main video" = "video videos youtube tiktok movie movies film netflix tv"
+"I have more fans" = "instagram twitter facebook linkedin followers viral influencer reddit"
+"left you on read" = "text texted message messages reply replied chat dm texting"
+
+# Time
+"every day is Sunday" = "monday tuesday wednesday thursday friday mondays"
+"I nap weekdays too" = "weekend weekends saturday sunday"
+"wake up, it's 3am" = "sleep sleeping asleep midnight night tonight bedtime goodnight"
+"sleep. I'll guard" = "good_night gn sleep_well sweet_dreams"
+"same. nap time" = "tired sleepy exhausted nap naps napping yawn im_tired i'm_tired so_tired"
+"you're late. feed me" = "late wait waiting delay delayed"
+"up since 3am. feed me" = "morning mornings good_morning gm alarm wake"
+"ask me after my nap" = "tomorrow someday"
+"I forgot already" = "yesterday remember remembered forgot forget forgotten memory"
+"I invented patience" = "slowly patience patient queue"
+"zoomies" = "faster quickly hurry speed"
+"nine lives. no rush" = "clock"
+
+# Seasons and weather
+"the tree goes down" = "christmas xmas tree trees ornament tinsel merry_christmas"
+"where is my present" = "birthday birthdays present presents gift gifts"
+"another nap older" = "happy_birthday happy_bday hbd anniversary"
+"new year, same naps" = "happy_new_year new_year resolution resolutions"
+"I scare for free" = "halloween ghost ghosts pumpkin costume spooky"
+"save me the turkey" = "thanksgiving easter diwali eid hanukkah feast"
+"found my sunbeam" = "sun sunny sunshine summer hot heat warm"
+"so share the blanket" = "cold snow snowing winter freezing ice frost"
+"I hid under the bed" = "storm thunder lightning wind windy hurricane fireworks"
+"I'd rather stay in" = "weather forecast cloudy fog camping hiking hike park"
+
+# Going places
+"I'm in the suitcase" = "travel travelling traveling trip trips vacation holiday holidays suitcase luggage packing"
+"not the carrier" = "car cars driving driver taxi uber traffic road"
+"I land on my feet" = "flight flights airport airplane plane fall falling jump jumping"
+"too many strangers" = "train trains bus buses subway station crowd crowded"
+"I need a human seat" = "bike bicycle riding motorcycle scooter"
+"warm sand. big box" = "beach sand ocean sea island"
+"I know every alley" = "town streets village"
+"I claimed the room" = "hotel hostel airbnb booking checkin"
+
+# People
+"she knows I'm boss" = "mom mum mommy mama mother moms"
+"he said no cats. ha" = "dad daddy papa father dads"
+"I'm the favourite" = "brother sister brothers sisters sibling siblings son daughter kid kids child children"
+"best lap in town" = "grandma granny grandmother grandpa grandfather nana"
+"I run this family" = "family families parent parents cousin uncle aunt relatives"
+"I tolerate a few" = "friend friends bestie buddy mate"
+"I approve this lap" = "boyfriend girlfriend husband wife partner fiance spouse"
+"more laps. invite me" = "parties wedding guests invite invited invitation celebrate"
+"staff" = "humans guy guys everyone"
+"I hiss at them all" = "stranger strangers neighbor neighbour neighbors neighbours"
+
+# Cat philosophy
+"I nap, therefore I am" = "philosophy philosopher therefore meaning_of_life"
+"if I fits, I sits" = "fit fits tiny"
+"gravity needs testing" = "gravity physics science scientist experiment"
+"every cup must fall" = "drop dropped dropping spill spilled"
+"home is where I shed" = "hair fur haircut brush"
+"I came, I saw, I slept" = "history conquer arrived"
+"to err is human" = "wrong incorrect human_error"
+"sleep now, judge later" = "judge judging opinion opinions"
+"all laps are temporary" = "temporary permanent forever"
+"the bowl is half empty" = "optimist pessimist optimistic"
+"fetch it yourself" = "bring carry can_you_get"
+"you type loudly" = "typed types keystroke"
+"stop petting me" = "touch touched touching"
+
+# Asking and shouting
+"who wants to know" = "who_is who's who_are who_was"
+"what do you think" = "what_do_you what_should should_i should_we"
+"ask me after dinner" = "when_is when_will when_are when_can"
+"only if there is tuna" = "can_you could_you would_you will_you"
+"is it food though" = "what_is what's what_are"
+"the cat was not asked" = "anyone does_anyone has_anyone"
+"indoor voice, human" = "argh aargh aah+ ugh+"
+"loud. like the vacuum" = "yell yelled drum drums"
+"stop, I was napping" = "wake_up get_up hurry_up"
+"you scared my tail" = "boo scared_me surprise surprised"
+
+# Manners and small talk
+"oh. it's you" = "hi hii+ hey heyy+ hiya howdy yo greetings"
+"fluffy. and you" = "how_are_you how_r_u hru how_are_you_doing how's_it_going hows_it_going"
+"the top shelf" = "what's_up whats_up wassup sup wyd"
+"say it with tuna" = "please pleasee+ pls plz"
+"you may thank me" = "thanks thank thx ty tysm thank_you thank_you_so_much thankful grateful"
+"I know. treats" = "welcome you're_welcome youre_welcome yw no_problem np no_worries"
+"apology needs tuna" = "sorry sorryy+ apology apologies apologize apologise i'm_sorry im_sorry i_am_sorry my_bad"
+"leave the food" = "bye byee+ goodbye farewell bye_bye cya see_you see_ya ttyl"
+"you were gone 9 years" = "i'm_back im_back welcome_back brb"
+"yes. to tuna" = "yes yess+ yeah yup agree of_course"
+"no is a suggestion" = "nope noo+ don't dont no_way can't"
+"I didn't ask" = "ok okay kk alright whatever idk"
+"because I'm a cat" = "why whyy+ because"
+"I know. not telling" = "guess wondering curious explain"
+"I wasn't joking" = "lol lool+ lmao lmaoo+ haha hahaha hahahaha joke jokes funny hilarious rofl"
+"I meant to do that" = "omg omgg+ oops whoops accident accidentally mistake mistakes"
+"I did it. no regrets" = "fault blame guilty regret"
+"obviously" = "wow woww+ amazing awesome incredible perfect excellent brilliant fantastic killed_it killing_it"
+"I trained them well" = "good_job well_done nice_work great_job good_work congrats congratulations proud"
+"I expected treats" = "good_boy good_girl good_luck"
+"believe the paw 🐾" = "trust believe promise promised honest truth"
+"I never lie. I loaf" = "lie lied lying liar fake"
+
+# Feelings
+"I love me too ❤" = "love loves loved adore i_love_you ily love_you love_u i_love_u"
+"I sat by the door ❤" = "miss_you i_miss_you miss missed missing"
+"I know I'm pretty" = "cute cutee+ pretty beautiful adorable gorgeous handsome"
+"I'm purring. hush" = "happy glad excited joy cheerful smile smiling delighted"
+"sit. I'll purr" = "sad lonely cry crying cried upset anxious anxiety stressed stress worried worry heartbroken"
+"nap on it" = "decision decide confused trouble difficult"
+"hold still. I'll knead" = "pain headache sore ache backache"
+"same. hiss" = "angry mad furious hate hates annoyed annoying frustrated"
+"I'm bored. watch out" = "bored boring bore"
+"I'm not scared. hiss" = "scared scary afraid fear terrified nervous horror"
+"I hid it better" = "search searching"
+"I don't do favours" = "favor favour support"
+"I'll supervise" = "fix fixing repair install_it"
+"I'd rather sit" = "dance dancing"
+"I sing at 4am" = "music song songs sing singing singer concert guitar piano playlist"
+"dinner first" = "ready"
+"my dreams have mice" = "dream dreams dreaming nightmare"
+"too loud. ears back" = "loud noise noisy yelling scream screaming shout shouting"
+"finally. quiet" = "quiet silence silent peace calm relax relaxing"
+"the void stares back" = "dark black space moon stars universe planet"
+
+# What the cat makes of rude words. The phrasebook page shows the answers, never the words.
+[manners]
+"language, human" = """damn dammit damnit goddamn shi+t shits shitty shitting bullshit fu+ck fucks fucking fuckin fucked
+  fucker fuckers motherfucker motherfuckers motherfucking crap crappy piss pissed bloody_hell arse bollocks wtf wth
+  ffs af cunt cunts holy_shit what_the_fuck what_the_hell"""
+"sounds warm. nap time" = "hell go_to_hell burn_in_hell"
+"I ate that insult" = """fuck_you fuck_u fuck_off fck_you fuck_yourself go_fuck_yourself screw_you piss_off stfu gtfo
+  suck_it eat_shit you_suck you_stink up_yours fu"""
+"no. this is my chair" = "shut_up shut_the_fuck_up shutup go_away get_lost get_out leave_me_alone shoo nobody_asked"
+"say something nice" = """stupid idiot idiots idiotic moron morons dumb dumbass imbecile loser losers ugly pathetic
+  useless worthless creep creepy jerk jerks bastard bastards bitch bitches bitchy asshole assholes arsehole arseholes
+  ass dick dicks dickhead dickheads prick pricks twat twats wanker wankers douche douchebag scumbag disgusting
+  i_hate_you hate_you hate_u nobody_likes_you"""
+"I'm telling the vet" = """sex sexy porn porno nude nudes naked horny boobs boob tits penis vagina cock cocks blowjob
+  dildo orgasm masturbate masturbating milf"""
+"claws down, human" = """kill kills killing kill_you kill_u kill_him kill_her kill_them i'll_kill_you hurt_you hurt_him
+  hurt_her beat_you punch punched stab stabbing gun guns bomb threat threats threaten threatened threatening
+  i_will_find_you watch_your_back"""
+
+# Some words are not a joke, so the cat isn't funny about them. It only purrs at the
+# words around them, and the page keeps these words to itself too.
+[care]
+"you matter ❤" = """suicide suicidal kill_myself killing_myself hurt_myself hurting_myself harm_myself cut_myself
+  end_my_life end_it_all want_to_die wanna_die wants_to_die wish_i_was_dead wish_i_were_dead better_off_dead
+  self_harm hate_myself hate_my_life unalive depressed depression hopeless
+  kill_yourself kill_urself kys go_die hurt_yourself end_your_life drink_bleach hang_yourself"""
+"I'm here ❤" = """die dies died dying dead death deaths deceased funeral funerals grief grieving mourning passed_away
+  condolences widow widowed miscarriage stillborn cremated cemetery"""
+"I'll stay close ❤" = """cancer tumor tumour chemo dementia alzheimer's illness sick disease hospital ambulance icu
+  surgery diagnosis diagnosed overdose addict addicted addiction relapse rehab heroin cocaine meth
+  divorce divorced homeless panic_attack ptsd trauma traumatic anorexia bulimia"""
+"that's not okay" = """abuse abused abuser abusers abusive abusing rape raped rapes rapist rapists raping molest
+  molested pedophile paedophile incest assault assaulted sexual_assault sexual_abuse sexual_harassment
+  harass harassed harassing harassment stalker stalking stalked groped trafficking sex_trafficking domestic_violence
+  violence violent bully bullied bullying bullies murder murdered murderer killed killer shooting massacre genocide
+  terrorist terrorists terrorism torture tortured hostage kidnapped war wars slavery lynching
+  racist racists racism sexist sexism homophobic homophobia transphobic nazi nazis hitler holocaust"""
+
+# Slurs, in rot13 so that nobody has to read them. All get the same answer, and nothing
+# publishes the list. To add one: python3 -c "import codecs; print(codecs.encode('word', 'rot13'))"
+[slurs]
+"be kind, human" = """avttre avttref avttn avttnf avttnm snttbg snttbgf snt sntf qlxr qlxrf genaal genaavrf furznyr
+  furznyrf fcvp fcvpf puvax puvaxf puvaxl tbbx tbbxf xvxr xvxrf jrgonpx jrgonpxf cnxv cnxvf enturnq enturnqf
+  gbjryurnq gbjryurnqf ergneq ergneqf ergneqrq fnaqavttre cbepu_zbaxrl jbt jbtf qnexvr qnexvrf mvccreurnq
+  fyhg fyhgf fyhggl juber juberf fxnax fcnm"""

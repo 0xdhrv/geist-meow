@@ -7,6 +7,8 @@ from pathlib import Path
 import uharfbuzz as hb
 from fontTools.ttLib import TTFont
 
+from symbols import SYMBOLS
+
 FONTS = Path(__file__).parent.parent / "site" / "public" / "fonts"
 
 
@@ -15,7 +17,8 @@ def load(name):
     path = FONTS / name
     font = TTFont(path)
     names = {g: chr(u) for u, g in sorted(font.getBestCmap().items(), reverse=True)}
-    names[font.getGlyphOrder()[-1]] = "🐾"
+    # A symbol can stand for several emoji. Read it back as the first.
+    names |= {font.getBestCmap()[ord(chars[0])]: chars[0] for chars, *_ in SYMBOLS.values()}
     chars = [names.get(g, f"<{g}>") for g in font.getGlyphOrder()]
     return hb.Font(hb.Face(hb.Blob.from_file_path(str(path)))), chars
 

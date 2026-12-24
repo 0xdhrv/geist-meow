@@ -1,62 +1,2416 @@
 {
- "tiny": [
+ "answers": [
   {
-   "text": "mew",
+   "text": "I bite",
    "words": [
-    "hm"
+    "dog",
+    "dogs",
+    "doggo",
+    "puppy",
+    "puppies",
+    "hound"
    ]
   },
   {
-   "text": "mrp",
+   "text": "that would be me 🐱",
    "words": [
-    "he",
+    "cat",
+    "cats",
+    "kitty",
+    "kitties",
+    "feline",
+    "good cat",
+    "good kitty"
+   ]
+  },
+  {
+   "text": "smaller. still evil",
+   "words": [
+    "kitten",
+    "kittens",
+    "baby",
+    "babies",
+    "toddler"
+   ]
+  },
+  {
+   "text": "your accent is bad",
+   "words": [
+    "meow",
+    "meows",
+    "meoow",
+    "purr",
+    "purrr",
+    "nya"
+   ]
+  },
+  {
+   "text": "I almost had it 🐦",
+   "words": [
+    "bird",
+    "birds",
+    "pigeon",
+    "pigeons",
+    "sparrow",
+    "butterfly",
+    "duck",
+    "ducks",
+    "parrot",
+    "chick"
+   ]
+  },
+  {
+   "text": "it's on your pillow 🐁",
+   "words": [
+    "mouse",
+    "mice",
+    "rat",
+    "rats",
+    "squirrel",
+    "hamster"
+   ]
+  },
+  {
+   "text": "I'm the small one",
+   "words": [
+    "lion",
+    "lions",
+    "tiger",
+    "tigers",
+    "leopard",
+    "panther",
+    "cheetah"
+   ]
+  },
+  {
+   "text": "too big to eat",
+   "words": [
+    "horse",
+    "horses",
+    "cow",
+    "cows",
+    "elephant",
+    "whale",
+    "giraffe",
+    "bear",
+    "bears"
+   ]
+  },
+  {
+   "text": "I ate it. crunchy",
+   "words": [
+    "spider",
+    "spiders",
+    "insect",
+    "insects",
+    "fly",
+    "flies",
+    "mosquito",
+    "ant",
+    "ants",
+    "bee",
+    "bees"
+   ]
+  },
+  {
+   "text": "tastes like chicken",
+   "words": [
+    "frog",
+    "snake",
+    "lizard",
+    "rabbit",
+    "bunny",
+    "turkey"
+   ]
+  },
+  {
+   "text": "wild. unlike me",
+   "words": [
+    "animal",
+    "animals",
+    "zoo",
+    "wildlife",
+    "wolf",
+    "wolves",
+    "fox",
+    "monkey"
+   ]
+  },
+  {
+   "text": "fine, one throw 🎾",
+   "words": [
+    "ball",
+    "balls",
+    "toy",
+    "toys",
+    "fetch",
+    "tennis"
+   ]
+  },
+  {
+   "text": "I untangled it 🧶",
+   "words": [
+    "yarn",
+    "wool",
+    "thread",
+    "knitting"
+   ]
+  },
+  {
+   "text": "not the paws 🐾",
+   "words": [
+    "paw",
+    "paws",
+    "claw",
+    "claws",
+    "finger",
+    "fingers"
+   ]
+  },
+  {
+   "text": "the red dot lies",
+   "words": [
+    "laser",
+    "lasers"
+   ]
+  },
+  {
+   "text": "I play to win",
+   "words": [
+    "game",
+    "games",
+    "gaming",
+    "match",
+    "league"
+   ]
+  },
+  {
+   "text": "I bat it, I win",
+   "words": [
+    "sport",
+    "sports",
+    "football",
+    "soccer",
+    "basketball",
+    "cricket",
+    "baseball",
+    "golf",
+    "hockey"
+   ]
+  },
+  {
+   "text": "I won. I always win",
+   "words": [
+    "win",
+    "wins",
+    "winner",
+    "won",
+    "winning",
+    "victory",
+    "champion",
+    "trophy",
+    "medal"
+   ]
+  },
+  {
+   "text": "I let you lose",
+   "words": [
+    "lose",
+    "losing",
+    "lost",
+    "defeat"
+   ]
+  },
+  {
+   "text": "I run at 3am",
+   "words": [
+    "run",
+    "running",
+    "runner",
+    "marathon",
+    "jog",
+    "jogging",
+    "race"
+   ]
+  },
+  {
+   "text": "I stretch. it counts",
+   "words": [
+    "gym",
+    "workout",
+    "exercise",
+    "yoga",
+    "fitness",
+    "training",
+    "muscle"
+   ]
+  },
+  {
+   "text": "feed me, human",
+   "words": [
+    "food",
+    "hungry",
+    "feed",
+    "feeding",
+    "dinner",
+    "breakfast",
+    "meal",
+    "meals",
+    "kibble",
+    "bowl",
+    "eat",
+    "eating",
+    "supper"
+   ]
+  },
+  {
+   "text": "I saw that",
+   "words": [
+    "lunch",
+    "secret",
+    "secrets",
+    "hide",
+    "hiding",
+    "password",
+    "passwords"
+   ]
+  },
+  {
+   "text": "that's my fish 🐟",
+   "words": [
+    "fish",
+    "salmon",
+    "sushi",
+    "tuna",
+    "shrimp",
+    "seafood",
+    "crab",
+    "lobster"
+   ]
+  },
+  {
+   "text": "I can see the bottom 🥣",
+   "words": [
+    "refill",
+    "empty"
+   ]
+  },
+  {
+   "text": "snacks? I'm awake",
+   "words": [
+    "snack",
+    "snacks",
+    "treat",
+    "treats",
+    "cheese",
+    "chicken",
+    "bacon",
+    "ham",
+    "chips",
+    "crisps",
+    "popcorn"
+   ]
+  },
+  {
+   "text": "I drank from it",
+   "words": [
+    "coffee",
+    "tea",
+    "milk",
+    "water",
+    "juice",
+    "espresso",
+    "latte",
+    "soda"
+   ]
+  },
+  {
+   "text": "I prefer catnip",
+   "words": [
+    "beer",
+    "wine",
+    "cocktail",
+    "whiskey",
+    "vodka",
+    "alcohol",
+    "drunk",
+    "hangover",
+    "weed"
+   ]
+  },
+  {
+   "text": "I'm not fat, I'm fluff",
+   "words": [
+    "fat",
+    "diet",
+    "weight",
+    "chubby",
+    "calories"
+   ]
+  },
+  {
+   "text": "I licked it first",
+   "words": [
+    "butter",
+    "cream",
+    "yogurt",
+    "icecream",
+    "dessert",
+    "cake",
+    "cakes",
+    "cookie",
+    "cookies",
+    "chocolate"
+   ]
+  },
+  {
+   "text": "meat, please",
+   "words": [
+    "salad",
+    "vegetable",
+    "vegetables",
+    "vegan",
+    "vegetarian",
+    "broccoli",
+    "carrot",
+    "spinach",
+    "kale",
+    "tofu"
+   ]
+  },
+  {
+   "text": "I'll have the topping",
+   "words": [
+    "pizza",
+    "burger",
+    "burgers",
+    "sandwich",
+    "taco",
+    "tacos",
+    "pasta",
+    "noodles"
+   ]
+  },
+  {
+   "text": "one bite. all of it",
+   "words": [
+    "steak",
+    "beef",
+    "meat",
+    "pork",
+    "sausage",
+    "egg",
+    "eggs"
+   ]
+  },
+  {
+   "text": "I don't do fruit",
+   "words": [
+    "fruit",
+    "apple",
+    "apples",
+    "banana",
+    "orange",
+    "lemon",
+    "grape",
+    "strawberry",
+    "mango"
+   ]
+  },
+  {
+   "text": "I knead that",
+   "words": [
+    "bread",
+    "dough",
+    "bake",
+    "baking",
+    "toast",
+    "flour"
+   ]
+  },
+  {
+   "text": "it fell. it's mine",
+   "words": [
+    "rice",
+    "potato",
+    "potatoes",
+    "fries",
+    "soup",
+    "curry"
+   ]
+  },
+  {
+   "text": "smells done. share",
+   "words": [
+    "cook",
+    "cooking",
+    "kitchen",
+    "recipe",
+    "recipes",
+    "oven",
+    "fridge",
+    "chef"
+   ]
+  },
+  {
+   "text": "table for one cat",
+   "words": [
+    "restaurant",
+    "restaurants",
+    "cafe",
+    "menu",
+    "reservation",
+    "waiter",
+    "takeaway",
+    "takeout"
+   ]
+  },
+  {
+   "text": "not the vet",
+   "words": [
+    "vet",
+    "vets",
+    "veterinarian",
+    "doctor",
+    "doctors",
+    "medicine",
+    "pill",
+    "pills",
+    "dentist",
+    "nurse",
+    "clinic"
+   ]
+  },
+  {
+   "text": "water is a crime",
+   "words": [
+    "bath",
+    "baths",
+    "shower",
+    "rain",
+    "raining",
+    "wet",
+    "swim",
+    "swimming",
+    "pool",
+    "umbrella"
+   ]
+  },
+  {
+   "text": "the vacuum started it",
+   "words": [
+    "vacuum",
+    "vacuums",
+    "vacuuming",
+    "hoover"
+   ]
+  },
+  {
+   "text": "my box now 📦",
+   "words": [
+    "box",
+    "boxes",
+    "parcel",
+    "package",
+    "packages",
+    "delivery",
+    "cardboard"
+   ]
+  },
+  {
+   "text": "knocked it over",
+   "words": [
+    "vase",
+    "cup",
+    "cups",
+    "mug",
+    "mugs",
+    "glass",
+    "plant",
+    "plants",
+    "bottle",
+    "lamp",
+    "candle"
+   ]
+  },
+  {
+   "text": "that is my bed",
+   "words": [
+    "bed",
+    "pillow",
+    "blanket",
+    "sofa",
+    "couch",
+    "mattress"
+   ]
+  },
+  {
+   "text": "your chair is mine",
+   "words": [
+    "chair",
+    "chairs",
+    "seat",
+    "seats",
+    "stool"
+   ]
+  },
+  {
+   "text": "now with fur",
+   "words": [
+    "laundry",
+    "clothes",
+    "sweater",
+    "shirt",
+    "coat",
+    "jacket",
+    "dress",
+    "trousers",
+    "jeans"
+   ]
+  },
+  {
+   "text": "I hid the other one",
+   "words": [
+    "sock",
+    "socks",
+    "shoe",
+    "shoes",
+    "glove",
+    "gloves",
+    "earring",
+    "sneakers"
+   ]
+  },
+  {
+   "text": "it's called art",
+   "words": [
+    "scratch",
+    "scratched",
+    "scratching",
+    "art",
+    "artist",
+    "design",
+    "designer",
+    "painting",
+    "drawing"
+   ]
+  },
+  {
+   "text": "open the door",
+   "words": [
+    "door",
+    "doors",
+    "outside"
+   ]
+  },
+  {
+   "text": "trust no closed door",
+   "words": [
+    "closed",
+    "locked"
+   ]
+  },
+  {
+   "text": "pet me",
+   "words": [
+    "pet",
+    "pets",
+    "petting",
+    "hug",
+    "hugs",
+    "cuddle",
+    "cuddles"
+   ]
+  },
+  {
+   "text": "belly trap",
+   "words": [
+    "belly",
+    "tummy",
+    "stomach"
+   ]
+  },
+  {
+   "text": "allergic to you too",
+   "words": [
+    "allergy",
+    "allergic",
+    "allergies",
+    "sneeze"
+   ]
+  },
+  {
+   "text": "I live here. you pay",
+   "words": [
+    "house",
+    "home",
+    "apartment",
+    "flat",
+    "landlord",
+    "mortgage",
+    "tenant",
+    "roommate"
+   ]
+  },
+  {
+   "text": "best seat for birds",
+   "words": [
+    "window",
+    "windows",
+    "balcony",
+    "curtain",
+    "curtains"
+   ]
+  },
+  {
+   "text": "I see you in there",
+   "words": [
+    "bathroom",
+    "toilet",
+    "bathtub",
+    "sink"
+   ]
+  },
+  {
+   "text": "clean my box",
+   "words": [
+    "clean",
+    "cleaning",
+    "tidy",
+    "mess",
+    "messy",
+    "dirty",
+    "dust",
+    "chores"
+   ]
+  },
+  {
+   "text": "I pushed it off",
+   "words": [
+    "tables",
+    "desk",
+    "shelf",
+    "counter"
+   ]
+  },
+  {
+   "text": "I hid them. try 3am",
+   "words": [
+    "key",
+    "keys",
+    "wallet",
+    "lost my keys"
+   ]
+  },
+  {
+   "text": "I dug that up",
+   "words": [
+    "garden",
+    "gardening",
+    "flower",
+    "flowers",
+    "grass",
+    "soil"
+   ]
+  },
+  {
+   "text": "who needs stairs",
+   "words": [
+    "stairs",
+    "ladder",
+    "roof",
+    "ceiling",
+    "climb",
+    "climbing"
+   ]
+  },
+  {
+   "text": "I sat on it",
+   "words": [
+    "boss",
+    "bosses",
+    "laptop",
+    "book",
+    "books",
+    "homework",
+    "newspaper",
+    "manager",
+    "managers"
+   ]
+  },
+  {
+   "text": "my keyboard now",
+   "words": [
+    "keyboard",
+    "keyboards",
+    "spreadsheet",
+    "spreadsheets",
+    "excel"
+   ]
+  },
+  {
+   "text": "cancel it, feed me",
+   "words": [
+    "meeting",
+    "meetings",
+    "standup",
+    "calendar",
+    "agenda",
+    "conference",
+    "webinar"
+   ]
+  },
+  {
+   "text": "I was on mute. hiss",
+   "words": [
+    "zoom",
+    "webcam",
+    "microphone"
+   ]
+  },
+  {
+   "text": "deadlines are toys",
+   "words": [
+    "deadline",
+    "deadlines",
+    "urgent",
+    "asap",
+    "overdue",
+    "eod"
+   ]
+  },
+  {
+   "text": "shredded it",
+   "words": [
+    "invoice",
+    "invoices",
+    "contract",
+    "contracts",
+    "document",
+    "documents"
+   ]
+  },
+  {
+   "text": "work is a warm lap",
+   "words": [
+    "work",
+    "working",
+    "job",
+    "jobs",
+    "office",
+    "career"
+   ]
+  },
+  {
+   "text": "hire the cat",
+   "words": [
+    "hire",
+    "hired",
+    "hiring",
+    "interview",
+    "interviews",
+    "recruiter",
+    "resume",
+    "cv",
+    "job offer"
+   ]
+  },
+  {
+   "text": "I'd nap through it",
+   "words": [
+    "monday morning",
+    "overtime",
+    "shift",
+    "shifts",
+    "busy",
+    "workload",
+    "schedule"
+   ]
+  },
+  {
+   "text": "nine lives, no boss",
+   "words": [
+    "fired",
+    "layoff",
+    "layoffs",
+    "quit",
+    "quitting",
+    "resign",
+    "resignation",
+    "unemployed",
+    "retired"
+   ]
+  },
+  {
+   "text": "paid in tuna",
+   "words": [
+    "money",
+    "cash",
+    "salary",
+    "budget",
+    "pay",
+    "paid",
+    "paycheck",
+    "bank",
+    "price"
+   ]
+  },
+  {
+   "text": "I spent it on churu",
+   "words": [
+    "tax",
+    "taxes",
+    "loan",
+    "debt",
+    "credit",
+    "savings",
+    "invest",
+    "investment",
+    "stock",
+    "stocks",
+    "crypto",
+    "bitcoin"
+   ]
+  },
+  {
+   "text": "add it to my tab",
+   "words": [
+    "buy",
+    "buying",
+    "bought",
+    "shop",
+    "shopping",
+    "store",
+    "sale",
+    "discount",
+    "cheap",
+    "expensive"
+   ]
+  },
+  {
+   "text": "I own the company",
+   "words": [
+    "company",
+    "business",
+    "startup",
+    "ceo",
+    "founder",
+    "client",
+    "clients",
+    "customer",
+    "customers"
+   ]
+  },
+  {
+   "text": "my plan is a nap",
+   "words": [
+    "planning",
+    "goal",
+    "goals",
+    "strategy",
+    "roadmap",
+    "project",
+    "projects"
+   ]
+  },
+  {
+   "text": "I pressed send",
+   "words": [
+    "email",
+    "emails",
+    "mail",
+    "inbox",
+    "newsletter",
+    "spam"
+   ]
+  },
+  {
+   "text": "noted. ignored",
+   "words": [
+    "notes",
+    "reminder",
+    "memo",
+    "fyi"
+   ]
+  },
+  {
+   "text": "I have feedback",
+   "words": [
+    "feedback",
+    "review",
+    "reviews",
+    "survey"
+   ]
+  },
+  {
+   "text": "the team is me",
+   "words": [
+    "teams",
+    "colleague",
+    "colleagues",
+    "coworker",
+    "coworkers"
+   ]
+  },
+  {
+   "text": "I graded it. with fur",
+   "words": [
+    "exam",
+    "exams",
+    "test",
+    "tests",
+    "quiz",
+    "grade",
+    "grades",
+    "essay",
+    "assignment"
+   ]
+  },
+  {
+   "text": "I nap in class",
+   "words": [
+    "school",
+    "classes",
+    "lesson",
+    "lecture",
+    "college",
+    "university",
+    "classroom"
+   ]
+  },
+  {
+   "text": "I teach naps",
+   "words": [
+    "teacher",
+    "teachers",
+    "professor",
+    "tutor",
+    "teach",
+    "teaching"
+   ]
+  },
+  {
+   "text": "I'm self taught",
+   "words": [
+    "student",
+    "students",
+    "study",
+    "studying",
+    "learning",
+    "education",
+    "degree"
+   ]
+  },
+  {
+   "text": "I count to food",
+   "words": [
+    "math",
+    "maths",
+    "counting",
+    "calculate"
+   ]
+  },
+  {
+   "text": "I read you easily",
+   "words": [
+    "reader",
+    "novel",
+    "chapter",
+    "library"
+   ]
+  },
+  {
+   "text": "I sit on writers",
+   "words": [
+    "writer",
+    "author",
+    "blog",
+    "article"
+   ]
+  },
+  {
+   "text": "it was like that",
+   "words": [
+    "broken",
+    "broke",
+    "crash",
+    "crashed",
+    "error",
+    "errors",
+    "bug",
+    "bugs",
+    "glitch"
+   ]
+  },
+  {
+   "text": "works on my lap",
+   "words": [
+    "code",
+    "coding",
+    "developer",
+    "developers",
+    "engineer",
+    "programming",
+    "software",
+    "computer",
+    "computers"
+   ]
+  },
+  {
+   "text": "I shipped a hairball",
+   "words": [
+    "release",
+    "released",
+    "ship",
+    "shipped",
+    "launch",
+    "production",
+    "deploy",
+    "deployed"
+   ]
+  },
+  {
+   "text": "I chewed the cable",
+   "words": [
+    "wifi",
+    "internet",
+    "cable",
+    "cables",
+    "charger",
+    "router",
+    "headphones"
+   ]
+  },
+  {
+   "text": "I sleep smarter",
+   "words": [
+    "robot",
+    "robots",
+    "chatgpt",
+    "ai",
+    "chatbot",
+    "claude"
+   ]
+  },
+  {
+   "text": "I kerned that",
+   "words": [
+    "font",
+    "fonts",
+    "typeface",
+    "typography",
+    "kerning",
+    "geist"
+   ]
+  },
+  {
+   "text": "I sat on the server",
+   "words": [
+    "server",
+    "servers",
+    "database",
+    "backup",
+    "cloud",
+    "hosting",
+    "outage"
+   ]
+  },
+  {
+   "text": "I stepped on update",
+   "words": [
+    "upgrade",
+    "install",
+    "download",
+    "restart",
+    "reboot"
+   ]
+  },
+  {
+   "text": "I deleted it. twice",
+   "words": [
+    "delete",
+    "deleted",
+    "deleting",
+    "undo"
+   ]
+  },
+  {
+   "text": "I walked on it",
+   "words": [
+    "typo",
+    "typos",
+    "typing",
+    "spelling",
+    "autocorrect",
+    "grammar"
+   ]
+  },
+  {
+   "text": "I watch the cursor",
+   "words": [
+    "screen",
+    "monitor",
+    "website",
+    "websites",
+    "browser",
+    "app",
+    "apps",
+    "cursor",
+    "click"
+   ]
+  },
+  {
+   "text": "it's warm. I lie on it",
+   "words": [
+    "phone",
+    "phones",
+    "iphone",
+    "ipad",
+    "tablet",
+    "battery",
+    "pc",
+    "macbook"
+   ]
+  },
+  {
+   "text": "no photos. okay, one",
+   "words": [
+    "photo",
+    "photos",
+    "picture",
+    "pictures",
+    "camera",
+    "selfie",
+    "selfies",
+    "photography"
+   ]
+  },
+  {
+   "text": "I'm the main video",
+   "words": [
+    "video",
+    "videos",
+    "youtube",
+    "tiktok",
+    "movie",
+    "movies",
+    "film",
+    "netflix",
+    "tv"
+   ]
+  },
+  {
+   "text": "I have more fans",
+   "words": [
+    "instagram",
+    "twitter",
+    "facebook",
+    "linkedin",
+    "followers",
+    "viral",
+    "influencer",
+    "reddit"
+   ]
+  },
+  {
+   "text": "left you on read",
+   "words": [
+    "text",
+    "texted",
+    "message",
+    "messages",
+    "reply",
+    "replied",
+    "chat",
+    "dm",
+    "texting"
+   ]
+  },
+  {
+   "text": "every day is Sunday",
+   "words": [
+    "monday",
+    "tuesday",
+    "wednesday",
+    "thursday",
+    "friday",
+    "mondays"
+   ]
+  },
+  {
+   "text": "I nap weekdays too",
+   "words": [
+    "weekend",
+    "weekends",
+    "saturday",
+    "sunday"
+   ]
+  },
+  {
+   "text": "wake up, it's 3am",
+   "words": [
+    "sleep",
+    "sleeping",
+    "asleep",
+    "midnight",
+    "night",
+    "tonight",
+    "bedtime",
+    "goodnight"
+   ]
+  },
+  {
+   "text": "sleep. I'll guard",
+   "words": [
+    "good night",
+    "gn",
+    "sleep well",
+    "sweet dreams"
+   ]
+  },
+  {
+   "text": "same. nap time",
+   "words": [
+    "tired",
+    "sleepy",
+    "exhausted",
+    "nap",
+    "naps",
+    "napping",
+    "yawn",
+    "im tired",
+    "i'm tired",
+    "so tired"
+   ]
+  },
+  {
+   "text": "you're late. feed me",
+   "words": [
+    "late",
+    "wait",
+    "waiting",
+    "delay",
+    "delayed"
+   ]
+  },
+  {
+   "text": "up since 3am. feed me",
+   "words": [
+    "morning",
+    "mornings",
+    "good morning",
+    "gm",
+    "alarm",
+    "wake"
+   ]
+  },
+  {
+   "text": "ask me after my nap",
+   "words": [
+    "tomorrow",
+    "someday"
+   ]
+  },
+  {
+   "text": "I forgot already",
+   "words": [
+    "yesterday",
+    "remember",
+    "remembered",
+    "forgot",
+    "forget",
+    "forgotten",
+    "memory"
+   ]
+  },
+  {
+   "text": "I invented patience",
+   "words": [
+    "slowly",
+    "patience",
+    "patient",
+    "queue"
+   ]
+  },
+  {
+   "text": "zoomies",
+   "words": [
+    "faster",
+    "quickly",
+    "hurry",
+    "speed"
+   ]
+  },
+  {
+   "text": "nine lives. no rush",
+   "words": [
+    "clock"
+   ]
+  },
+  {
+   "text": "the tree goes down",
+   "words": [
+    "christmas",
+    "xmas",
+    "tree",
+    "trees",
+    "ornament",
+    "tinsel",
+    "merry christmas"
+   ]
+  },
+  {
+   "text": "where is my present",
+   "words": [
+    "birthday",
+    "birthdays",
+    "present",
+    "presents",
+    "gift",
+    "gifts"
+   ]
+  },
+  {
+   "text": "another nap older",
+   "words": [
+    "happy birthday",
+    "happy bday",
+    "hbd",
+    "anniversary"
+   ]
+  },
+  {
+   "text": "new year, same naps",
+   "words": [
+    "happy new year",
+    "new year",
+    "resolution",
+    "resolutions"
+   ]
+  },
+  {
+   "text": "I scare for free",
+   "words": [
+    "halloween",
+    "ghost",
+    "ghosts",
+    "pumpkin",
+    "costume",
+    "spooky"
+   ]
+  },
+  {
+   "text": "save me the turkey",
+   "words": [
+    "thanksgiving",
+    "easter",
+    "diwali",
+    "eid",
+    "hanukkah",
+    "feast"
+   ]
+  },
+  {
+   "text": "found my sunbeam",
+   "words": [
+    "sun",
+    "sunny",
+    "sunshine",
+    "summer",
+    "hot",
+    "heat",
+    "warm"
+   ]
+  },
+  {
+   "text": "so share the blanket",
+   "words": [
+    "cold",
+    "snow",
+    "snowing",
+    "winter",
+    "freezing",
+    "ice",
+    "frost"
+   ]
+  },
+  {
+   "text": "I hid under the bed",
+   "words": [
+    "storm",
+    "thunder",
+    "lightning",
+    "wind",
+    "windy",
+    "hurricane",
+    "fireworks"
+   ]
+  },
+  {
+   "text": "I'd rather stay in",
+   "words": [
+    "weather",
+    "forecast",
+    "cloudy",
+    "fog",
+    "camping",
+    "hiking",
+    "hike",
+    "park"
+   ]
+  },
+  {
+   "text": "I'm in the suitcase",
+   "words": [
+    "travel",
+    "travelling",
+    "traveling",
+    "trip",
+    "trips",
+    "vacation",
+    "holiday",
+    "holidays",
+    "suitcase",
+    "luggage",
+    "packing"
+   ]
+  },
+  {
+   "text": "not the carrier",
+   "words": [
+    "car",
+    "cars",
+    "driving",
+    "driver",
+    "taxi",
+    "uber",
+    "traffic",
+    "road"
+   ]
+  },
+  {
+   "text": "I land on my feet",
+   "words": [
+    "flight",
+    "flights",
+    "airport",
+    "airplane",
+    "plane",
+    "fall",
+    "falling",
+    "jump",
+    "jumping"
+   ]
+  },
+  {
+   "text": "too many strangers",
+   "words": [
+    "train",
+    "trains",
+    "bus",
+    "buses",
+    "subway",
+    "station",
+    "crowd",
+    "crowded"
+   ]
+  },
+  {
+   "text": "I need a human seat",
+   "words": [
+    "bike",
+    "bicycle",
+    "riding",
+    "motorcycle",
+    "scooter"
+   ]
+  },
+  {
+   "text": "warm sand. big box",
+   "words": [
+    "beach",
+    "sand",
+    "ocean",
+    "sea",
+    "island"
+   ]
+  },
+  {
+   "text": "I know every alley",
+   "words": [
+    "town",
+    "streets",
+    "village"
+   ]
+  },
+  {
+   "text": "I claimed the room",
+   "words": [
+    "hotel",
+    "hostel",
+    "airbnb",
+    "booking",
+    "checkin"
+   ]
+  },
+  {
+   "text": "she knows I'm boss",
+   "words": [
+    "mom",
+    "mum",
+    "mommy",
+    "mama",
+    "mother",
+    "moms"
+   ]
+  },
+  {
+   "text": "he said no cats. ha",
+   "words": [
+    "dad",
+    "daddy",
+    "papa",
+    "father",
+    "dads"
+   ]
+  },
+  {
+   "text": "I'm the favourite",
+   "words": [
+    "brother",
+    "sister",
+    "brothers",
+    "sisters",
+    "sibling",
+    "siblings",
+    "son",
+    "daughter",
+    "kid",
+    "kids",
+    "child",
+    "children"
+   ]
+  },
+  {
+   "text": "best lap in town",
+   "words": [
+    "grandma",
+    "granny",
+    "grandmother",
+    "grandpa",
+    "grandfather",
+    "nana"
+   ]
+  },
+  {
+   "text": "I run this family",
+   "words": [
+    "family",
+    "families",
+    "parent",
+    "parents",
+    "cousin",
+    "uncle",
+    "aunt",
+    "relatives"
+   ]
+  },
+  {
+   "text": "I tolerate a few",
+   "words": [
+    "friend",
+    "friends",
+    "bestie",
+    "buddy",
+    "mate"
+   ]
+  },
+  {
+   "text": "I approve this lap",
+   "words": [
+    "boyfriend",
+    "girlfriend",
+    "husband",
+    "wife",
+    "partner",
+    "fiance",
+    "spouse"
+   ]
+  },
+  {
+   "text": "more laps. invite me",
+   "words": [
+    "parties",
+    "wedding",
+    "guests",
+    "invite",
+    "invited",
+    "invitation",
+    "celebrate"
+   ]
+  },
+  {
+   "text": "staff",
+   "words": [
+    "humans",
+    "guy",
+    "guys",
+    "everyone"
+   ]
+  },
+  {
+   "text": "I hiss at them all",
+   "words": [
+    "stranger",
+    "strangers",
+    "neighbor",
+    "neighbour",
+    "neighbors",
+    "neighbours"
+   ]
+  },
+  {
+   "text": "I nap, therefore I am",
+   "words": [
+    "philosophy",
+    "philosopher",
+    "therefore",
+    "meaning of life"
+   ]
+  },
+  {
+   "text": "if I fits, I sits",
+   "words": [
+    "fit",
+    "fits",
+    "tiny"
+   ]
+  },
+  {
+   "text": "gravity needs testing",
+   "words": [
+    "gravity",
+    "physics",
+    "science",
+    "scientist",
+    "experiment"
+   ]
+  },
+  {
+   "text": "every cup must fall",
+   "words": [
+    "drop",
+    "dropped",
+    "dropping",
+    "spill",
+    "spilled"
+   ]
+  },
+  {
+   "text": "home is where I shed",
+   "words": [
+    "hair",
+    "fur",
+    "haircut",
+    "brush"
+   ]
+  },
+  {
+   "text": "I came, I saw, I slept",
+   "words": [
+    "history",
+    "conquer",
+    "arrived"
+   ]
+  },
+  {
+   "text": "to err is human",
+   "words": [
+    "wrong",
+    "incorrect",
+    "human error"
+   ]
+  },
+  {
+   "text": "sleep now, judge later",
+   "words": [
+    "judge",
+    "judging",
+    "opinion",
+    "opinions"
+   ]
+  },
+  {
+   "text": "all laps are temporary",
+   "words": [
+    "temporary",
+    "permanent",
+    "forever"
+   ]
+  },
+  {
+   "text": "the bowl is half empty",
+   "words": [
+    "optimist",
+    "pessimist",
+    "optimistic"
+   ]
+  },
+  {
+   "text": "fetch it yourself",
+   "words": [
+    "bring",
+    "carry",
+    "can you get"
+   ]
+  },
+  {
+   "text": "you type loudly",
+   "words": [
+    "typed",
+    "types",
+    "keystroke"
+   ]
+  },
+  {
+   "text": "stop petting me",
+   "words": [
+    "touch",
+    "touched",
+    "touching"
+   ]
+  },
+  {
+   "text": "who wants to know",
+   "words": [
+    "who is",
+    "who's",
+    "who are",
+    "who was"
+   ]
+  },
+  {
+   "text": "what do you think",
+   "words": [
+    "what do you",
+    "what should",
+    "should i",
+    "should we"
+   ]
+  },
+  {
+   "text": "ask me after dinner",
+   "words": [
+    "when is",
+    "when will",
+    "when are",
+    "when can"
+   ]
+  },
+  {
+   "text": "only if there is tuna",
+   "words": [
+    "can you",
+    "could you",
+    "would you",
+    "will you"
+   ]
+  },
+  {
+   "text": "is it food though",
+   "words": [
+    "what is",
+    "what's",
+    "what are"
+   ]
+  },
+  {
+   "text": "the cat was not asked",
+   "words": [
+    "anyone",
+    "does anyone",
+    "has anyone"
+   ]
+  },
+  {
+   "text": "indoor voice, human",
+   "words": [
+    "argh",
+    "aargh",
+    "aah",
+    "ugh"
+   ]
+  },
+  {
+   "text": "loud. like the vacuum",
+   "words": [
+    "yell",
+    "yelled",
+    "drum",
+    "drums"
+   ]
+  },
+  {
+   "text": "stop, I was napping",
+   "words": [
+    "wake up",
+    "get up",
+    "hurry up"
+   ]
+  },
+  {
+   "text": "you scared my tail",
+   "words": [
+    "boo",
+    "scared me",
+    "surprise",
+    "surprised"
+   ]
+  },
+  {
+   "text": "oh. it's you",
+   "words": [
+    "hi",
+    "hii",
+    "hey",
+    "heyy",
+    "hiya",
+    "howdy",
+    "yo",
+    "greetings"
+   ]
+  },
+  {
+   "text": "fluffy. and you",
+   "words": [
+    "how are you",
+    "how r u",
+    "hru",
+    "how are you doing",
+    "how's it going",
+    "hows it going"
+   ]
+  },
+  {
+   "text": "the top shelf",
+   "words": [
+    "what's up",
+    "whats up",
+    "wassup",
+    "sup",
+    "wyd"
+   ]
+  },
+  {
+   "text": "say it with tuna",
+   "words": [
+    "please",
+    "pleasee",
+    "pls",
+    "plz"
+   ]
+  },
+  {
+   "text": "you may thank me",
+   "words": [
+    "thanks",
+    "thank",
+    "thx",
+    "ty",
+    "tysm",
+    "thank you",
+    "thank you so much",
+    "thankful",
+    "grateful"
+   ]
+  },
+  {
+   "text": "I know. treats",
+   "words": [
+    "welcome",
+    "you're welcome",
+    "youre welcome",
+    "yw",
+    "no problem",
+    "np",
+    "no worries"
+   ]
+  },
+  {
+   "text": "apology needs tuna",
+   "words": [
+    "sorry",
+    "sorryy",
+    "apology",
+    "apologies",
+    "apologize",
+    "apologise",
+    "i'm sorry",
+    "im sorry",
+    "i am sorry",
+    "my bad"
+   ]
+  },
+  {
+   "text": "leave the food",
+   "words": [
+    "bye",
+    "byee",
+    "goodbye",
+    "farewell",
+    "bye bye",
+    "cya",
+    "see you",
+    "see ya",
+    "ttyl"
+   ]
+  },
+  {
+   "text": "you were gone 9 years",
+   "words": [
+    "i'm back",
+    "im back",
+    "welcome back",
+    "brb"
+   ]
+  },
+  {
+   "text": "yes. to tuna",
+   "words": [
+    "yes",
+    "yess",
+    "yeah",
+    "yup",
+    "agree",
+    "of course"
+   ]
+  },
+  {
+   "text": "no is a suggestion",
+   "words": [
+    "nope",
+    "noo",
+    "don't",
+    "dont",
+    "no way",
+    "can't"
+   ]
+  },
+  {
+   "text": "I didn't ask",
+   "words": [
+    "ok",
+    "okay",
+    "kk",
+    "alright",
+    "whatever",
+    "idk"
+   ]
+  },
+  {
+   "text": "because I'm a cat",
+   "words": [
+    "why",
+    "whyy",
+    "because"
+   ]
+  },
+  {
+   "text": "I know. not telling",
+   "words": [
+    "guess",
+    "wondering",
+    "curious",
+    "explain"
+   ]
+  },
+  {
+   "text": "I wasn't joking",
+   "words": [
+    "lol",
+    "lool",
+    "lmao",
+    "lmaoo",
+    "haha",
+    "hahaha",
+    "hahahaha",
+    "joke",
+    "jokes",
+    "funny",
+    "hilarious",
+    "rofl"
+   ]
+  },
+  {
+   "text": "I meant to do that",
+   "words": [
+    "omg",
+    "omgg",
+    "oops",
+    "whoops",
+    "accident",
+    "accidentally",
+    "mistake",
+    "mistakes"
+   ]
+  },
+  {
+   "text": "I did it. no regrets",
+   "words": [
+    "fault",
+    "blame",
+    "guilty",
+    "regret"
+   ]
+  },
+  {
+   "text": "obviously",
+   "words": [
+    "wow",
+    "woww",
+    "amazing",
+    "awesome",
+    "incredible",
+    "perfect",
+    "excellent",
+    "brilliant",
+    "fantastic",
+    "killed it",
+    "killing it"
+   ]
+  },
+  {
+   "text": "I trained them well",
+   "words": [
+    "good job",
+    "well done",
+    "nice work",
+    "great job",
+    "good work",
+    "congrats",
+    "congratulations",
+    "proud"
+   ]
+  },
+  {
+   "text": "I expected treats",
+   "words": [
+    "good boy",
+    "good girl",
+    "good luck"
+   ]
+  },
+  {
+   "text": "believe the paw 🐾",
+   "words": [
+    "trust",
+    "believe",
+    "promise",
+    "promised",
+    "honest",
+    "truth"
+   ]
+  },
+  {
+   "text": "I never lie. I loaf",
+   "words": [
+    "lie",
+    "lied",
+    "lying",
+    "liar",
+    "fake"
+   ]
+  },
+  {
+   "text": "I love me too ❤",
+   "words": [
+    "love",
+    "loves",
+    "loved",
+    "adore",
+    "i love you",
+    "ily",
+    "love you",
+    "love u",
+    "i love u"
+   ]
+  },
+  {
+   "text": "I sat by the door ❤",
+   "words": [
+    "miss you",
+    "i miss you",
+    "miss",
+    "missed",
+    "missing"
+   ]
+  },
+  {
+   "text": "I know I'm pretty",
+   "words": [
+    "cute",
+    "cutee",
+    "pretty",
+    "beautiful",
+    "adorable",
+    "gorgeous",
+    "handsome"
+   ]
+  },
+  {
+   "text": "I'm purring. hush",
+   "words": [
+    "happy",
+    "glad",
+    "excited",
+    "joy",
+    "cheerful",
+    "smile",
+    "smiling",
+    "delighted"
+   ]
+  },
+  {
+   "text": "sit. I'll purr",
+   "words": [
+    "sad",
+    "lonely",
+    "cry",
+    "crying",
+    "cried",
+    "upset",
+    "anxious",
+    "anxiety",
+    "stressed",
+    "stress",
+    "worried",
+    "worry",
+    "heartbroken"
+   ]
+  },
+  {
+   "text": "nap on it",
+   "words": [
+    "decision",
+    "decide",
+    "confused",
+    "trouble",
+    "difficult"
+   ]
+  },
+  {
+   "text": "hold still. I'll knead",
+   "words": [
+    "pain",
+    "headache",
+    "sore",
+    "ache",
+    "backache"
+   ]
+  },
+  {
+   "text": "same. hiss",
+   "words": [
+    "angry",
+    "mad",
+    "furious",
+    "hate",
+    "hates",
+    "annoyed",
+    "annoying",
+    "frustrated"
+   ]
+  },
+  {
+   "text": "I'm bored. watch out",
+   "words": [
+    "bored",
+    "boring",
+    "bore"
+   ]
+  },
+  {
+   "text": "I'm not scared. hiss",
+   "words": [
+    "scared",
+    "scary",
+    "afraid",
+    "fear",
+    "terrified",
+    "nervous",
+    "horror"
+   ]
+  },
+  {
+   "text": "I hid it better",
+   "words": [
+    "search",
+    "searching"
+   ]
+  },
+  {
+   "text": "I don't do favours",
+   "words": [
+    "favor",
+    "favour",
+    "support"
+   ]
+  },
+  {
+   "text": "I'll supervise",
+   "words": [
+    "fix",
+    "fixing",
+    "repair",
+    "install it"
+   ]
+  },
+  {
+   "text": "I'd rather sit",
+   "words": [
+    "dance",
+    "dancing"
+   ]
+  },
+  {
+   "text": "I sing at 4am",
+   "words": [
+    "music",
+    "song",
+    "songs",
+    "sing",
+    "singing",
+    "singer",
+    "concert",
+    "guitar",
+    "piano",
+    "playlist"
+   ]
+  },
+  {
+   "text": "dinner first",
+   "words": [
+    "ready"
+   ]
+  },
+  {
+   "text": "my dreams have mice",
+   "words": [
+    "dream",
+    "dreams",
+    "dreaming",
+    "nightmare"
+   ]
+  },
+  {
+   "text": "too loud. ears back",
+   "words": [
+    "loud",
+    "noise",
+    "noisy",
+    "yelling",
+    "scream",
+    "screaming",
+    "shout",
+    "shouting"
+   ]
+  },
+  {
+   "text": "finally. quiet",
+   "words": [
+    "quiet",
+    "silence",
+    "silent",
+    "peace",
+    "calm",
+    "relax",
+    "relaxing"
+   ]
+  },
+  {
+   "text": "the void stares back",
+   "words": [
+    "dark",
+    "black",
+    "space",
+    "moon",
+    "stars",
+    "universe",
+    "planet"
+   ]
+  }
+ ],
+ "manners": [
+  {
+   "text": "language, human",
+   "words": []
+  },
+  {
+   "text": "sounds warm. nap time",
+   "words": []
+  },
+  {
+   "text": "I ate that insult",
+   "words": []
+  },
+  {
+   "text": "no. this is my chair",
+   "words": []
+  },
+  {
+   "text": "say something nice",
+   "words": []
+  },
+  {
+   "text": "I'm telling the vet",
+   "words": []
+  },
+  {
+   "text": "claws down, human",
+   "words": []
+  }
+ ],
+ "care": [
+  {
+   "text": "you matter ❤",
+   "words": []
+  },
+  {
+   "text": "I'm here ❤",
+   "words": []
+  },
+  {
+   "text": "I'll stay close ❤",
+   "words": []
+  },
+  {
+   "text": "that's not okay",
+   "words": []
+  }
+ ],
+ "slurs": [
+  {
+   "text": "be kind, human",
+   "words": []
+  }
+ ],
+ "tiny": [
+  {
+   "text": "hm",
+   "words": [
+    "so",
     "in",
+    "on",
     "an",
     "x"
    ]
   },
   {
-   "text": "prr",
-   "words": [
-    "am"
-   ]
-  },
-  {
-   "text": "hm",
-   "words": [
-    "my",
-    "is",
-    "us",
-    "ok",
-    "as"
-   ]
-  },
-  {
-   "text": "meh",
-   "words": [
-    "i",
-    "oh"
-   ]
-  },
-  {
-   "text": "psst",
-   "words": [
-    "la",
-    "os"
-   ]
-  },
-  {
    "text": "no",
    "words": [
-    "me",
-    "be"
-   ]
-  },
-  {
-   "text": "mine",
-   "words": [
-    "up",
-    "s",
+    "do",
+    "go",
+    "to",
     "ad",
     "id"
    ]
@@ -64,894 +2418,1372 @@
   {
    "text": "ow",
    "words": [
-    "a",
+    "la"
+   ]
+  },
+  {
+   "text": "oh",
+   "words": [
+    "i",
     "we",
-    "on",
+    "s"
+   ]
+  },
+  {
+   "text": "eh",
+   "words": [
+    "ax"
+   ]
+  },
+  {
+   "text": "ha",
+   "words": [
+    "a",
+    "me",
+    "my",
+    "it",
+    "be",
+    "at"
+   ]
+  },
+  {
+   "text": "mew",
+   "words": [
+    "uk",
+    "cd"
+   ]
+  },
+  {
+   "text": "mrp",
+   "words": [
+    "is",
+    "us",
+    "as",
+    "os"
+   ]
+  },
+  {
+   "text": "prr",
+   "words": [
+    "or",
+    "ah"
+   ]
+  },
+  {
+   "text": "meh",
+   "words": [
     "by",
-    "ah",
-    "pa"
+    "of",
+    "if",
+    "hm"
    ]
   },
   {
    "text": "nya",
    "words": [
-    "it",
-    "so",
-    "at",
-    "or",
-    "ut"
+    "am"
    ]
   },
   {
    "text": "eep",
    "words": [
-    "of",
-    "if"
+    "ft",
+    "pt"
    ]
   },
   {
    "text": "zzz",
    "words": [
-    "do",
-    "go",
-    "to",
+    "he",
+    "up",
     "no",
-    "hi"
+    "oh"
    ]
   }
  ],
  "words": [
   {
-   "text": "tuna",
-   "words": [
-    "bedroom",
-    "fix",
-    "problem",
-    "tax",
-    "fax"
-   ]
-  },
-  {
-   "text": "loaf",
-   "words": [
-    "cat",
-    "literally",
-    "map",
-    "ear",
-    "fox",
-    "hot"
-   ]
-  },
-  {
-   "text": "zoomies",
-   "words": [
-    "perhaps",
-    "feel",
-    "kiss",
-    "shoes",
-    "success",
-    "princess"
-   ]
-  },
-  {
-   "text": "whiskers",
-   "words": [
-    "boring",
-    "blanket",
-    "toilet",
-    "cleaning",
-    "stand",
-    "apartment"
-   ]
-  },
-  {
-   "text": "beans",
-   "words": [
-    "playing",
-    "building",
-    "strong",
-    "cooking",
-    "dreaming"
-   ]
-  },
-  {
-   "text": "treats",
-   "words": [
-    "tea",
-    "vacation",
-    "cousin",
-    "hug",
-    "design"
-   ]
-  },
-  {
    "text": "nap",
    "words": [
-    "somehow"
-   ]
-  },
-  {
-   "text": "catnip",
-   "words": [
-    "bowl",
-    "never",
-    "engineer",
-    "car",
-    "sun",
-    "weather"
-   ]
-  },
-  {
-   "text": "biscuits",
-   "words": [
-    "curtain",
-    "dolphin",
-    "penguin",
-    "clean",
-    "contain",
-    "again"
+    "spoon",
+    "grey",
+    "wash",
+    "begun",
+    "push",
+    "link"
    ]
   },
   {
    "text": "box",
    "words": [
-    "milk",
-    "desk",
-    "company",
-    "son",
-    "city",
-    "talk"
-   ]
-  },
-  {
-   "text": "string",
-   "words": [
-    "door",
-    "bear",
-    "guitar",
-    "elevator",
-    "four"
-   ]
-  },
-  {
-   "text": "birb",
-   "words": [
-    "yes",
-    "and",
-    "its",
-    "fed",
-    "kid"
-   ]
-  },
-  {
-   "text": "laser",
-   "words": [
-    "bottle",
-    "sometimes",
-    "nervous",
-    "terrible",
-    "purple",
-    "castle"
-   ]
-  },
-  {
-   "text": "sunbeam",
-   "words": [
-    "chef",
-    "third",
-    "mustard",
-    "buried"
+    "head",
+    "neck",
+    "six",
+    "mix",
+    "group"
    ]
   },
   {
    "text": "3am",
    "words": [
-    "may",
-    "month",
-    "wish",
-    "laugh",
-    "smooth",
-    "breath"
-   ]
-  },
-  {
-   "text": "scritches",
-   "words": [
-    "football",
+    "skin",
     "speak",
-    "school",
-    "will",
-    "useful",
-    "well"
+    "play",
+    "open",
+    "kilo"
    ]
   },
   {
-   "text": "churu",
+   "text": "yum",
    "words": [
-    "jam",
-    "towel",
-    "eat",
-    "hat",
-    "mango",
-    "dry"
+    "you",
+    "think",
+    "star",
+    "body",
+    "draw",
+    "one"
    ]
   },
   {
-   "text": "murder mittens",
+   "text": "tuna",
    "words": [
-    "amazing",
-    "laughing",
-    "taking",
-    "everything",
-    "beginning",
-    "along"
+    "fork",
+    "wall",
+    "ten",
+    "dry",
+    "full",
+    "rich"
    ]
   },
   {
-   "text": "floof",
+   "text": "loaf",
    "words": [
-    "cup",
-    "painted",
-    "started",
-    "off",
-    "top",
-    "tab"
+    "may",
+    "leg",
+    "bag",
+    "ninja",
+    "three",
+    "almond"
    ]
   },
   {
-   "text": "hairball",
-   "words": [
-    "salary",
-    "actually",
-    "probably",
-    "pharmacy",
-    "blueberry",
-    "raspberry"
-   ]
-  },
-  {
-   "text": "the void",
-   "words": [
-    "cinema",
-    "kebab",
-    "verb",
-    "gamma",
-    "adverb"
-   ]
-  },
-  {
-   "text": "tail",
-   "words": [
-    "shell",
-    "self"
-   ]
-  },
-  {
-   "text": "vacuum",
+   "text": "birb",
    "words": [
     "like",
-    "wake",
-    "word",
-    "wasted"
-   ]
-  },
-  {
-   "text": "chonk",
-   "words": [
-    "hate",
-    "hope",
-    "lose",
-    "version",
-    "dragon"
+    "great",
+    "dishes",
+    "light",
+    "off"
    ]
   },
   {
    "text": "boop",
    "words": [
-    "pretty",
-    "laundry",
-    "country",
-    "body",
-    "carry",
-    "ask"
+    "soap",
+    "king",
+    "bridge",
+    "pirate",
+    "zombie",
+    "market"
    ]
   },
   {
-   "text": "pspsps",
+   "text": "tail",
    "words": [
-    "pig",
-    "lion",
-    "been",
-    "even",
-    "turn",
-    "upon"
+    "letter",
+    "pink",
+    "drink",
+    "logout",
+    "two",
+    "seven"
+   ]
+  },
+  {
+   "text": "blep",
+   "words": [
+    "hour",
+    "foot",
+    "feet",
+    "farm",
+    "four",
+    "five"
+   ]
+  },
+  {
+   "text": "beans",
+   "words": [
+    "need",
+    "know",
+    "good",
+    "read",
+    "send",
+    "build"
+   ]
+  },
+  {
+   "text": "churu",
+   "words": [
+    "third"
+   ]
+  },
+  {
+   "text": "floof",
+   "words": [
+    "july",
+    "normal",
+    "blue",
+    "face",
+    "nose",
+    "hand"
+   ]
+  },
+  {
+   "text": "chonk",
+   "words": [
+    "detail",
+    "hard",
+    "look",
+    "idea",
+    "hero",
+    "area"
+   ]
+  },
+  {
+   "text": "naps",
+   "words": [
+    "jam",
+    "pencil",
+    "feel",
+    "lake",
+    "take"
+   ]
+  },
+  {
+   "text": "treats",
+   "words": [
+    "bakery",
+    "twenty",
+    "cherry",
+    "painted",
+    "started"
+   ]
+  },
+  {
+   "text": "catnip",
+   "words": [
+    "break",
+    "eleven",
+    "unknown"
+   ]
+  },
+  {
+   "text": "string",
+   "words": [
+    "phoenix",
+    "studio",
+    "disco",
+    "again",
+    "plain",
+    "their"
+   ]
+  },
+  {
+   "text": "vacuum",
+   "words": [
+    "garlic",
+    "actually",
+    "probably",
+    "clever",
+    "green",
+    "receive"
    ]
   },
   {
    "text": "snacks",
    "words": [
-    "juice",
-    "telescope",
-    "since",
-    "ignore",
-    "figure",
-    "nature"
+    "paper",
+    "always",
+    "river",
+    "print",
+    "skirt",
+    "heavy"
+   ]
+  },
+  {
+   "text": "pspsps",
+   "words": [
+    "dolphin",
+    "penguin",
+    "brain",
+    "contain",
+    "along"
+   ]
+  },
+  {
+   "text": "my lap",
+   "words": [
+    "version",
+    "cinema",
+    "health",
+    "wealth",
+    "bingo",
+    "dingo"
+   ]
+  },
+  {
+   "text": "zoomies",
+   "words": [
+    "spring",
+    "hurry",
+    "giving",
+    "thousand",
+    "blueberry",
+    "raspberry"
+   ]
+  },
+  {
+   "text": "sunbeam",
+   "words": [
+    "country",
+    "factory"
+   ]
+  },
+  {
+   "text": "my spot",
+   "words": [
+    "making"
+   ]
+  },
+  {
+   "text": "3am run",
+   "words": [
+    "honestly",
+    "branch",
+    "beginning"
+   ]
+  },
+  {
+   "text": "whiskers",
+   "words": [
+    "playing"
+   ]
+  },
+  {
+   "text": "biscuits",
+   "words": [
+    "glasses"
+   ]
+  },
+  {
+   "text": "the void",
+   "words": [
+    "november",
+    "december",
+    "hardware",
+    "princess",
+    "darkness"
+   ]
+  },
+  {
+   "text": "hairball",
+   "words": [
+    "possible"
+   ]
+  },
+  {
+   "text": "scritches",
+   "words": [
+    "impossible",
+    "thinking",
+    "returned",
+    "appreciate",
+    "consequence",
+    "communicate"
+   ]
+  },
+  {
+   "text": "more tuna",
+   "words": [
+    "pressure",
+    "language",
+    "supermarket",
+    "mayonnaise",
+    "microscope",
+    "strength"
    ]
   },
   {
    "text": "belly trap",
    "words": [
-    "boat",
-    "street",
-    "foot",
-    "feet",
-    "post",
-    "last"
+    "presentation",
+    "stomach",
+    "breakthrough",
+    "comfortable",
+    "presentation",
+    "acceleration"
+   ]
+  },
+  {
+   "text": "warm laundry",
+   "words": [
+    "destination",
+    "observation",
+    "preparation",
+    "cosmopolitan",
+    "refreshments"
+   ]
+  },
+  {
+   "text": "murder mittens",
+   "words": [
+    "inconvenience"
    ]
   }
  ],
  "taunts": [
   {
-   "text": "feed me, human",
+   "text": "nah",
    "words": [
-    "pull",
-    "channel",
-    "hull"
+    "team",
+    "find",
+    "new"
    ]
   },
   {
-   "text": "I saw that",
+   "text": "mine",
    "words": [
-    "lunch",
+    "noodle",
+    "june",
+    "lawyer",
+    "tongue",
+    "bone"
+   ]
+  },
+  {
+   "text": "nope",
+   "words": [
+    "kiss",
+    "hat",
+    "button",
+    "magic",
+    "next",
+    "been"
+   ]
+  },
+  {
+   "text": "psst",
+   "words": [
+    "march",
+    "pen",
     "very",
-    "great",
-    "baby",
-    "copy",
-    "coat"
-   ]
-  },
-  {
-   "text": "no",
-   "words": [
-    "train",
-    "station",
-    "column",
-    "unknown"
+    "quite",
+    "close",
+    "copy"
    ]
   },
   {
    "text": "wrong",
    "words": [
-    "children",
-    "seven",
-    "melon",
-    "main",
-    "spin",
-    "pip"
+    "pepper",
+    "october",
+    "perhaps",
+    "carpet",
+    "city",
+    "silver"
    ]
   },
   {
-   "text": "my keyboard now",
+   "text": "as if",
    "words": [
-    "spreadsheet",
-    "artist",
-    "eight",
-    "class",
-    "might",
-    "compact"
+    "ring",
+    "free",
+    "panda",
+    "channel",
+    "stack",
+    "trick"
    ]
   },
   {
-   "text": "bow to me",
+   "text": "bored",
    "words": [
-    "taxi",
-    "okra"
+    "journey",
+    "write",
+    "pull",
+    "museum",
+    "hull",
+    "column"
    ]
   },
   {
    "text": "pet me",
    "words": [
-    "forget",
-    "ticket",
-    "wait",
-    "jacket",
-    "test",
-    "rocket"
-   ]
-  },
-  {
-   "text": "stop petting me",
-   "words": [
-    "group",
-    "lookup",
-    "static",
-    "backup",
-    "panic",
-    "pickup"
-   ]
-  },
-  {
-   "text": "open the door",
-   "words": [
-    "king",
-    "sing",
-    "bring",
-    "singing",
-    "being",
-    "doing"
-   ]
-  },
-  {
-   "text": "close the door",
-   "words": [
-    "taco",
-    "asterisk",
-    "archaic"
-   ]
-  },
-  {
-   "text": "your chair is mine",
-   "words": [
-    "chair",
-    "regular",
-    "circular",
-    "proof",
-    "downpour"
+    "minute",
+    "hug",
+    "twelve",
+    "square"
    ]
   },
   {
    "text": "I bite",
    "words": [
     "dog",
-    "meeting",
-    "ceiling",
-    "bus",
-    "long",
-    "swimming"
-   ]
-  },
-  {
-   "text": "try harder",
-   "words": [
-    "budget",
-    "perfect",
-    "forest",
-    "event",
-    "expect",
-    "recent"
-   ]
-  },
-  {
-   "text": "is that all",
-   "words": [
     "honey",
-    "tired",
-    "bored",
-    "grey"
+    "puppy",
+    "small",
+    "alpha",
+    "quota"
    ]
   },
   {
-   "text": "fetch it yourself",
+   "text": "not me",
    "words": [
-    "yesterday",
-    "thanks",
-    "cheers",
-    "honestly",
-    "stairs",
-    "university"
+    "table",
+    "knife",
+    "floor",
+    "pilot",
+    "world",
+    "heart"
    ]
   },
   {
-   "text": "you type loudly",
+   "text": "feed me",
    "words": [
-    "garlic",
-    "hour",
-    "letter",
-    "writer",
-    "song",
-    "camera"
+    "adventure",
+    "avalanche",
+    "happiness"
    ]
   },
   {
-   "text": "knocked it over",
+   "text": "too slow",
    "words": [
-    "friend",
-    "human",
-    "queen",
-    "around",
-    "sorted"
+    "ketchup",
+    "asterisk",
+    "technology"
    ]
   },
   {
-   "text": "clean my box",
+   "text": "not now",
    "words": [
-    "tonight",
-    "night",
-    "contract",
-    "urgent",
-    "fight",
-    "ghost"
+    "hundred",
+    "avocado",
+    "tornado",
+    "buried"
+   ]
+  },
+  {
+   "text": "I saw it",
+   "words": [
+    "leadership",
+    "membership",
+    "married",
+    "hurried",
+    "membership"
+   ]
+  },
+  {
+   "text": "bow to me",
+   "words": [
+    "improving"
+   ]
+  },
+  {
+   "text": "I own you",
+   "words": [
+    "pineapple",
+    "convenience"
+   ]
+  },
+  {
+   "text": "not sorry",
+   "words": [
+    "analytical",
+    "anatomical"
+   ]
+  },
+  {
+   "text": "oh, please",
+   "words": [
+    "understand",
+    "childhood",
+    "neighbourhood",
+    "availability",
+    "possibility",
+    "refrigerator"
    ]
   },
   {
    "text": "worship me",
    "words": [
-    "bank",
-    "block",
-    "link",
-    "track",
-    "click",
-    "clock"
+    "construction",
+    "coordination",
+    "determination",
+    "establishment",
+    "grandchildren",
+    "implementation"
    ]
   },
   {
-   "text": "not impressed",
+   "text": "I saw that",
    "words": [
-    "grandpa",
-    "alpha",
-    "quota",
-    "arena"
+    "lunch",
+    "password",
+    "hide",
+    "bluetooth",
+    "secret",
+    "relationship"
+   ]
+  },
+  {
+   "text": "try harder",
+   "words": [
+    "everything",
+    "description",
+    "effectiveness",
+    "everything",
+    "instruction",
+    "mathematical"
+   ]
+  },
+  {
+   "text": "late again",
+   "words": [
+    "obviously",
+    "important",
+    "appropriate",
+    "architecture",
+    "exceptional"
+   ]
+  },
+  {
+   "text": "is that all",
+   "words": [
+    "environmental",
+    "physically"
    ]
   },
   {
    "text": "I sat on it",
    "words": [
     "boss",
-    "jump",
-    "climb",
-    "sadness",
-    "times",
-    "address"
-   ]
-  },
-  {
-   "text": "that was ugly",
-   "words": [
-    "friday",
-    "today",
-    "holiday",
-    "sincerely",
-    "knee",
-    "make"
-   ]
-  },
-  {
-   "text": "deadlines are toys",
-   "words": [
-    "customer",
-    "remember",
-    "clever",
-    "kitten",
-    "finger"
-   ]
-  },
-  {
-   "text": "more tuna",
-   "words": [
-    "bluetooth",
-    "late",
-    "wide",
-    "file",
-    "their",
-    "later"
-   ]
-  },
-  {
-   "text": "silence, human",
-   "words": [
-    "monday",
-    "sunday",
-    "february",
-    "party",
-    "happy",
-    "angry"
-   ]
-  },
-  {
-   "text": "I own you",
-   "words": [
-    "salad",
-    "oven",
-    "screen",
-    "client",
-    "important",
-    "difficult"
+    "manager",
+    "laptop",
+    "book",
+    "homework",
+    "earthquake"
    ]
   },
   {
    "text": "delete this",
    "words": [
-    "table",
-    "chocolate",
-    "noodle",
-    "knife",
-    "room",
-    "horse"
-   ]
-  },
-  {
-   "text": "you may leave",
-   "words": [
-    "sell",
-    "call",
-    "tall",
-    "matrix",
-    "access",
-    "ways"
-   ]
-  },
-  {
-   "text": "I licked that",
-   "words": [
-    "bread",
-    "loud",
-    "young",
-    "extended",
-    "void",
-    "wrapped"
-   ]
-  },
-  {
-   "text": "late again",
-   "words": [
-    "pasta",
-    "maybe",
-    "receive",
-    "update",
-    "failure",
-    "earthquake"
-   ]
-  }
- ],
- "quotes": [
-  {
-   "text": "I nap, therefore I am",
-   "words": [
-    "work",
-    "duck",
-    "neck",
-    "quick",
-    "dark"
-   ]
-  },
-  {
-   "text": "if I fits, I sits",
-   "words": [
-    "april",
-    "pink",
-    "hospital",
-    "stack",
-    "parallel",
-    "classic"
-   ]
-  },
-  {
-   "text": "gravity needs testing",
-   "words": [
-    "water",
-    "october",
-    "november",
-    "december",
-    "manager",
-    "project"
-   ]
-  },
-  {
-   "text": "every cup must fall",
-   "words": [
-    "keyboard",
-    "weird",
-    "hotel",
-    "download",
-    "closed",
-    "waited"
-   ]
-  },
-  {
-   "text": "home is where I shed",
-   "words": [
-    "bingo",
-    "dingo",
-    "lingo"
-   ]
-  },
-  {
-   "text": "I came, I saw, I slept",
-   "words": [
-    "battery",
-    "mystery",
-    "friendship",
-    "security",
-    "memory",
-    "category"
-   ]
-  },
-  {
-   "text": "to err is human",
-   "words": [
-    "coffee",
-    "cheese",
-    "lemon",
-    "chicken",
-    "kitchen",
-    "fridge"
-   ]
-  },
-  {
-   "text": "trust no closed door",
-   "words": [
-    "report",
-    "regards",
-    "desert",
-    "shout",
-    "start",
-    "text"
-   ]
-  },
-  {
-   "text": "sleep now, judge later",
-   "words": [
-    "wind",
-    "hand",
-    "married",
-    "hurried"
+    "interesting",
+    "counterproductive",
+    "inappropriate"
    ]
   },
   {
    "text": "one more nap",
    "words": [
-    "pepper",
-    "summer",
-    "garden",
-    "daughter",
-    "cloud",
-    "rabbit"
+    "furthermore",
+    "maintenance",
+    "occasionally"
    ]
   },
   {
-   "text": "all laps are temporary",
+   "text": "clean my box",
    "words": [
-    "burger",
-    "thursday",
-    "weekend",
-    "september",
-    "printer",
-    "dear"
+    "cleaning",
+    "clean",
+    "dirty",
+    "consideration",
+    "hypothetical"
    ]
   },
   {
-   "text": "the bowl is half empty",
+   "text": "that was ugly",
    "words": [
-    "rainbow",
-    "throw",
-    "follow",
-    "show"
+    "consciousness",
+    "differentiate"
+   ]
+  },
+  {
+   "text": "you may leave",
+   "words": [
+    "accomplishment",
+    "advertisement",
+    "comprehensive",
+    "entertainment"
+   ]
+  },
+  {
+   "text": "I licked that",
+   "words": [
+    "registration",
+    "weatherproof",
+    "experimental"
+   ]
+  },
+  {
+   "text": "not impressed",
+   "words": [
+    "communication",
+    "configuration",
+    "identification",
+    "transformation",
+    "transportation",
+    "accommodation"
+   ]
+  },
+  {
+   "text": "open the door",
+   "words": [
+    "door",
+    "conversation",
+    "embarrassing",
+    "expectations",
+    "satisfaction",
+    "unforgettable"
+   ]
+  },
+  {
+   "text": "close the door",
+   "words": [
+    "administration"
+   ]
+  },
+  {
+   "text": "feed me, human",
+   "words": [
+    "dinner",
+    "breakfast",
+    "bowl",
+    "hungry",
+    "eat",
+    "eating"
+   ]
+  },
+  {
+   "text": "silence, human",
+   "words": [
+    "international",
+    "pharmaceutical"
    ]
   }
  ],
  "mash": [
   {
-   "text": "jkl;;;;;",
+   "text": "fffgh",
    "words": [
-    "snack",
-    "tuesday",
-    "march",
-    "journey",
-    "monkey",
-    "look"
-   ]
-  },
-  {
-   "text": "ghhhhhhhh",
-   "words": [
-    "detail",
-    "love",
-    "bike",
-    "five",
-    "mode",
-    "source"
-   ]
-  },
-  {
-   "text": "fffffff",
-   "words": [
-    "boredom",
-    "relax",
-    "verbatim",
-    "blob",
-    "grab",
-    "stub"
-   ]
-  },
-  {
-   "text": "asdfghj",
-   "words": [
-    "business",
-    "person",
-    "mountain",
-    "tennis",
-    "keys"
-   ]
-  },
-  {
-   "text": "]]]]]]]",
-   "words": [
-    "cuff",
-    "rickshaw",
-    "toff"
-   ]
-  },
-  {
-   "text": "vbnmmmmm",
-   "words": [
-    "lots",
-    "accomplish"
-   ]
-  },
-  {
-   "text": ";;;;;;lll",
-   "words": [
-    "friends",
-    "idea",
-    "kindness",
-    "sides",
-    "apply",
-    "area"
-   ]
-  },
-  {
-   "text": "qqqqqqw",
-   "words": [
-    "tomorrow",
-    "obviously",
-    "pillow",
-    "play",
-    "narrow",
-    "casino"
+    "maybe",
+    "coconut",
+    "narrow"
    ]
   },
   {
    "text": "lkjhgf",
    "words": [
-    "fish",
-    "trip",
-    "finish",
-    "ketchup",
-    "rough",
-    "bath"
+    "regards",
+    "simple",
+    "human",
+    "queen",
+    "feature",
+    "property"
    ]
   },
   {
-   "text": "/////////",
+   "text": "fffffff",
    "words": [
-    "toast",
-    "beer",
-    "calendar",
-    "career",
-    "discount",
-    "developer"
+    "question"
+   ]
+  },
+  {
+   "text": "asdfghj",
+   "words": [
+    "taking",
+    "building",
+    "circular",
+    "downpour"
+   ]
+  },
+  {
+   "text": "]]]]]]]",
+   "words": [
+    "motion"
+   ]
+  },
+  {
+   "text": "qqqqqqw",
+   "words": [
+    "strange",
+    "update",
+    "theatre",
+    "cinnamon"
    ]
   },
   {
    "text": "uiiiiiii",
    "words": [
-    "teeth",
-    "church",
-    "vanilla",
-    "earth",
-    "brunch",
-    "launch"
+    "meaning"
    ]
   },
   {
    "text": "=====-",
    "words": [
-    "sync",
+    "serious",
+    "shoulder",
     "logic",
     "relic",
     "manic",
-    "ethic",
-    "influx"
+    "ethic"
+   ]
+  },
+  {
+   "text": "jkl;;;;;",
+   "words": [
+    "rickshaw",
+    "explaining"
+   ]
+  },
+  {
+   "text": "vbnmmmmm",
+   "words": [
+    "pancake",
+    "motivation",
+    "permission",
+    "statistics"
+   ]
+  },
+  {
+   "text": "ghhhhhhhh",
+   "words": [
+    "protocol",
+    "combination",
+    "commitment",
+    "information",
+    "population"
+   ]
+  },
+  {
+   "text": ";;;;;;lll",
+   "words": [
+    "laughing",
+    "intelligent",
+    "temperature"
+   ]
+  },
+  {
+   "text": "/////////",
+   "words": [
+    "sentence"
+   ]
+  }
+ ],
+ "ask": [
+  {
+   "text": "no",
+   "words": [
+    "you?",
+    "do?",
+    "go?",
+    "to?",
+    "or?",
+    "oh?"
+   ]
+  },
+  {
+   "text": "hm",
+   "words": [
+    "i?",
+    "a?",
+    "we?",
+    "me?",
+    "it?",
+    "am?"
+   ]
+  },
+  {
+   "text": "eh",
+   "words": [
+    "my?",
+    "is?",
+    "so?",
+    "up?",
+    "us?",
+    "in?"
+   ]
+  },
+  {
+   "text": "meh",
+   "words": [
+    "he?",
+    "by?",
+    "of?",
+    "if?",
+    "sugar?",
+    "onion?"
+   ]
+  },
+  {
+   "text": "nope",
+   "words": [
+    "spoon?",
+    "april?",
+    "may?",
+    "july?",
+    "report?",
+    "cover?"
+   ]
+  },
+  {
+   "text": "pass",
+   "words": [
+    "pepper?",
+    "maybe?",
+    "need?",
+    "think?",
+    "good?",
+    "hard?"
+   ]
+  },
+  {
+   "text": "maybe",
+   "words": [
+    "garlic?",
+    "month?",
+    "year?",
+    "letter?",
+    "dear?",
+    "really?"
+   ]
+  },
+  {
+   "text": "never",
+   "words": [
+    "table?",
+    "honey?",
+    "knife?",
+    "january?",
+    "spring?",
+    "want?"
+   ]
+  },
+  {
+   "text": "later",
+   "words": [
+    "tomato?",
+    "fork?",
+    "plate?",
+    "june?",
+    "hour?",
+    "minute?"
+   ]
+  },
+  {
+   "text": "ask me",
+   "words": [
+    "march?",
+    "evening?",
+    "party?",
+    "pressure?",
+    "slide?",
+    "pencil?"
+   ]
+  },
+  {
+   "text": "who, me",
+   "words": [
+    "noodle?",
+    "october?",
+    "honestly?",
+    "perhaps?",
+    "terrible?",
+    "strange?"
+   ]
+  },
+  {
+   "text": "not now",
+   "words": [
+    "august?",
+    "second?",
+    "printer?",
+    "regards?",
+    "simple?",
+    "bridge?"
+   ]
+  },
+  {
+   "text": "why ask",
+   "words": [
+    "february?",
+    "november?",
+    "december?",
+    "autumn?",
+    "always?",
+    "actually?"
+   ]
+  },
+  {
+   "text": "says who",
+   "words": [
+    "shoulder?",
+    "paragraph?",
+    "mystery?",
+    "building?",
+    "elevator?",
+    "coconut?"
+   ]
+  },
+  {
+   "text": "do I care",
+   "words": [
+    "promotion?",
+    "speaking?",
+    "solution?",
+    "mayonnaise?",
+    "alphabet?",
+    "microscope?"
+   ]
+  },
+  {
+   "text": "ask later",
+   "words": [
+    "literally?",
+    "basically?",
+    "understand?",
+    "sentence?",
+    "cinnamon?",
+    "submarine?"
+   ]
+  },
+  {
+   "text": "is it food",
+   "words": [
+    "september?",
+    "sincerely?",
+    "friendship?",
+    "relationship?",
+    "championship?",
+    "accomplishment?"
+   ]
+  },
+  {
+   "text": "I doubt it",
+   "words": [
+    "afternoon?",
+    "sometimes?",
+    "supermarket?",
+    "blueberry?",
+    "raspberry?",
+    "helicopter?"
+   ]
+  },
+  {
+   "text": "ask the dog",
+   "words": [
+    "characteristic?",
+    "effectiveness?",
+    "furthermore?",
+    "headquarters?",
+    "infrastructure?",
+    "maintenance?"
+   ]
+  },
+  {
+   "text": "yes, but no",
+   "words": [
+    "impossible?",
+    "repository?",
+    "appreciate?",
+    "availability?",
+    "consideration?",
+    "construction?"
+   ]
+  },
+  {
+   "text": "blink twice",
+   "words": [
+    "administration?",
+    "comparison?",
+    "description?",
+    "grandchildren?",
+    "implementation?",
+    "instruction?"
+   ]
+  },
+  {
+   "text": "not telling",
+   "words": [
+    "experience?",
+    "presentation?",
+    "leadership?",
+    "membership?",
+    "breakthrough?",
+    "collaboration?"
+   ]
+  },
+  {
+   "text": "ask again. no",
+   "words": [
+    "neighbourhood?",
+    "conversation?",
+    "disappointed?",
+    "disappointment?",
+    "encouragement?",
+    "international?"
+   ]
+  },
+  {
+   "text": "if you feed me",
+   "words": [
+    "communication?",
+    "configuration?",
+    "environmental?",
+    "identification?",
+    "knowledgeable?",
+    "transformation?"
+   ]
+  }
+ ],
+ "shout": [
+  {
+   "text": "ow",
+   "words": [
+    "i!",
+    "a!",
+    "am!",
+    "in!",
+    "on!",
+    "an!"
+   ]
+  },
+  {
+   "text": "no",
+   "words": [
+    "we!",
+    "he!",
+    "is!",
+    "us!",
+    "or!",
+    "as!"
+   ]
+  },
+  {
+   "text": "shh",
+   "words": [
+    "by!",
+    "of!",
+    "oh!",
+    "if!",
+    "table!",
+    "knife!"
+   ]
+  },
+  {
+   "text": "eek",
+   "words": [
+    "me!",
+    "my!",
+    "it!",
+    "be!",
+    "do!",
+    "go!"
+   ]
+  },
+  {
+   "text": "hiss",
+   "words": [
+    "you!",
+    "sugar!",
+    "noodle!",
+    "may!",
+    "august!",
+    "today!"
+   ]
+  },
+  {
+   "text": "rude",
+   "words": [
+    "month!",
+    "year!",
+    "cheers!",
+    "maybe!",
+    "hard!",
+    "wall!"
+   ]
+  },
+  {
+   "text": "calm",
+   "words": [
+    "fork!",
+    "june!",
+    "great!",
+    "room!",
+    "map!",
+    "star!"
+   ]
+  },
+  {
+   "text": "ouch",
+   "words": [
+    "week!",
+    "hour!",
+    "second!",
+    "slide!",
+    "pen!",
+    "hello!"
+   ]
+  },
+  {
+   "text": "relax",
+   "words": [
+    "spring!",
+    "very!",
+    "think!",
+    "wish!",
+    "weird!",
+    "ticket!"
+   ]
+  },
+  {
+   "text": "yikes",
+   "words": [
+    "honey!",
+    "july!",
+    "report!",
+    "printer!",
+    "nice!",
+    "strange!"
+   ]
+  },
+  {
+   "text": "hissss",
+   "words": [
+    "pepper!",
+    "detail!",
+    "pressure!",
+    "terrible!",
+    "carpet!",
+    "dishes!"
+   ]
+  },
+  {
+   "text": "my ears",
+   "words": [
+    "garlic!",
+    "honestly!",
+    "basically!",
+    "journey!",
+    "yellow!",
+    "receive!"
+   ]
+  },
+  {
+   "text": "so loud",
+   "words": [
+    "tomato!",
+    "minute!",
+    "letter!",
+    "pencil!",
+    "really!",
+    "obviously!"
+   ]
+  },
+  {
+   "text": "how rude",
+   "words": [
+    "january!",
+    "evening!",
+    "regards!",
+    "sincerely!",
+    "literally!",
+    "mountain!"
+   ]
+  },
+  {
+   "text": "easy now",
+   "words": [
+    "february!",
+    "october!",
+    "afternoon!",
+    "perhaps!",
+    "possible!",
+    "glasses!"
+   ]
+  },
+  {
+   "text": "ears back",
+   "words": [
+    "september!",
+    "november!",
+    "december!",
+    "sometimes!",
+    "speaking!",
+    "hardware!"
+   ]
+  },
+  {
+   "text": "calm down",
+   "words": [
+    "promotion!",
+    "actually!",
+    "probably!",
+    "pharmacy!",
+    "mushroom!",
+    "cucumber!"
+   ]
+  },
+  {
+   "text": "no yelling",
+   "words": [
+    "paragraph!",
+    "pineapple!",
+    "helicopter!",
+    "earthquake!",
+    "neighbourhood!",
+    "relationship!"
+   ]
+  },
+  {
+   "text": "I heard you",
+   "words": [
+    "presentation!",
+    "understand!",
+    "impossible!",
+    "friendship!",
+    "accomplishment!",
+    "administration!"
+   ]
+  },
+  {
+   "text": "why so loud",
+   "words": [
+    "experience!",
+    "supermarket!",
+    "repository!",
+    "appropriate!",
+    "approximately!",
+    "collaboration!"
+   ]
+  },
+  {
+   "text": "inside voice",
+   "words": [
+    "combination!",
+    "competition!",
+    "destination!",
+    "documentary!",
+    "expectations!",
+    "explanation!"
+   ]
+  },
+  {
+   "text": "you scared me",
+   "words": [
+    "availability!",
+    "controversial!",
+    "determination!",
+    "establishment!",
+    "infrastructure!",
+    "interpretation!"
    ]
   }
  ]

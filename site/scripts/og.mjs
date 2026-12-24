@@ -16,7 +16,7 @@ const cards = {
   'og.png': ['<b>Chair&nbsp;</b>', 'You typed “chair”. That’s Geist Meow, a free font.'],
   'og-translate.png': ['A message for you, in cat', '<b>Boss, lunch, dog.</b>'],
   'og-how-it-works.png': ['The cat is in the font', 'No script. No randomness. Just very opinionated ligatures.'],
-  'og-phrasebook.png': ['Everything the cat can say', '<b>Dog, boss, spreadsheet, taxi.</b>'],
+  'og-phrasebook.png': ['Everything the cat can say', '<b>Dog, boss, spreadsheet, oriented.</b>'],
 };
 
 if (!existsSync(join(site, 'dist/index.html'))) throw new Error('Run `npm run build` first.');

@@ -1,16 +1,21 @@
 """Build Geist Meow: Geist, with a cat on the keyboard.
 
 All of it is OpenType substitution. There is no script and no randomness, so
-"random" is a hash: a state machine walks each word letter by letter, and the
-state it ends in picks what the cat says. The text underneath never changes.
+"random" is a hash: a state machine walks each word letter by letter. The state it
+ends in and its length pick what the cat says, so a reply is about as long as the
+word. The text underneath never changes.
 
     letters   h     e     l     l     o     (space)
     hash      h.12  h.40  h.7   h.51  h.33
     meowing   m     r     r     o     w              no pounce: draw the sound
-    pounce    dead  dead  dead  dead  token          state 33 + "o" is a phrase
-    drawn     feed me, human
+    pounce    dead  dead  dead  dead  token          state 33 + "o", 5 letters: a phrase
+    drawn     not me
+
+Before the hash gets to pick, the cat checks two things: whether it knows the
+word or the whole phrase, and whether a "?" or "!" comes next.
 """
 
+import codecs
 import random
 import re
 import shutil
@@ -27,21 +32,37 @@ from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib import TTFont
 from fontTools.ttLib.tables import otTables as ot
 from fontTools.ttLib.tables._g_l_y_f import Glyph
+from fontTools.ttLib.tables._c_m_a_p import CmapSubtable
 from fontTools.varLib.instancer import instantiateVariableFont
+
+from symbols import CHARS, SYMBOLS, draw
 
 ROOT = Path(__file__).parent
 SOURCE = ROOT / "source" / "Geist-Variable.ttf"
 OUT = ROOT.parent / "site" / "public" / "fonts"
 BOOK = tomllib.loads((ROOT / "phrasebook.toml").read_text())
+# Written into the fonts. A release is tagged with it: v1.000.
 VERSION = "1.000"
 KITTEN = "ss20"
 
-# Reseed to deal every phrase to different words.
-SEED = 9
+# SEED lays out the states: the site draws some of its paths. Change DEAL to deal every
+# phrase to different words. This one leaves "the" and "and" meowing.
+SEED, DEAL = 9, 574
 # Hash states by word length: 1 letter, 2 letters, 3 letters, 4 or more.
 BUCKETS = [8, 8, 16, 32]
 STATES = sum(BUCKETS)
 KEYS = [*ascii_lowercase, "apos"]
+# Finished words get one of these slots, and are dealt a phrase by slot and length.
+# Words this long or longer share a deck.
+SLOTS, LONGEST = 48, 13
+# The deck for a word right before each mark.
+MARKS = {"?": "ask", "!": "shout"}
+# Answers whose words the phrasebook page keeps to itself. The slurs come last: they are in rot13.
+QUIET = ["manners", "care", "slurs"]
+# Near a serious word the cat only purrs: this many characters before and after it.
+NEARBY, PURR = 32, "prr"
+# How many spellings "noo+" stands for.
+STRETCH = 8
 FOLD = {"ß": "s", "æ": "a", "œ": "o", "ø": "o", "đ": "d", "ł": "l", "ı": "i", "þ": "t", "ð": "d", "ŋ": "n", "ħ": "h", "ə": "e"}
 
 
@@ -64,33 +85,67 @@ def states(i):
     return range(sum(BUCKETS[:i]), sum(BUCKETS[: i + 1]))
 
 
+def walk_paths():
+    """The state each first letter starts in, and the state every later letter leads to."""
+    rng = random.Random(SEED)
+    paths = {}
+    for s in range(STATES):
+        after = states(min(bucket(s) + 1, len(BUCKETS) - 1))
+        # Shuffled runs, so the letters after a state spread over all of its exits.
+        exits = [t for _ in range(len(KEYS) // len(after) + 1) for t in rng.sample(after, len(after))]
+        paths.update({(s, k): t for k, t in zip(KEYS, exits)})
+    return {k: i % BUCKETS[0] for i, k in enumerate(KEYS)}, paths
+
+
+def fitting(name, size):
+    """The phrases of a deck for a word this long: about its length, and at most one more."""
+    pounce = BOOK["pounce"]
+    if name in MARKS.values():
+        cards = pounce[name]
+    else:
+        cards = pounce["tiny"] if size < 3 else pounce["words"] + pounce["taunts"] + pounce["mash"]
+    low = 1 if size < 3 else size - 3 if size == LONGEST else size - 2
+    found = [p for p in cards if low <= len(p) <= size + 1]
+    return found or sys.exit(f"[pounce] {name} has nothing for words of {size} letters.")
+
+
 def deal(rng):
-    """Choose the phrase, or None for the plain sound, of every final state."""
-    pounce, mix = BOOK["pounce"], BOOK["mix"]
-    short = [p for p in pounce["words"] + pounce["taunts"] if len(p) <= 6]
+    """Give every final state a slot, and every slot a phrase per length. Some states stay plain sounds."""
+    pairs = [(state, key) for state in range(STATES) for key in KEYS]
+    slots = {pair: i % SLOTS for i, pair in enumerate(rng.sample(pairs, len(pairs)))}
+    # Short words always pounce, and so does any word right before a mark.
+    plain = {p for p in pairs if bucket(p[0]) > 1 and rng.randrange(100) < BOOK["mix"]["sound"]}
     decks = {}
+    for name in ("any", *MARKS.values()):
+        for size in range(1, LONGEST + 1):
+            cards = fitting(name, size)
+            # Go through the whole deck before repeating a phrase.
+            decks[name, size] = [c for _ in range(SLOTS // len(cards) + 1) for c in rng.sample(cards, len(cards))][:SLOTS]
+    return slots, plain, decks
 
-    def draw(name, cards):
-        # Deal through the whole deck before repeating a phrase.
-        if not decks.get(name):
-            decks[name] = rng.sample(cards, len(cards))
-        return decks[name].pop()
 
-    table = {}
-    for state in range(STATES):
-        for key in KEYS:
-            size = bucket(state)
-            if size < 2:
-                table[state, key] = draw("tiny", pounce["tiny"])
-                continue
-            kind = rng.choices(list(mix), mix.values())[0]
-            if kind == "sound":
-                table[state, key] = None
-            elif size == 2:
-                table[state, key] = draw("short", short)
-            else:
-                table[state, key] = draw(kind, pounce[kind])
-    return table
+def stretch(word):
+    """Every spelling of a word, shortest first: "noo+" is noo, nooo, noooo..."""
+    if "+" not in word:
+        return [word]
+    start, end = word.split("+")
+    return [start + start[-1] * n + end for n in range(STRETCH)]
+
+
+def answers():
+    """Everything the cat knows, with its answer: a word is one tuple of keys, "shut_up" is two."""
+    known = {}
+    slurs = {text: codecs.decode(words, "rot13") for text, words in BOOK["slurs"].items()}
+    for text, entries in [pair for deck in (BOOK["answers"], *(BOOK[d] for d in QUIET[:-1]), slurs) for pair in deck.items()]:
+        for entry in entries.split():
+            for spelling in stretch(entry):
+                keys = tuple(tuple("apos" if c in "'’" else fold(c) for c in word) for word in spelling.split("_"))
+                if any(not w or None in w or "apos" in (w[0], w[-1]) for w in keys) or len(keys) == len(keys[0]) == 1:
+                    sys.exit(f"{spelling!r}: use letters only, and more than one.")
+                if known.get(keys, text) != text or keys in known:
+                    sys.exit(f"{spelling!r} has two answers: {known[keys]!r} and {text!r}.")
+                known[keys] = text
+    return known
 
 
 class Sound:
@@ -109,7 +164,7 @@ class Sound:
         return self.end if i >= len(self.prefix) else self.letters[i]
 
 
-def features(cmap, order, table, sounds, first, tokens):
+def features(cmap, order, slots, plain, decks, known, sounds, first, tokens):
     """The feature code. Lookups run in the order they are written."""
     latin = {g: (key, chr(u).isupper()) for u, g in cmap.items() if (key := fold(chr(u)))}
     cases = [(k, up) for k in KEYS for up in (False, True) if not (k == "apos" and up)]
@@ -119,7 +174,8 @@ def features(cmap, order, table, sounds, first, tokens):
         (s.index, i, up): f"live{s.index}.{i}{'.up' * up}"
         for s in sounds for i in range(len(s.letters)) for up in (False, True)
     }
-    internal = [*norm.values(), *hashed.values(), *live.values(), "dead", "dead.cap", *tokens]
+    slotted = {(i, form): f"slot{i}.{form}" for i in range(SLOTS) for form in ("lower", "cap", "upper")}
+    internal = [*norm.values(), *hashed.values(), *live.values(), *slotted.values(), "dead", "dead.cap", *tokens]
     cls = lambda items: "[" + " ".join(items) + "]"
     quotes = [cmap[ord(c)] for c in "'’"]
     outside = [g for g in order if g not in latin and g != ".notdef"]
@@ -129,6 +185,7 @@ def features(cmap, order, table, sounds, first, tokens):
     add(f"@latin = {cls(latin)};")
     add(f"@outside = {cls(outside)};")
     add(f"@norm = {cls(norm.values())};")
+    add(f"@hashed = {cls(hashed.values())};")
 
     def lookup(name, *rules):
         add(f"lookup {name} {{")
@@ -152,14 +209,11 @@ def features(cmap, order, table, sounds, first, tokens):
         add(f"@h{s} = {cls(hashed[(s, *c)] for c in cases)};")
     for k in KEYS:
         add(f"@n_{k} = {cls(norm[c] for c in cases if c[0] == k)};")
-    rng = random.Random(SEED)
-    step = []
-    for s in range(STATES):
-        after = states(min(bucket(s) + 1, len(BUCKETS) - 1))
-        # Shuffled runs, so the letters after a state spread over all of its exits.
-        exits = [t for _ in range(len(KEYS) // len(after) + 1) for t in rng.sample(after, len(after))]
-        step += [f"sub @h{s} @n_{k}' lookup To{t}" for k, t in zip(KEYS, exits)]
-    start = [f"sub @n_{k}' lookup To{i % BUCKETS[0]}" for i, k in enumerate(KEYS)]
+    begin, paths = walk_paths()
+    # By letter, not by state: the compiler merges neighbours that share a state, and merged
+    # rules can't go into one compact table. Known words are sorted for the same reason.
+    step = [f"sub @h{s} @n_{k}' lookup To{paths[s, k]}" for k in KEYS for s in range(STATES)]
+    start = [f"sub @n_{k}' lookup To{s}" for k, s in begin.items()]
     lookup("Hash", *step, *start)
 
     # 3. Kitten mode forgets the hash here, so nothing can pounce.
@@ -168,14 +222,58 @@ def features(cmap, order, table, sounds, first, tokens):
 
     # 4. Pounce on finished words: something other than a letter must follow.
     name = {(text, form): token for token, (text, form) in tokens.items()}
-    hits = {}
-    for (s, k, up), g in hashed.items():
-        if text := table[s, k]:
-            # A last capital means shouting, unless it is the only letter.
-            form = "lower" if not up else "cap" if bucket(s) == 0 else "upper"
-            hits[g] = name[text, form]
-    lookup("Phrase", swap(hits.items()))
-    lookup("Pounce", f"sub {cls(hits)}' lookup Phrase @outside")
+
+    # A last capital means shouting, unless it is the only letter.
+    form = lambda s, up: "lower" if not up else "cap" if bucket(s) == 0 else "upper"
+    lookup("Slot", swap((g, slotted[slots[s, k], form(s, up)]) for (s, k, up), g in hashed.items()))
+
+    def pounce(deck, hits, *after):
+        """One rule per length, longest first. The letters before the last one do the counting."""
+        found = []
+        for size in range(LONGEST, 0, -1):
+            title = f"{deck.title()}{size}"
+            lookup(title, swap((g, name[decks[deck, size][i], f]) for (i, f), g in slotted.items()))
+            found += [f"sub{' @hashed' * (size - 1)} {hits}' lookup Slot lookup {title} {ahead}" for ahead in after]
+        return found
+
+    # The first rule that fits wins: a word it knows, then a mark, then the hash.
+    rules = []
+    gaps = cls(cmap[u] for u in (0x20, 0xA0))
+    lookup("Hush", f"sub {cls([*hashed.values(), *dict.fromkeys(cmap[u] for u in (0x20, 0xA0))])} by dead")
+    lookups = {text: f"Answer{i}" for i, text in enumerate(dict.fromkeys(known.values()))}
+    replies = {text: {} for text in lookups}
+    def spell_out(keys):
+        # Only a first letter has one of the first states, so this can't start mid-word.
+        path = [begin[keys[0]]]
+        for k in keys[1:]:
+            path.append(paths[path[-1], k])
+        return [[hashed[s, k, up] for up in (False, True) if (k, up) in norm] for s, k in zip(path, keys)]
+
+    # Longest first, so "kill myself" is not taken for "kill". The first word turns into
+    # the answer to all of them, and the others go quiet with the spaces between.
+    for (head, *others), text in sorted(known.items(), key=lambda item: (-len(item[0]), item[0][0][-1])):
+        spelled = spell_out(head)
+        replies[text].update(zip(spelled[-1], (name[text, "lower"], name[text, "upper" if len(head) > 1 else "cap"])))
+        quiet = "".join(f" {g}' lookup Hush" for word in others for g in (gaps, *map(cls, spell_out(word))))
+        start = f"sub {' '.join(map(cls, spelled[:-1]))} {cls(spelled[-1])}'"
+        rules.append(f"{start} lookup {lookups[text]}{quiet} @outside")
+        if others and text in BOOK["care"]:
+            # Many people never type the last full stop, so these count at the very end of
+            # the text too. Only a longer word stops them: "want to diet" is about food.
+            rules.append(f"ignore {start}{quiet.replace(' lookup Hush', '')} @hashed")
+            rules.append(f"{start} lookup {lookups[text]}{quiet}")
+    # On its own, this part compiles to one compact table of classes.
+    rules.append("subtable")
+    for text, pairs in replies.items():
+        lookup(lookups[text], swap(pairs.items()))
+    # The mark may sit behind a closing quote or bracket. "!?" is a question.
+    closing = cls(cmap[ord(c)] for c in "'\"’”»)]")
+    ask, shout = (cmap[ord(c)] for c in MARKS)
+    after = {"?": [ask, f"{closing} {ask}", f"{shout} {ask}"], "!": [shout, f"{closing} {shout}"]}
+    for mark, deck in MARKS.items():
+        rules += pounce(deck, "@hashed", *after[mark])
+    add(f"@pouncing = {cls(g for (s, k, _), g in hashed.items() if (s, k) not in plain)};")
+    lookup("Pounce", *rules, *pounce("any", "@pouncing", "@outside"))
 
     # 5. Clear the rest of the word, right to left, then carry a capital across.
     rest = " ".join(hashed.values())
@@ -184,6 +282,14 @@ def features(cmap, order, table, sounds, first, tokens):
     lower = [t for t, (_, form) in tokens.items() if form == "lower"]
     caps = [name[tokens[t][0], "cap"] for t in lower]
     lookup("Capital", "sub dead.cap dead' by dead.cap", f"sub dead.cap {cls(lower)}' by {cls(caps)}")
+
+    # Then no jokes near a serious word. Quiet letters keep their place, so this counts what was typed.
+    serious = cls(t for t, (text, _) in tokens.items() if text in BOOK["care"])
+    jokes = {t: name[PURR, form] for t, (text, form) in tokens.items() if text not in BOOK["care"] and text not in BOOK["pounce"]["tiny"]}
+    lookup("Purr", swap(jokes.items()))
+    add(f"@any = {cls([*order, *internal])};")
+    gaps = [" @any" * n for n in range(NEARBY)]
+    lookup("Gentle", *(f"sub {serious}{gap} {cls(jokes)}' lookup Purr" for gap in gaps), *(f"sub {cls(jokes)}' lookup Purr{gap} {serious}" for gap in gaps))
 
     # 6. Whatever is left meows, one letter for each letter typed.
     lookup("Forget", forget)
@@ -210,7 +316,7 @@ def features(cmap, order, table, sounds, first, tokens):
     lookup("Paws", f"sub {dot} {dot} {dot} by paws")
     lookup("Walk", f"sub paws by paw paw paw", f"sub {cmap[0x2026]} by paw paw paw")
 
-    main = "Apostrophe Fold Hash Pounce Clear Capital Forget Meow Tail Draw Spell Paws Walk".split()
+    main = "Apostrophe Fold Hash Pounce Clear Capital Gentle Forget Meow Tail Draw Spell Paws Walk".split()
     add("feature calt {" + " ".join(f"lookup {n};" for n in main) + "} calt;")
     add(f"feature {KITTEN} {{ lookup Kitten; }} {KITTEN};")
     return "\n".join(out), internal
@@ -237,8 +343,10 @@ def paw():
 
 
 def add_glyphs(font, names):
-    glyph, width = paw()
-    new = {**{n: (Glyph(), 0) for n in names}, "paws": (Glyph(), 0), "paw": (glyph, width)}
+    symbols = {n: draw(n) for n in SYMBOLS} | {"paw": paw()}
+    working = {n: (Glyph(), 0) for n in [*names, "paws"]}
+    # The paw stays last, right after the working glyphs: the tests count on it.
+    new = {n: symbols[n] for n in SYMBOLS} | working | {"paw": symbols["paw"]}
     known = len(font.getGlyphOrder())
     for name, (shape, advance) in new.items():
         font["glyf"][name] = shape
@@ -246,8 +354,17 @@ def add_glyphs(font, names):
         if "gvar" in font:
             font["gvar"].variations[name] = []
     font.setGlyphOrder(font.getGlyphOrder())  # Drops the stale name-to-id map.
-    glyph.recalcBounds(font["glyf"])
-    font["hmtx"]["paw"] = (width, glyph.xMin)
+    for name, (glyph, width) in symbols.items():
+        glyph.recalcBounds(font["glyf"])
+        font["hmtx"][name] = (width, glyph.xMin)
+    # Emoji need the longer kind of character map, which Geist doesn't have.
+    cmap = font.getBestCmap() | CHARS
+    for table in font["cmap"].tables:
+        table.cmap.update({u: g for u, g in CHARS.items() if u <= 0xFFFF})
+    for platform, encoding in ((0, 4), (3, 10)):
+        table = CmapSubtable.newSubtable(12)
+        table.platformID, table.platEncID, table.language, table.cmap = platform, encoding, 0, dict(cmap)
+        font["cmap"].tables.append(table)
     # The new glyphs keep one width at every weight: give them a row with no deltas.
     if "HVAR" not in font:
         return
@@ -329,12 +446,12 @@ def make(name, style=None):
         font = instantiateVariableFont(font, {"wght": 400})
     # Tables must be read before the glyph count changes.
     font.ensureDecompiled()
-    table = deal(random.Random(SEED))
+    (slots, plain, decks), known = deal(random.Random(DEAL)), answers()
     sounds = [Sound(i, p) for i, p in enumerate(BOOK["sounds"])]
     first = {k: s for s, keys in zip(sounds, BOOK["sounds"].values()) for k in keys}
-    phrases = sorted({t for t in table.values() if t})
+    phrases = sorted({PURR} | {t for deck in (*decks.values(), known.values()) for t in deck})
     tokens = {f"say{i}.{form}": (t, form) for i, t in enumerate(phrases) for form in ("lower", "cap", "upper")}
-    code, internal = features(font.getBestCmap(), font.getGlyphOrder().copy(), table, sounds, first, tokens)
+    code, internal = features(font.getBestCmap() | CHARS, [*font.getGlyphOrder(), *SYMBOLS, "paw"], slots, plain, decks, known, sounds, first, tokens)
     add_glyphs(font, internal)
     splice(font, code)
     rename(font, style)
@@ -344,7 +461,7 @@ def make(name, style=None):
     with TTFont(ttf, lazy=True, recalcTimestamp=False) as web:
         web.flavor = "woff2"
         web.save(ttf.with_suffix(".woff2"))
-    print(f"{name}: {len(phrases)} phrases, {len(sounds)} sounds, {STATES} states, {len(internal)} working glyphs")
+    print(f"{name}: {len(phrases)} phrases, {len(known)} known words and phrases, {len(sounds)} sounds, {STATES} states, {len(internal)} working glyphs")
 
 
 FONTS = {"GeistMeow-Variable": None, "GeistMeow-Regular": "Regular"}

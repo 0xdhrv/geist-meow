@@ -6,12 +6,17 @@ import Page from '../layouts/Page.astro';
 import { sounds } from '../phrasebook';
 
 const decks = [
-  { name: 'Taunts', note: 'From words of three letters or more.', phrases: book.taunts },
-  { name: 'Cat philosophy', note: 'Rare. Only from words of four letters or more.', phrases: book.quotes },
+  { name: 'Words the cat knows', note: 'These always get their own answer, however long it is.', phrases: book.answers },
+  { name: 'When someone is rude', note: 'Swearing, insults, threats and slurs. The cat knows a lot of them, and won’t repeat them here.', phrases: [...book.manners, ...book.slurs] },
+  { name: 'When it’s serious', note: 'Grief, illness, abuse and self-harm are not a joke, so the cat stops joking and only purrs at the words close by. If it’s about you, please talk to someone you trust. A font is not enough.', phrases: book.care },
+  { name: 'When you ask', note: 'From any other word right before a question mark.', phrases: book.ask },
+  { name: 'When you shout', note: 'From any other word right before an exclamation mark.', phrases: book.shout },
+  { name: 'Taunts', note: 'From words of three letters or more. The phrase is about as long as the word.', phrases: book.taunts },
   { name: 'Things cats think about', note: 'From words of three letters or more.', phrases: book.words },
   { name: 'The whole cat lies down', note: 'Not a typo. That is where it sat.', phrases: book.mash },
-  { name: 'Tiny words', note: 'One or two letters always become one of these.', phrases: book.tiny },
+  { name: 'Tiny words', note: 'One or two letters become one of these, unless you ask or shout.', phrases: book.tiny },
 ];
+const symbols = [['🐾', 'paw'], ['🐟', 'fish'], ['🧶', 'yarn'], ['🎾', 'ball'], ['🐁', 'mouse'], ['🐦', 'bird'], ['🐱', 'cat'], ['📦', 'box'], ['🥣', 'bowl'], ['❤', 'heart']];
 const total = new Set(decks.flatMap((d) => d.phrases.map((p) => p.text))).size;
 
 const title = 'Geist Meow phrasebook · Everything the cat can say';
@@ -44,7 +49,7 @@ const schema = {
   <main>
     <section class="intro">
       <h1>Everything the cat can say</h1>
-      <p>{total} phrases and {sounds.length} sounds. Under each phrase are words that become it when you finish typing them.</p>
+      <p>{total} phrases and {sounds.length} sounds. Under most of them are words that become it when you finish typing them.</p>
     </section>
 
     <div class="lookup" data-lookup>
@@ -58,12 +63,20 @@ const schema = {
         <h2>{deck.name}</h2>
         <p class="note">{deck.note}</p>
         <dl>
-          {deck.phrases.map((p) => <div data-phrase={p.text.toLowerCase()} data-words={p.words.join(' ')}><dt>{p.text}</dt><dd>{p.words.join(', ')}</dd></div>)}
+          {deck.phrases.map((p) => <div data-phrase={p.text.toLowerCase()} data-words={p.words.join(' ')}><dt>{p.text}</dt>{p.words.length > 0 && <dd>{p.words.join(', ')}</dd>}</div>)}
         </dl>
       </section>
     ))}
 
-    <section data-sounds>
+    <section data-extra>
+      <h2>Symbols</h2>
+      <p class="note">Drawn into the font. The cat uses them, and you can type the emoji yourself. Some apps show their own emoji instead.</p>
+      <dl class="symbols">
+        {symbols.map(([symbol, name]) => <div><dt>{symbol}</dt><dd>{name}</dd></div>)}
+      </dl>
+    </section>
+
+    <section data-extra>
       <h2>Sounds</h2>
       <p class="note">What you see until the word ends. The first letter picks it. <a href="/#sounds">Hear them all</a>.</p>
       <dl>
@@ -96,7 +109,7 @@ const schema = {
       if (match) shown++;
     }
     for (const d of decks) d.hidden = !d.querySelector('[data-phrase]:not([hidden])');
-    $('[data-sounds]').hidden = query !== '';
+    for (const extra of document.querySelectorAll<HTMLElement>('[data-extra]')) extra.hidden = query !== '';
     $('[data-count]').textContent = !query ? '' : shown ? `${shown} found.` : 'Not listed here.';
     $('[data-says]').hidden = !query;
     // The no-break space ends the last word, so the cat gives its answer.
@@ -130,6 +143,8 @@ const schema = {
   dl > div { padding-block: 16px 20px; border-top: 1px solid var(--line); }
   dt { font-size: clamp(19px, 1.7vw, 23px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; overflow-wrap: anywhere; }
   dd { margin-top: 6px; color: var(--quiet); font-size: 15px; }
+  .symbols { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .symbols dt { font-size: clamp(32px, 4vw, 48px); }
   @media (max-width: 900px) { dl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 480px) { dl { grid-template-columns: minmax(0, 1fr); } }
 </style>

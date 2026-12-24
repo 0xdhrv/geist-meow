@@ -12,9 +12,9 @@ const description = 'Geist Meow has no script and no randomness. See how OpenTyp
 // The states these words pass through in the built font, and what it draws after a space.
 // All have five letters: the sequence in scripts/how-it-works.ts counts on it.
 const walks = [
-  { word: 'chair', path: [2, 11, 30, 42, 61], answer: 'your chair is mine' },
-  { word: 'table', path: [3, 9, 23, 32, 34], answer: 'delete this' },
-  { word: 'human', path: [7, 15, 30, 60, 57], answer: 'knocked it over' },
+  { word: 'honey', path: [7, 10, 24, 40, 43], answer: 'I bite' },
+  { word: 'table', path: [3, 9, 23, 32, 34], answer: 'not me' },
+  { word: 'human', path: [7, 15, 30, 60, 57], answer: 'lkjhgf' },
   { word: 'hello', path: [7, 15, 26, 50, 44], answer: 'mrrow' },
 ];
 const { word, path, answer } = walks[0]!;
@@ -27,10 +27,7 @@ const stretched = 'hellooooo';
 
 const about: Record<string, [name: string, example: string]> = {
   sound: ['Keeps its meow', 'purrrr'],
-  taunts: ['A taunt', 'open the door'],
-  words: ['A cat word', 'murder mittens'],
-  mash: ['A face full of keyboard', 'ghhhhhhhh'],
-  quotes: ['Cat philosophy', 'if I fits, I sits'],
+  phrase: ['A phrase that fits', 'my lap'],
 };
 const odds = [...phrasebook.split('[mix]')[1]!.matchAll(/^(\w+) = (\d+)/gm)]
   .map(([, kind, share]) => ({ kind, share: Number(share), name: about[kind!]![0], example: about[kind!]![1] }))
@@ -110,7 +107,7 @@ const schema = {
     <section>
       <div class="lead">
         <h2>When the word ends, it judges</h2>
-        <p>Under the meow, the font walks a map of 64 numbered states. Each letter picks the next state from the one before it. When a space or full stop arrives, the last state and the last letter decide the answer.</p>
+        <p>Under the meow, the font walks a map of 64 numbered states. Each letter picks the next state from the one before it. When a space or full stop arrives, the last state, the last letter and the length of the word decide the answer.</p>
       </div>
       <figure class="map" data-walks={JSON.stringify(walks)}>
         <div class="pick" role="group" aria-label="Word to follow">
@@ -140,8 +137,9 @@ const schema = {
     <section class="split">
       <div>
         <h2>The odds</h2>
-        <p>There are 1,728 endings, and each was dealt an answer when the font was built. For words of four letters or more, every hundred cards were stacked like this.</p>
-        <p>Three-letter words only get short answers. One or two letters always become something tiny, like “mrp”. Every answer is in <a href="/phrasebook/">the phrasebook</a>.</p>
+        <p>There are 1,728 endings, and each was dealt an answer for every length of word when the font was built. For words of three letters or more, every hundred cards were stacked like this.</p>
+        <p>A phrase from the deck is about as long as the word it replaces: at most one character longer. One or two letters become something tiny, like “mrp”.</p>
+        <p>Some words skip the deck, and get a punchline that can be much longer. The cat knows well over a thousand, like “vet” and “Monday”, and phrases like “good night”, and has an answer ready for each. It doesn’t repeat rude words, and it stops joking near serious ones. Any other word right before a question mark or an exclamation mark gets a reply to that instead. Every answer is in <a href="/phrasebook/">the phrasebook</a>.</p>
       </div>
       <figure class="odds">
         <dl>
@@ -282,7 +280,7 @@ const schema = {
   .example { color: var(--quiet); }
   .share { order: 1; font-variant-numeric: tabular-nums; text-align: right; }
   /* One card is one percent, so the rows compare like bars. */
-  .cards { order: 2; grid-column: 1 / -1; display: grid; grid-template-columns: repeat(48, minmax(0, 1fr)); }
+  .cards { order: 2; grid-column: 1 / -1; display: grid; grid-template-columns: repeat(52, minmax(0, 1fr)); }
   .card { height: 26px; margin-right: 2px; border-radius: 2px; background: var(--fur); }
   .keeps .card { background: var(--edge); }
 
