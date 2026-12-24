@@ -59,17 +59,17 @@ const schema = {
 
   <main style={`--sheet: url(${sheet})`}>
     <section class="intro">
-      <h1>There is no script. The cat is in the font.</h1>
-      <p>Fonts can swap one letter shape for another depending on its neighbours. That’s how “fi” joins up in a book. Geist Meow uses the same feature to sit on your keyboard.</p>
+      <h1 data-enter>There is no script. The cat is in the font.</h1>
+      <p data-enter style="--enter: 1">Fonts can swap one letter shape for another depending on its neighbours. That’s how “fi” joins up in a book. Geist Meow uses the same feature to sit on your keyboard.</p>
     </section>
 
-    <section class="try" data-try>
+    <section class="try" data-try data-enter style="--enter: 2; --rise: 20px">
       <label for="word">Type a word, then press space</label>
       <input id="word" class="meow" value="chair" spellcheck="false" autocomplete="off" autocapitalize="off" maxlength="40" />
       <p>Your computer still has: <output for="word">chair</output></p>
     </section>
 
-    <section class="split">
+    <section class="split" data-enter style="--enter: 4">
       <div>
         <h2>Your text never changes</h2>
         <p>The font only decides what gets drawn. Copy it, search it or paste it somewhere else and you get the letters you typed. The feature is called contextual alternates, and most browsers and design apps have it on by default.</p>

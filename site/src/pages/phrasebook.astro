@@ -48,18 +48,18 @@ const schema = {
 
   <main>
     <section class="intro">
-      <h1>Everything the cat can say</h1>
-      <p>{total} phrases and {sounds.length} sounds. Under most of them are words that become it when you finish typing them.</p>
+      <h1 data-enter>Everything the cat can say</h1>
+      <p data-enter style="--enter: 1">{total} phrases and {sounds.length} sounds. Under most of them are words that become it when you finish typing them.</p>
     </section>
 
-    <div class="lookup" data-lookup>
+    <div class="lookup" data-lookup data-enter style="--enter: 2; --rise: 20px">
       <label for="find">Look up a word or a phrase</label>
       <input id="find" type="search" placeholder="boss" spellcheck="false" autocomplete="off" autocapitalize="off" maxlength="40" />
       <p class="answer"><span aria-live="polite" data-count></span> <span data-says hidden>The cat says: <span class="meow" data-drawn></span></span></p>
     </div>
 
-    {decks.map((deck) => (
-      <section data-deck>
+    {decks.map((deck, i) => (
+      <section data-deck data-enter={i === 0 ? '' : undefined} style={i === 0 ? '--enter: 4' : undefined}>
         <h2>{deck.name}</h2>
         <p class="note">{deck.note}</p>
         <dl>
@@ -115,7 +115,10 @@ const schema = {
     // The no-break space ends the last word, so the cat gives its answer.
     $('[data-drawn]').textContent = `${input.value.trim()}\u00a0`;
   }
-  input.addEventListener('input', find);
+  input.addEventListener('input', () => {
+    decks[0]!.removeAttribute('data-enter'); // Or it would rise again each time a search brings it back.
+    find();
+  });
   find(); // Browsers can restore an old search on reload.
 </script>
 

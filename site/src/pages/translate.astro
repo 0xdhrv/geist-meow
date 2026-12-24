@@ -35,16 +35,16 @@ const schema = {
   <Header />
 
   <main>
-    <h1><span class="writing">Say it in cat</span><span class="shared">Someone sent you a message in cat</span></h1>
+    <h1 data-enter><span class="writing">Say it in cat</span><span class="shared">Someone sent you a message in cat</span></h1>
 
-    <p class="drawn meow" data-drawn></p>
+    <p class="drawn meow" data-drawn data-enter style="--enter: 1; --rise: 20px"></p>
 
-    <div class="shared actions" data-needs-script>
+    <div class="shared actions" data-needs-script data-enter style="--enter: 3">
       <button class="button solid" type="button" data-reveal>What does it really say?</button>
       <button class="button" type="button" data-reply>Write one back</button>
     </div>
 
-    <form class="writing" data-needs-script>
+    <form class="writing" data-needs-script data-enter style="--enter: 3">
       <label for="message">Your message</label>
       <textarea id="message" rows="3" maxlength={LONGEST} placeholder="Please feed the cat before the meeting" autocomplete="off" aria-describedby="where"></textarea>
       <div class="actions">
@@ -140,6 +140,7 @@ const schema = {
 
   $('[data-reply]').addEventListener('click', () => {
     message.value = '';
+    $('form').style.setProperty('--enter', '0'); // No waiting for its turn: this is an answer to a click.
     write();
     message.focus();
   });

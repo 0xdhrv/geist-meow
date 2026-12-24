@@ -51,17 +51,17 @@ const schema = {
   <main data-sounds={JSON.stringify(Object.fromEntries(sounds.flatMap((s) => s.keys.map((k) => [k, s.id]))))}>
     <section class="hero">
       <div class="intro">
-        <h1>You type. The cat edits.</h1>
-        <p>Geist Meow is a free font: Geist, with a cat on the keyboard. Your words are still there underneath.</p>
+        <h1 data-enter>You type. The cat edits.</h1>
+        <p data-enter style="--enter: 1">Geist Meow is a free font: Geist, with a cat on the keyboard. Your words are still there underneath.</p>
       </div>
 
-      <textarea class="meow" data-pad rows="3" aria-label="Type here to try Geist Meow" spellcheck="false" autocomplete="off" autocapitalize="off">{letter}</textarea>
+      <textarea class="meow" data-pad data-enter style="--enter: 2" rows="3" aria-label="Type here to try Geist Meow" spellcheck="false" autocomplete="off" autocapitalize="off">{letter}</textarea>
       <script is:inline define:vars={{ shortLetter }}>
         // Before first paint, so a phone never shows the long one.
         if (matchMedia('(max-width: 560px)').matches) document.querySelector('[data-pad]').value = shortLetter;
       </script>
 
-      <div class="controls" data-controls>
+      <div class="controls" data-controls data-enter style="--enter: 3">
         <div class="toys">
           <ui-button data-shoo><button class="button swap"><span>Shoo the cat</span><span>Let the cat back</span></button></ui-button>
           <ui-button data-treat><button class="button">Give a treat</button></ui-button>
@@ -79,7 +79,7 @@ const schema = {
       </div>
       <p class="verdict" data-verdict aria-live="polite"></p>
 
-      <div class="keyboard"><CatKeyboard /></div>
+      <div class="keyboard" data-enter style="--enter: 4; --rise: 28px"><CatKeyboard /></div>
     </section>
 
     <section class="split">
@@ -169,8 +169,8 @@ const schema = {
   .toys { display: flex; flex-wrap: wrap; gap: 8px; }
   /* Both labels take up room, so the wider one never pushes its neighbours. */
   .swap { display: inline-grid; }
-  .swap span { grid-area: 1 / 1; }
-  [data-shoo]:not([data-away]) .swap span:last-child, [data-shoo][data-away] .swap span:first-child { visibility: hidden; }
+  .swap span { grid-area: 1 / 1; transition: 150ms ease; transition-property: opacity, visibility; }
+  [data-shoo]:not([data-away]) .swap span:last-child, [data-shoo][data-away] .swap span:first-child { visibility: hidden; opacity: 0; }
   .setting { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
   .dot { display: block; width: 10px; height: 10px; margin-right: 8px; border-radius: 50%; background: #e5202b; }
   .verdict { min-height: 1.55em; margin-top: 8px; color: var(--quiet); font-size: 15px; }
@@ -188,7 +188,9 @@ const schema = {
   }
   .pad small { color: var(--quiet); font-size: 14px; font-weight: 400; letter-spacing: 0.02em; }
   @media (prefers-reduced-motion: no-preference) {
-    .pad { transition: translate 90ms ease-out, box-shadow 90ms ease-out; }
+    /* It lights up at once and cools off after. */
+    .pad { transition: translate 90ms ease-out, box-shadow 90ms ease-out, background-color 300ms ease-out; }
+    .pad[data-playing] { transition-property: translate, box-shadow; }
     .pad:active, .pad[data-playing] { translate: 0 5px; box-shadow: 0 0 0 var(--key-edge); }
   }
   .pad[data-playing] { background: var(--fur); color: #0a0a0a; }

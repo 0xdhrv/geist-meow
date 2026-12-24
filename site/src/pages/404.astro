@@ -4,12 +4,20 @@ import Page from '../layouts/Page.astro';
 
 <Page title="Not found · Geist Meow" description="This page is not here." noindex>
   <main>
-    <h1>The cat knocked this page off the table</h1>
-    <p><a href="/">Back to Geist Meow</a></p>
+    <h1 data-enter>The cat knocked this page off the table</h1>
+    <p data-enter style="--enter: 2"><a href="/">Back to Geist Meow</a></p>
   </main>
 </Page>
 
 <style>
   main { min-height: 100svh; display: grid; align-content: center; gap: 20px; padding: var(--gutter); }
-  h1 { font-size: clamp(34px, 6vw, 80px); max-width: 14ch; }
+  h1 { font-size: clamp(34px, 6vw, 80px); max-width: 14ch; rotate: 2.5deg; transform-origin: 0 100%; }
+  @media (prefers-reduced-motion: no-preference) { h1 { animation: enter 700ms var(--ease-out) backwards, knocked 700ms 600ms backwards; } }
+  /* A nudge, then it tips over and settles. */
+  @keyframes knocked {
+    0% { rotate: 0deg; animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.5); }
+    45% { rotate: 4deg; animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+    70% { rotate: 1.8deg; animation-timing-function: cubic-bezier(0.645, 0.045, 0.355, 1); }
+    100% { rotate: 2.5deg; }
+  }
 </style>
