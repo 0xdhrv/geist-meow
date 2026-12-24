@@ -32,7 +32,7 @@ const schema = {
   '@context': 'https://schema.org',
   '@graph': [
     {
-      '@type': 'TechArticle', headline: 'How Geist Meow works', description, url: at('/how-it-works/'), image: at('/og.png'), inLanguage: 'en',
+      '@type': 'TechArticle', headline: 'How Geist Meow works', description, url: at('/how-it-works/'), image: at('/og-how-it-works.png'), inLanguage: 'en',
       author: { '@type': 'Person', '@id': 'https://dhrv.pw/#person', name: 'Dhruv Suthar', url: 'https://dhrv.pw' },
       about: { '@id': at('/#font') },
     },
@@ -47,7 +47,7 @@ const schema = {
 };
 ---
 
-<Page {title} {description}>
+<Page {title} {description} image="/og-how-it-works.png" imageAlt="The cat is in the font. No script, no randomness. An orange pixel cat sits on a keyboard.">
   <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
   <Header />
 

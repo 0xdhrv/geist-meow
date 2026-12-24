@@ -102,7 +102,7 @@ npm run dev
 | ---------------- | --------------------------------------------------------------- |
 | `npm run check`  | Type-check                                                      |
 | `npm run build`  | Build to `dist/`                                                |
-| `npm run og`     | Redraw the share image from the build (needs Google Chrome)     |
+| `npm run og`     | Redraw the share images from the build (needs Google Chrome)    |
 | `npm run deploy` | Build, then publish to Cloudflare                               |
 
 It's [Astro](https://astro.build), with controls from [ui-sdk](https://ui-sdk.dev), sounds made live

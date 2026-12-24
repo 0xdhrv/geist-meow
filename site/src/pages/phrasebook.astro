@@ -36,7 +36,7 @@ const schema = {
 };
 ---
 
-<Page {title} {description}>
+<Page {title} {description} image="/og-phrasebook.png" imageAlt="Everything the cat can say: I bite, I sat on it, my keyboard now, bow to me. An orange pixel cat sits on a keyboard.">
   <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
   <noscript slot="head"><style is:inline>[data-lookup] { display: none !important; }</style></noscript>
   <Header />

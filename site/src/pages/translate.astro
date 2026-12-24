@@ -27,7 +27,7 @@ const schema = {
 };
 ---
 
-<Page {title} {description}>
+<Page {title} {description} image="/og-translate.png" imageAlt="A message for you, in cat: I sat on it, I saw that, I bite. An orange pixel cat sits on a keyboard.">
   <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
   {/* Before the first paint, so a shared link never flashes the writing view. */}
   <script slot="head" is:inline>if (new URLSearchParams(location.search).has('m')) document.documentElement.dataset.shared = '';</script>
