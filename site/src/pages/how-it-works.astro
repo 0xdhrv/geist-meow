@@ -5,6 +5,7 @@ import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import Page from '../layouts/Page.astro';
 import phrasebook from '../../../font/phrasebook.toml?raw';
+import { download } from '../download';
 
 const title = 'How Geist Meow works · A cat made of ligature rules';
 const description = 'Geist Meow has no script and no randomness. See how OpenType contextual alternates turn a word into a meow, and how the font picks its answer.';
@@ -185,7 +186,7 @@ const schema = {
       </ul>
       <p>To shoo it on purpose, use <code>font-variant-ligatures: no-contextual</code>. For kittens, who only meow and never pounce, use <code>font-feature-settings: "ss20"</code>.</p>
       <p>And don’t use it for passwords. You won’t see what you typed.</p>
-      <a class="button solid" href="/fonts/GeistMeow.zip" download>Download the font</a>
+      <a class="button solid" href={download}>Download the font</a>
       <a class="button" href="/">Back to the cat</a>
     </section>
   </main>

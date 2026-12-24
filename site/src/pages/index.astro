@@ -4,6 +4,7 @@ import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import Page from '../layouts/Page.astro';
 import { sounds } from '../phrasebook';
+import { download } from '../download';
 
 const letter = 'Dear hiring manager, I am very detail oriented and work well under pressure.';
 const shortLetter = 'Dear hiring manager, I am very detail oriented.';
@@ -33,7 +34,7 @@ const schema = {
       '@type': 'CreativeWork', '@id': at('/#font'), name: 'Geist Meow', genre: 'Typeface', url: at('/'), description,
       image: at('/og.png'), author, isAccessibleForFree: true, license: 'https://openfontlicense.org',
       isBasedOn: 'https://github.com/vercel/geist-font',
-      encoding: { '@type': 'MediaObject', contentUrl: at('/fonts/GeistMeow.zip'), encodingFormat: 'application/zip' },
+      encoding: { '@type': 'MediaObject', contentUrl: download, encodingFormat: 'application/zip' },
     },
   ],
 };
@@ -135,7 +136,7 @@ const schema = {
         <h2>Let it in</h2>
         <p>The download has a variable font, a Regular and web versions of both. Install the TTF, then pick Geist Meow in any app that supports contextual alternates.</p>
         <p>There is no script. The cat lives in the font’s own substitution rules, so numbers, links and other alphabets keep their characters, but every Latin letter is fair game. Don’t use it for passwords.</p>
-        <a class="button solid" href="/fonts/GeistMeow.zip" download>Download the font</a>
+        <a class="button solid" href={download}>Download the font</a>
       </div>
       <div class="code">
         <pre data-css tabindex="0"><code>{css}</code></pre>

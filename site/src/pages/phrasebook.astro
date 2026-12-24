@@ -4,6 +4,7 @@ import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import Page from '../layouts/Page.astro';
 import { sounds } from '../phrasebook';
+import { download } from '../download';
 
 const decks = [
   { id: 'known', name: 'Words the cat knows', note: 'These always get their own answer, however long it is.', phrases: book.answers },
@@ -87,7 +88,7 @@ const schema = {
     <section class="why">
       <h2>Why always the same answer?</h2>
       <p class="note">Nothing here is random. <a href="/how-it-works/">See how the font decides</a>, <a href="/translate/">send someone a message in cat</a>, or put it on your own keyboard.</p>
-      <a class="button solid" href="/fonts/GeistMeow.zip" download>Download the font</a>
+      <a class="button solid" href={download}>Download the font</a>
     </section>
   </main>
 

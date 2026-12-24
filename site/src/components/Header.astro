@@ -1,4 +1,5 @@
 ---
+import { download } from '../download';
 const links = [['/translate/', 'Translate'], ['/how-it-works/', 'How it works'], ['/phrasebook/', 'Phrasebook']] as const;
 ---
 
@@ -6,7 +7,7 @@ const links = [['/translate/', 'Translate'], ['/how-it-works/', 'How it works'],
   <a class="name" href="/">Geist Meow</a>
   <nav>
     {links.map(([href, name]) => <a href={href} aria-current={Astro.url.pathname.startsWith(href.slice(0, -1)) ? 'page' : undefined}>{name}</a>)}
-    <a class="button solid" href="/fonts/GeistMeow.zip" download>Download</a>
+    <a class="button solid" href={download}>Download</a>
   </nav>
 </header>
 
