@@ -1,0 +1,63 @@
+name: Release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: font
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Verify release version
+        run: |
+          VERSION=$(python -c "from build import VERSION; print(VERSION)")
+          if [ "$GITHUB_REF_NAME" != "v$VERSION" ]; then
+            echo "Release tag must be v$VERSION"
+            exit 1
+          fi
+          if ! grep -qF "## $VERSION (" ../CHANGELOG.md; then
+            echo "CHANGELOG.md has no entry for $VERSION"
+            exit 1
+          fi
+
+      # Also checks that the fonts and the zip carry this version.
+      - name: Test
+        run: python -m unittest
+
+  # The only job that may write. It runs no code of ours or of a dependency.
+  upload:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Attach the fonts
+        working-directory: site/public/fonts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum GeistMeow.zip > GeistMeow.zip.sha256
+          gh release upload "$GITHUB_REF_NAME" GeistMeow.zip GeistMeow.zip.sha256 --clobber --repo "$GITHUB_REPOSITORY"
