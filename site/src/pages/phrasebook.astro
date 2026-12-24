@@ -6,15 +6,15 @@ import Page from '../layouts/Page.astro';
 import { sounds } from '../phrasebook';
 
 const decks = [
-  { name: 'Words the cat knows', note: 'These always get their own answer, however long it is.', phrases: book.answers },
-  { name: 'When someone is rude', note: 'Swearing, insults, threats and slurs. The cat knows a lot of them, and won’t repeat them here.', phrases: [...book.manners, ...book.slurs] },
-  { name: 'When it’s serious', note: 'Grief, illness, abuse and self-harm are not a joke, so the cat stops joking and only purrs at the words close by. If it’s about you, please talk to someone you trust. A font is not enough.', phrases: book.care },
-  { name: 'When you ask', note: 'From any other word right before a question mark.', phrases: book.ask },
-  { name: 'When you shout', note: 'From any other word right before an exclamation mark.', phrases: book.shout },
-  { name: 'Taunts', note: 'From words of three letters or more. The phrase is about as long as the word.', phrases: book.taunts },
-  { name: 'Things cats think about', note: 'From words of three letters or more.', phrases: book.words },
-  { name: 'The whole cat lies down', note: 'Not a typo. That is where it sat.', phrases: book.mash },
-  { name: 'Tiny words', note: 'One or two letters become one of these, unless you ask or shout.', phrases: book.tiny },
+  { id: 'known', name: 'Words the cat knows', note: 'These always get their own answer, however long it is.', phrases: book.answers },
+  { id: 'manners', name: 'When someone is rude', note: 'Swearing, insults, threats and slurs. The cat knows a lot of them, and won’t repeat them here.', phrases: [...book.manners, ...book.slurs] },
+  { id: 'care', name: 'When it’s serious', note: 'Grief, illness, abuse and self-harm are not a joke, so the cat stops joking and only purrs at the words close by. If it’s about you, please talk to someone you trust. A font is not enough.', phrases: book.care },
+  { id: 'asks', name: 'When you ask', note: 'From any other word right before a question mark.', phrases: book.ask },
+  { id: 'shouts', name: 'When you shout', note: 'From any other word right before an exclamation mark.', phrases: book.shout },
+  { id: 'taunts', name: 'Taunts', note: 'From words of three letters or more. The phrase is about as long as the word.', phrases: book.taunts },
+  { id: 'things', name: 'Things cats think about', note: 'From words of three letters or more.', phrases: book.words },
+  { id: 'mash', name: 'The whole cat lies down', note: 'Not a typo. That is where it sat.', phrases: book.mash },
+  { id: 'tiny', name: 'Tiny words', note: 'One or two letters become one of these, unless you ask or shout.', phrases: book.tiny },
 ];
 const symbols = [['🐾', 'paw'], ['🐟', 'fish'], ['🧶', 'yarn'], ['🎾', 'ball'], ['🐁', 'mouse'], ['🐦', 'bird'], ['🐱', 'cat'], ['📦', 'box'], ['🥣', 'bowl'], ['❤', 'heart']];
 const total = new Set(decks.flatMap((d) => d.phrases.map((p) => p.text))).size;
@@ -59,7 +59,7 @@ const schema = {
     </div>
 
     {decks.map((deck, i) => (
-      <section data-deck data-enter={i === 0 ? '' : undefined} style={i === 0 ? '--enter: 4' : undefined}>
+      <section data-deck={deck.id} data-enter={i === 0 ? '' : undefined} style={i === 0 ? '--enter: 4' : undefined}>
         <h2>{deck.name}</h2>
         <p class="note">{deck.note}</p>
         <dl>
@@ -68,7 +68,7 @@ const schema = {
       </section>
     ))}
 
-    <section data-extra>
+    <section class="symbol-deck" data-extra>
       <h2>Symbols</h2>
       <p class="note">Drawn into the font. The cat uses them, and you can type the emoji yourself. Some apps show their own emoji instead.</p>
       <dl class="symbols">
@@ -76,7 +76,7 @@ const schema = {
       </dl>
     </section>
 
-    <section data-extra>
+    <section class="sound-deck" data-extra>
       <h2>Sounds</h2>
       <p class="note">What you see until the word ends. The first letter picks it. <a href="/#sounds">Hear them all</a>.</p>
       <dl>
@@ -84,7 +84,7 @@ const schema = {
       </dl>
     </section>
 
-    <section>
+    <section class="why">
       <h2>Why always the same answer?</h2>
       <p class="note">Nothing here is random. <a href="/how-it-works/">See how the font decides</a>, <a href="/translate/">send someone a message in cat</a>, or put it on your own keyboard.</p>
       <a class="button solid" href="/fonts/GeistMeow.zip" download>Download the font</a>
@@ -95,6 +95,8 @@ const schema = {
 </Page>
 
 <script>
+  import { scrolling } from '../scripts/scroll-phrasebook';
+
   const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
   const input = $<HTMLInputElement>('#find');
   const phrases = [...document.querySelectorAll<HTMLElement>('[data-phrase]')];
@@ -117,9 +119,11 @@ const schema = {
   }
   input.addEventListener('input', () => {
     decks[0]!.removeAttribute('data-enter'); // Or it would rise again each time a search brings it back.
+    scrolling.revert();
     find();
   });
-  find(); // Browsers can restore an old search on reload.
+  if (input.value) scrolling.revert(); // Browsers can restore an old search on reload.
+  find();
 </script>
 
 <style>

@@ -84,7 +84,7 @@ const schema = {
       </figure>
     </section>
 
-    <section>
+    <section class="counts">
       <div class="lead">
         <h2>While you type, it counts</h2>
         <p>The first letter of a word picks one of 16 sounds. Each letter after it moves one step along that sound, and part of the sound repeats, so longer words get longer meows. An h starts “mrrow”. A p starts “purr”.</p>
@@ -104,7 +104,7 @@ const schema = {
       </figure>
     </section>
 
-    <section>
+    <section class="judges">
       <div class="lead">
         <h2>When the word ends, it judges</h2>
         <p>Under the meow, the font walks a map of 64 numbered states. Each letter picks the next state from the one before it. When a space or full stop arrives, the last state, the last letter and the length of the word decide the answer.</p>
@@ -135,7 +135,7 @@ const schema = {
     </section>
 
     <section class="split">
-      <div>
+      <div class="odds-text">
         <h2>The odds</h2>
         <p>There are 1,728 endings, and each was dealt an answer for every length of word when the font was built. For words of three letters or more, every hundred cards were stacked like this.</p>
         <p>A phrase from the deck is about as long as the word it replaces: at most one character longer. One or two letters become something tiny, like “mrp”.</p>
@@ -156,7 +156,7 @@ const schema = {
       </figure>
     </section>
 
-    <section>
+    <section class="alone">
       <h2>What the cat leaves alone</h2>
       <figure class="leaves">
         <div class="street" role="img" aria-label="12:30 and Привет stay as they are. HELLO becomes MRROW, and three dots become paw prints.">
@@ -176,7 +176,7 @@ const schema = {
       </ul>
     </section>
 
-    <section>
+    <section class="trouble">
       <h2>When the cat won’t come</h2>
       <ul>
         <li><strong>Letter-spacing is on.</strong> Browsers switch contextual alternates off for spaced-out text. Set <code>letter-spacing: 0</code>.</li>
@@ -195,6 +195,7 @@ const schema = {
 
 <script>
   import '../scripts/how-it-works';
+  import '../scripts/scroll-how-it-works';
 </script>
 
 <style>
